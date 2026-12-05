@@ -21,6 +21,8 @@ import android.content.Intent
 import android.net.Uri
 import android.widget.ImageView
 class MainActivity : Activity() {
+    private var selectedContactPosition = -1
+private val PICK_CONTACT_IMAGE = 1001
     private fun saveContact(name: String, phone: String) {
     val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
     val contacts = JSONArray(prefs.getString("contacts", "[]"))
