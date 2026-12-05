@@ -527,6 +527,51 @@ private fun saveMessage(contact: String, message: String) {
 
     setContentView(root)
       }
+    private fun addReceivedMessage(
+        messages: LinearLayout,
+        name: String,
+        message: String
+    ) {
+        val row = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, dp(5), 0, dp(5))
+        }
+
+        val avatar = ImageView(this).apply {
+            layoutParams = LinearLayout.LayoutParams(dp(34), dp(34))
+            scaleType = ImageView.ScaleType.CENTER_CROP
+            background = circle(Color.LTGRAY)
+
+            val contacts = loadContacts()
+            for (i in 0 until contacts.length()) {
+                val contact = contacts.getJSONObject(i)
+                if (contact.optString("name") == name) {
+                    val photo = contact.optString("photo", "")
+                    if (photo.isNotEmpty()) {
+                        setImageURI(Uri.parse(photo))
+                    }
+                    break
+                }
+            }
+        }
+
+        val bubble = TextView(this).apply {
+            text = message
+            textSize = 15f
+            setTextColor(Color.BLACK)
+            setPadding(dp(14), dp(10), dp(14), dp(10))
+            background = rounded(Color.LTGRAY, 16)
+        }
+
+        row.addView(avatar)
+
+        val params = LinearLayout.LayoutParams(-2, -2)
+        params.setMargins(dp(8), 0, 0, 0)
+        row.addView(bubble, params)
+
+        messages.addView(row)
+    }
       private fun openContacts() {
     val root = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
