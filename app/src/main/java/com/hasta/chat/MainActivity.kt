@@ -59,6 +59,16 @@ private val PICK_CONTACT_IMAGE = 1001
 
     prefs.edit().putString("contacts", contacts.toString()).apply()
     }
+    private fun chooseContactImage(position: Int) {
+    selectedContactPosition = position
+
+    val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+        addCategory(Intent.CATEGORY_OPENABLE)
+        type = "image/*"
+    }
+
+    startActivityForResult(intent, PICK_CONTACT_IMAGE)
+    }
 private fun saveMessage(contact: String, message: String) {
     
     val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
