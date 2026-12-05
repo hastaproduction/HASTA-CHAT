@@ -644,14 +644,31 @@ saveReceivedMessage(name, receivedText)
         setBackgroundColor(page)
         setPadding(dp(18), dp(18), dp(18), dp(18))
     }
+val header = LinearLayout(this).apply {
+    orientation = LinearLayout.HORIZONTAL
+    gravity = Gravity.CENTER_VERTICAL
+}
 
-    val title = TextView(this).apply {
-        text = "Mes contacts"
-        textSize = 24f
-        setTextColor(navy)
-        typeface = Typeface.DEFAULT_BOLD
+val back = TextView(this).apply {
+    text = "‹"
+    textSize = 36f
+    setTextColor(navy)
+    setPadding(0, 0, dp(20), 0)
+    setOnClickListener {
+        onCreate(Bundle())
     }
-    root.addView(title)
+}
+
+val title = TextView(this).apply {
+    text = "Mes contacts"
+    textSize = 24f
+    setTextColor(navy)
+    typeface = Typeface.DEFAULT_BOLD
+}
+
+header.addView(back)
+header.addView(title)
+root.addView(header)
 
     val addButton = TextView(this).apply {
         text = "+ Ajouter un contact"
