@@ -449,7 +449,7 @@ private fun saveMessage(contact: String, message: String) {
     addView(title)
     }
 
-    header.addView(back)
+    header.addView(contactHeader)
     header.addView(contact)
     root.addView(header)
 
