@@ -7,6 +7,10 @@ import android.graphics.Color
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.view.Gravity
+import android.view.View
+import android.text.Editable
+import android.text.TextWatcher
+import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -75,13 +79,15 @@ class MainActivity : Activity() {
         header.addView(subtitle)
         root.addView(header)
 
-        val search = TextView(this).apply {
-            text = "⌕    Rechercher une conversation"
-            textSize = 15f
-            setTextColor(muted)
-            setPadding(dp(16), dp(14), dp(16), dp(14))
-            background = rounded(Color.WHITE, 14)
-            elevation = dp(2).toFloat()
+        val search = EditText(this).apply {
+    hint = "⌕    Rechercher une conversation"
+    textSize = 15f
+    setTextColor(navy)
+    setHintTextColor(muted)
+    singleLine = true
+    setPadding(dp(16), dp(12), dp(16), dp(12))
+    background = rounded(Color.WHITE, 14)
+    elevation = dp(2).toFloat()
         }
 
         val searchParams = LinearLayout.LayoutParams(-1, -2).apply {
@@ -112,34 +118,58 @@ class MainActivity : Activity() {
         root.addView(section)
 
         val scroll = ScrollView(this)
+        val chatItems = mutableListOf<LinearLayout>()
         val chats = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(14), 0, dp(14), dp(12))
         }
 
-        addChat(chats, "AM", "Aminata Maïga",
-            "Salut ! Comment vas-tu ?", "10:42", 2,
-            Color.rgb(224, 237, 255))
+        chatItems.add(addChat(chats, "AM", "Aminata Maïga",
+    "Salut ! Comment vas-tu ?", "10:42", 2,
+    Color.rgb(224, 237, 255)))
+        
+        chatItems.add(addChat(chats, "IK", "Ibrahim Koné",
+    "On se retrouve demain ?", "09:18", 0,
+    Color.rgb(255, 232, 215)))
 
-        addChat(chats, "IK", "Ibrahim Koné",
-            "On se retrouve demain ?", "09:18", 0,
-            Color.rgb(255, 232, 215))
+        chatItems.add(addChat(chats, "SF", "Saffo",
+    "Merci pour ton message ❤️", "Hier", 1,
+    Color.rgb(255, 225, 235)))
 
-        addChat(chats, "SF", "Saffo",
-            "Merci pour ton message ❤️", "Hier", 1,
-            Color.rgb(255, 225, 235))
+        chatItems.add(addChat(chats, "PC", "PARABATAIS",
+    "Pablo : réunion ce soir.", "Hier", 0,
+    Color.rgb(231, 226, 255)))
 
-        addChat(chats, "PC", "PARABATAIS",
-            "Pablo : réunion ce soir.", "Hier", 0,
-            Color.rgb(231, 226, 255))
+        chatItems.add(addChat(chats, "HD", "HASTA PRODUCTION",
+    "Bienvenue dans notre espace !", "Lun.", 0,
+    Color.rgb(222, 245, 235)))
+        
+        chatItems.add(addChat(chats, "MD", "Mamadou Diallo",
+    "Le fichier est prêt.", "Dim.", 0,
+    Color.rgb(255, 241, 211)))
+        
+        search.addTextChangedListener(object : TextWatcher {
 
-        addChat(chats, "HD", "HASTA PRODUCTION",
-            "Bienvenue dans notre espace !", "Lun.", 0,
-            Color.rgb(222, 245, 235))
+    override fun beforeTextChanged(
+        s: CharSequence?, start: Int, count: Int, after: Int
+    ) {}
 
-        addChat(chats, "MD", "Mamadou Diallo",
-            "Le fichier est prêt.", "Dim.", 0,
-            Color.rgb(255, 241, 211))
+    override fun onTextChanged(
+        s: CharSequence?, start: Int, before: Int, count: Int
+    ) {
+        val query = s.toString().trim().lowercase()
+
+        chatItems.forEach { item ->
+            val searchableText = (item.tag as? String).orEmpty()
+
+            item.visibility = if (
+                searchableText.contains(query)
+            ) View.VISIBLE else View.GONE
+        }
+    }
+
+    override fun afterTextChanged(s: Editable?) {}
+})
 
         scroll.addView(chats)
         root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
@@ -168,8 +198,8 @@ class MainActivity : Activity() {
         message: String,
         time: String,
         unread: Int,
-        avatarColor: Int
-    ) {
+                  avatarColor: Int
+    ): LinearLayout {      
         val item = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
@@ -189,6 +219,7 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER
             background = circle(avatarColor)
         }
+        item.tag = "$name $message".lowercase()
 
         item.addView(avatar, LinearLayout.LayoutParams(dp(48), dp(48)))
 
@@ -248,6 +279,7 @@ class MainActivity : Activity() {
 
         item.addView(side)
         parent.addView(item, params)
+        return item
     }
 
     private fun addNav(
