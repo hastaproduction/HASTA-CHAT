@@ -555,7 +555,11 @@ for (i in 0 until savedMessages.length()) {
                 }
 
                                 setOnLongClickListener {
-                    val options = arrayOf("Modifier le contact", "Supprimer le contact")
+                    val options = arrayOf(
+    "Modifier le contact",
+    "Changer la photo",
+    "Supprimer le contact"
+)
 
                     AlertDialog.Builder(this@MainActivity)
                         .setTitle(name)
