@@ -479,30 +479,29 @@ for (i in 0 until savedMessages.length()) {
             val contact = contacts.getJSONObject(i)
             val name = contact.getString("name")
             val phone = contact.getString("phone")
-
             val item = TextView(this).apply {
                 text = "$name\n$phone"
                 textSize = 16f
                 setTextColor(navy)
                 setPadding(dp(14), dp(14), dp(14), dp(14))
                 background = rounded(Color.WHITE, 12)
+
                 setOnClickListener {
-    openChat(name)
-}
+                    openChat(name)
+                }
 
-setOnLongClickListener {
-    AlertDialog.Builder(this)
-        .setTitle("Supprimer ce contact ?")
-        .setMessage("Voulez-vous supprimer $name de vos contacts ?")
-        .setNegativeButton("Annuler", null)
-        .setPositiveButton("Supprimer") { _, _ ->
-            deleteContact(i)
-            refreshContacts()
-        }
-        .show()
+                setOnLongClickListener {
+                    AlertDialog.Builder(this@MainActivity)
+                        .setTitle("Supprimer ce contact ?")
+                        .setMessage("Voulez-vous supprimer $name de vos contacts ?")
+                        .setNegativeButton("Annuler", null)
+                        .setPositiveButton("Supprimer") { _, _ ->
+                            deleteContact(i)
+                            refreshContacts()
+                        }
+                        .show()
 
-    true
-}
+                    true
                 }
             }
 
