@@ -359,7 +359,7 @@ for (i in 0 until savedMessages.length()) {
     params.gravity = Gravity.END
     params.setMargins(0, dp(5), 0, dp(5))
     messages.addView(bubble, params)
-    saveMessage(name, message)
+    
 }
 
     val inputBar = LinearLayout(this).apply {
@@ -402,6 +402,7 @@ for (i in 0 until savedMessages.length()) {
             params.gravity = Gravity.END
             params.setMargins(0, dp(5), 0, dp(5))
             messages.addView(bubble, params)
+            saveMessage(name, message)
 
             input.text.clear()
             scroll.post { scroll.fullScroll(View.FOCUS_DOWN) }
