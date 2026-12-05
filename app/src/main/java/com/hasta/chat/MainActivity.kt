@@ -502,6 +502,33 @@ private fun saveMessage(contact: String, message: String) {
     inputBar.addView(input, LinearLayout.LayoutParams(0, -2, 1f))
     inputBar.addView(send)
     root.addView(inputBar)
+        val simulateButton = TextView(this).apply {
+        text = "SIMULER UN MESSAGE REÇU"
+        textSize = 12f
+        setTextColor(blue)
+        gravity = Gravity.CENTER
+        setPadding(dp(10), dp(12), dp(10), dp(12))
+    }
+
+    root.addView(simulateButton)
+
+    simulateButton.setOnClickListener {
+        val receivedInput = EditText(this)
+        receivedInput.hint = "Écrire un message de test..."
+
+        AlertDialog.Builder(this)
+            .setTitle("Message reçu")
+            .setView(receivedInput)
+            .setPositiveButton("Envoyer") { _, _ ->
+                val receivedText = receivedInput.text.toString().trim()
+                if (receivedText.isNotEmpty()) {
+                    addReceivedMessage(messages, name, receivedText)
+                    scroll.post { scroll.fullScroll(View.FOCUS_DOWN) }
+                }
+            }
+            .setNegativeButton("Annuler", null)
+            .show()
+    }
 
     send.setOnClickListener {
         val message = input.text.toString().trim()
