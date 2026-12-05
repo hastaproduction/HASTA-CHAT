@@ -555,6 +555,8 @@ for (i in 0 until receivedMessages.length()) {
         receivedMessages.getString(i)
     )
 }
+saveReceivedMessage(name, receivedText)
+
                     addReceivedMessage(messages, name, receivedText)
                     scroll.post { scroll.fullScroll(View.FOCUS_DOWN) }
                 }
