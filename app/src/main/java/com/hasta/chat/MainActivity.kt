@@ -42,6 +42,18 @@ class MainActivity : Activity() {
 
     prefs.edit().putString("contacts", contacts.toString()).apply()
     }
+    private fun updateContact(position: Int, name: String, phone: String) {
+    val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+    val contacts = loadContacts()
+
+    val contact = org.json.JSONObject()
+    contact.put("name", name)
+    contact.put("phone", phone)
+
+    contacts.put(position, contact)
+
+    prefs.edit().putString("contacts", contacts.toString()).apply()
+    }
 private fun saveMessage(contact: String, message: String) {
     
     val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
