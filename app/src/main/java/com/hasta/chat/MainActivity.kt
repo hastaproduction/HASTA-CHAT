@@ -477,6 +477,15 @@ private fun loadReceivedMessages(contact: String): JSONArray {
     scroll.addView(messages)
     root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
     val savedMessages = loadMessages(name)
+    val receivedMessages = loadReceivedMessages(name)
+
+for (i in 0 until receivedMessages.length()) {
+    addReceivedMessage(
+        messages,
+        name,
+        receivedMessages.getString(i)
+    )
+}
 
     for (i in 0 until savedMessages.length()) {
         val bubble = TextView(this).apply {
