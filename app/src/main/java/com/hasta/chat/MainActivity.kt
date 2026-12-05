@@ -51,9 +51,15 @@ private val PICK_CONTACT_IMAGE = 1001
     val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
     val contacts = loadContacts()
 
+    val oldContact = contacts.getJSONObject(position)
     val contact = org.json.JSONObject()
+
     contact.put("name", name)
     contact.put("phone", phone)
+
+    if (oldContact.has("photo")) {
+        contact.put("photo", oldContact.getString("photo"))
+    }
 
     contacts.put(position, contact)
 
