@@ -476,7 +476,6 @@ private fun saveMessage(contact: String, message: String) {
         params.setMargins(0, dp(5), 0, dp(5))
         messages.addView(bubble, params)
     }
-}
 
     val inputBar = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
