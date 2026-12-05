@@ -502,20 +502,63 @@ for (i in 0 until savedMessages.length()) {
                     openChat(name)
                 }
 
-                setOnLongClickListener {
+                                setOnLongClickListener {
+                    val options = arrayOf("Modifier le contact", "Supprimer le contact")
+
                     AlertDialog.Builder(this@MainActivity)
-                        .setTitle("Supprimer ce contact ?")
-                        .setMessage("Voulez-vous supprimer $name de vos contacts ?")
-                        .setNegativeButton("Annuler", null)
-                        .setPositiveButton("Supprimer") { _, _ ->
-                            deleteContact(i)
-                            refreshContacts()
+                        .setTitle(name)
+                        .setItems(options) { _, choix ->
+
+                            if (choix == 0) {
+                                val form = LinearLayout(this@MainActivity).apply {
+                                    orientation = LinearLayout.VERTICAL
+                                    setPadding(dp(20), dp(10), dp(20), dp(10))
+                                }
+
+                                val nameInput = EditText(this@MainActivity).apply {
+                                    hint = "Nom du contact"
+                                    setText(name)
+                                }
+
+                                val phoneInput = EditText(this@MainActivity).apply {
+                                    hint = "Numéro de téléphone"
+                                    setText(phone)
+                                }
+
+                                form.addView(nameInput)
+                                form.addView(phoneInput)
+
+                                AlertDialog.Builder(this@MainActivity)
+                                    .setTitle("Modifier le contact")
+                                    .setView(form)
+                                    .setNegativeButton("Annuler", null)
+                                    .setPositiveButton("Enregistrer") { _, _ ->
+                                        val newName = nameInput.text.toString().trim()
+                                        val newPhone = phoneInput.text.toString().trim()
+
+                                        if (newName.isNotEmpty() && newPhone.isNotEmpty()) {
+                                            updateContact(i, newName, newPhone)
+                                            refreshContacts()
+                                        }
+                                    }
+                                    .show()
+
+                            } else {
+                                AlertDialog.Builder(this@MainActivity)
+                                    .setTitle("Supprimer ce contact ?")
+                                    .setMessage("Voulez-vous supprimer $name de vos contacts ?")
+                                    .setNegativeButton("Annuler", null)
+                                    .setPositiveButton("Supprimer") { _, _ ->
+                                        deleteContact(i)
+                                        refreshContacts()
+                                    }
+                                    .show()
+                            }
                         }
                         .show()
 
                     true
-                }
-            }
+                                }
 
             val params = LinearLayout.LayoutParams(-1, -2)
             params.setMargins(0, dp(8), 0, dp(8))
