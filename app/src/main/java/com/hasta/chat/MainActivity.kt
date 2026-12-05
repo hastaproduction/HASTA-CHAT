@@ -146,6 +146,7 @@ private fun loadReceivedMessages(contact: String): JSONArray {
     private val page = Color.rgb(246, 248, 252)
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        currentScreen = "home"
         super.onCreate(savedInstanceState)
 
         window.statusBarColor = navy
