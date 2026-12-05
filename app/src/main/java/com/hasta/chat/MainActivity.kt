@@ -462,48 +462,20 @@ private fun saveMessage(contact: String, message: String) {
     root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
     val savedMessages = loadMessages(name)
 
-for (i in 0 until savedMessages.length()) {
-
-    val messageRow = LinearLayout(this).apply {
-        orientation = LinearLayout.HORIZONTAL
-        gravity = Gravity.CENTER_VERTICAL
-        setPadding(0, dp(5), 0, dp(5))
-    }
-
-    val avatar = ImageView(this).apply {
-        layoutParams = LinearLayout.LayoutParams(dp(34), dp(34))
-        scaleType = ImageView.ScaleType.CENTER_CROP
-        background = circle(Color.LTGRAY)
-
-        val contacts = loadContacts()
-        for (j in 0 until contacts.length()) {
-            val c = contacts.getJSONObject(j)
-            if (c.optString("name") == name) {
-                val photo = c.optString("photo", "")
-                if (photo.isNotEmpty()) {
-                    setImageURI(Uri.parse(photo))
-                }
-                break
-            }
+    for (i in 0 until savedMessages.length()) {
+        val bubble = TextView(this).apply {
+            text = savedMessages.getString(i)
+            textSize = 15f
+            setTextColor(Color.WHITE)
+            setPadding(dp(14), dp(10), dp(14), dp(10))
+            background = rounded(blue, 16)
         }
+
+        val params = LinearLayout.LayoutParams(-2, -2)
+        params.gravity = Gravity.END
+        params.setMargins(0, dp(5), 0, dp(5))
+        messages.addView(bubble, params)
     }
-
-    val bubble = TextView(this).apply {
-        text = savedMessages.getString(i)
-        textSize = 15f
-        setTextColor(Color.WHITE)
-        setPadding(dp(14), dp(10), dp(14), dp(10))
-        background = rounded(blue, 16)
-    }
-
-    messageRow.addView(avatar)
-
-    val bubbleParams = LinearLayout.LayoutParams(-2, -2)
-    bubbleParams.setMargins(dp(8), 0, 0, 0)
-    messageRow.addView(bubble, bubbleParams)
-
-    messages.addView(messageRow)
-}
 }
 
     val inputBar = LinearLayout(this).apply {
