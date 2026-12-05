@@ -932,6 +932,7 @@ when (label) {
     "Contacts" -> openContacts()
     "Appels" -> openCalls()
 }
+        }
         parent.addView(item, LinearLayout.LayoutParams(0, -2, 1f))
     }
     @Deprecated("Deprecated in Java")
