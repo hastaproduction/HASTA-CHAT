@@ -84,7 +84,7 @@ class MainActivity : Activity() {
     textSize = 15f
     setTextColor(navy)
     setHintTextColor(muted)
-    singleLine = true
+    setSingleLine(true)
     setPadding(dp(16), dp(12), dp(16), dp(12))
     background = rounded(Color.WHITE, 14)
     elevation = dp(2).toFloat()
