@@ -867,6 +867,14 @@ val item = LinearLayout(this).apply {
         }
         parent.addView(item, LinearLayout.LayoutParams(0, -2, 1f))
     }
+    @Deprecated("Deprecated in Java")
+override fun onBackPressed() {
+    if (currentScreen != "home") {
+        onCreate(Bundle())
+    } else {
+        super.onBackPressed()
+    }
+}
 
     private fun rounded(color: Int, radius: Int): GradientDrawable {
         return GradientDrawable().apply {
