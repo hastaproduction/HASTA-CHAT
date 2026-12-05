@@ -123,6 +123,22 @@ private fun saveMessage(contact: String, message: String) {
 
     return JSONArray(prefs.getString(key, "[]"))
   }
+  private fun saveReceivedMessage(contact: String, message: String) {
+    val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+    val key = "received_$contact"
+    val messages = JSONArray(prefs.getString(key, "[]"))
+
+    messages.put(message)
+
+    prefs.edit().putString(key, messages.toString()).apply()
+}
+
+private fun loadReceivedMessages(contact: String): JSONArray {
+    val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+    val key = "received_$contact"
+
+    return JSONArray(prefs.getString(key, "[]"))
+}
     private val navy = Color.rgb(20, 35, 65)
     private val blue = Color.rgb(35, 105, 220)
     private val muted = Color.rgb(125, 137, 155)
