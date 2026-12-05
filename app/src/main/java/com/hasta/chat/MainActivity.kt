@@ -878,9 +878,10 @@ val item = LinearLayout(this).apply {
         item.addView(symbol)
         item.addView(title)
         item.setOnClickListener {
-    if (label == "Contacts") {
-        openContacts()
-    }
+when (label) {
+    "Messages" -> onCreate(Bundle())
+    "Contacts" -> openContacts()
+}
         }
         parent.addView(item, LinearLayout.LayoutParams(0, -2, 1f))
     }
