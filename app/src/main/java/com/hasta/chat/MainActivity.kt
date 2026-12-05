@@ -34,6 +34,14 @@ class MainActivity : Activity() {
     val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
     return JSONArray(prefs.getString("contacts", "[]"))
     }
+    private fun deleteContact(position: Int) {
+    val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+    val contacts = loadContacts()
+
+    contacts.remove(position)
+
+    prefs.edit().putString("contacts", contacts.toString()).apply()
+    }
 private fun saveMessage(contact: String, message: String) {
     
     val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
@@ -479,7 +487,22 @@ for (i in 0 until savedMessages.length()) {
                 setPadding(dp(14), dp(14), dp(14), dp(14))
                 background = rounded(Color.WHITE, 12)
                 setOnClickListener {
-                    openChat(name)
+    openChat(name)
+}
+
+setOnLongClickListener {
+    AlertDialog.Builder(this)
+        .setTitle("Supprimer ce contact ?")
+        .setMessage("Voulez-vous supprimer $name de vos contacts ?")
+        .setNegativeButton("Annuler", null)
+        .setPositiveButton("Supprimer") { _, _ ->
+            deleteContact(i)
+            refreshContacts()
+        }
+        .show()
+
+    true
+}
                 }
             }
 
