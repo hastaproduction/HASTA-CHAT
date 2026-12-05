@@ -543,12 +543,36 @@ for (i in 0 until savedMessages.length()) {
             val contact = contacts.getJSONObject(i)
             val name = contact.getString("name")
             val phone = contact.getString("phone")
-            val item = TextView(this).apply {
-                text = "$name\n$phone"
-                textSize = 16f
-                setTextColor(navy)
-                setPadding(dp(14), dp(14), dp(14), dp(14))
-                background = rounded(Color.WHITE, 12)
+            val photoUri = contact.optString("photo", "")
+
+val item = LinearLayout(this).apply {
+    orientation = LinearLayout.HORIZONTAL
+    gravity = Gravity.CENTER_VERTICAL
+    setPadding(dp(14), dp(14), dp(14), dp(14))
+    background = rounded(Color.WHITE, 12)
+
+    val avatar = ImageView(this@MainActivity).apply {
+        scaleType = ImageView.ScaleType.CENTER_CROP
+        background = circle(Color.LTGRAY)
+
+        if (photoUri.isNotEmpty()) {
+            try {
+                setImageURI(Uri.parse(photoUri))
+            } catch (_: Exception) {
+            }
+        }
+    }
+
+    addView(avatar, LinearLayout.LayoutParams(dp(55), dp(55)))
+
+    val details = TextView(this@MainActivity).apply {
+        text = "$name\n$phone"
+        textSize = 16f
+        setTextColor(navy)
+        setPadding(dp(14), 0, 0, 0)
+    }
+
+    addView(details, LinearLayout.LayoutParams(0, -2, 1f))
 
                 setOnClickListener {
                     openChat(name)
