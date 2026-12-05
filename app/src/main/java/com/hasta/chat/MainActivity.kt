@@ -16,7 +16,24 @@ import android.widget.ScrollView
 import android.widget.TextView
 import org.json.JSONArray
 import android.content.Context
+import android.app.AlertDialog
 class MainActivity : Activity() {
+    private fun saveContact(name: String, phone: String) {
+    val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+    val contacts = JSONArray(prefs.getString("contacts", "[]"))
+
+    val contact = org.json.JSONObject()
+    contact.put("name", name)
+    contact.put("phone", phone)
+
+    contacts.put(contact)
+
+    prefs.edit().putString("contacts", contacts.toString()).apply()
+    }
+    private fun loadContacts(): JSONArray {
+    val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+    return JSONArray(prefs.getString("contacts", "[]"))
+    }
 private fun saveMessage(contact: String, message: String) {
     
     val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
