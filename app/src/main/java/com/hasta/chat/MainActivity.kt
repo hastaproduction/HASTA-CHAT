@@ -450,7 +450,6 @@ private fun saveMessage(contact: String, message: String) {
     }
 
     header.addView(contactHeader)
-    header.addView(contact)
     root.addView(header)
 
     val messages = LinearLayout(this).apply {
