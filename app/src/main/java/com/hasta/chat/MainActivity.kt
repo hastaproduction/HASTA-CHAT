@@ -599,7 +599,9 @@ for (i in 0 until savedMessages.length()) {
                                     }
                                     .show()
 
-                            } else {
+                            } else if (choix == 1) {
+    chooseContactImage(i)
+} else {
                                 AlertDialog.Builder(this@MainActivity)
                                     .setTitle("Supprimer ce contact ?")
                                     .setMessage("Voulez-vous supprimer $name de vos contacts ?")
