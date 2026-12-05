@@ -428,6 +428,104 @@ for (i in 0 until savedMessages.length()) {
 
     setContentView(root)
       }
+      private fun openContacts() {
+    val root = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        setBackgroundColor(page)
+        setPadding(dp(18), dp(18), dp(18), dp(18))
+    }
+
+    val title = TextView(this).apply {
+        text = "Mes contacts"
+        textSize = 24f
+        setTextColor(navy)
+        typeface = Typeface.DEFAULT_BOLD
+    }
+    root.addView(title)
+
+    val addButton = TextView(this).apply {
+        text = "+ Ajouter un contact"
+        textSize = 16f
+        setTextColor(Color.WHITE)
+        gravity = Gravity.CENTER
+        setPadding(dp(12), dp(14), dp(12), dp(14))
+        background = rounded(blue, 12)
+    }
+
+    root.addView(addButton)
+
+    val list = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+    }
+
+    val scroll = ScrollView(this)
+    scroll.addView(list)
+    root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
+
+    fun refreshContacts() {
+        list.removeAllViews()
+
+        val contacts = loadContacts()
+
+        for (i in 0 until contacts.length()) {
+            val contact = contacts.getJSONObject(i)
+            val name = contact.getString("name")
+            val phone = contact.getString("phone")
+
+            val item = TextView(this).apply {
+                text = "$name\n$phone"
+                textSize = 16f
+                setTextColor(navy)
+                setPadding(dp(14), dp(14), dp(14), dp(14))
+                background = rounded(Color.WHITE, 12)
+                setOnClickListener {
+                    openChat(name)
+                }
+            }
+
+            val params = LinearLayout.LayoutParams(-1, -2)
+            params.setMargins(0, dp(8), 0, dp(8))
+            list.addView(item, params)
+        }
+    }
+
+    addButton.setOnClickListener {
+        val form = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(20), dp(10), dp(20), dp(10))
+        }
+
+        val nameInput = EditText(this).apply {
+            hint = "Nom du contact"
+        }
+
+        val phoneInput = EditText(this).apply {
+            hint = "Numéro de téléphone"
+            inputType = 3
+        }
+
+        form.addView(nameInput)
+        form.addView(phoneInput)
+
+        AlertDialog.Builder(this)
+            .setTitle("Nouveau contact")
+            .setView(form)
+            .setNegativeButton("Annuler", null)
+            .setPositiveButton("Enregistrer") { _, _ ->
+                val name = nameInput.text.toString().trim()
+                val phone = phoneInput.text.toString().trim()
+
+                if (name.isNotEmpty() && phone.isNotEmpty()) {
+                    saveContact(name, phone)
+                    refreshContacts()
+                }
+            }
+            .show()
+    }
+
+    refreshContacts()
+    setContentView(root)
+      }
     private fun addNav(
         parent: LinearLayout,
         label: String,
