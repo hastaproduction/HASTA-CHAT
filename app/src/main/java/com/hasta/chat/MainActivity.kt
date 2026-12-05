@@ -578,7 +578,7 @@ val item = LinearLayout(this).apply {
                 setOnClickListener {
                     openChat(name)
                 }
-}
+
                                 setOnLongClickListener {
                     val options = arrayOf(
     "Modifier le contact",
