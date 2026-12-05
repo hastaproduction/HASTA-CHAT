@@ -636,6 +636,7 @@ saveReceivedMessage(name, receivedText)
         messages.addView(row)
     }
       private fun openContacts() {
+          currentScreen = "contacts"
     val root = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
         setBackgroundColor(page)
