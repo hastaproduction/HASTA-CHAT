@@ -17,6 +17,9 @@ import android.widget.TextView
 import org.json.JSONArray
 import android.content.Context
 import android.app.AlertDialog
+import android.content.Intent
+import android.net.Uri
+import android.widget.ImageView
 class MainActivity : Activity() {
     private fun saveContact(name: String, phone: String) {
     val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
