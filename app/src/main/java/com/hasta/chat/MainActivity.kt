@@ -560,6 +560,11 @@ for (i in 0 until savedMessages.length()) {
 
         item.addView(symbol)
         item.addView(title)
+        item.setOnClickListener {
+    if (label == "Contacts") {
+        openContacts()
+    }
+        }
         parent.addView(item, LinearLayout.LayoutParams(0, -2, 1f))
     }
 
