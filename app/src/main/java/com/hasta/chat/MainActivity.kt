@@ -4,48 +4,304 @@ package com.hasta.chat
 import android.app.Activity
 import android.os.Bundle
 import android.graphics.Color
+import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
 import android.view.Gravity
 import android.widget.LinearLayout
+import android.widget.ScrollView
 import android.widget.TextView
 
 class MainActivity : Activity() {
 
+    private val navy = Color.rgb(20, 35, 65)
+    private val blue = Color.rgb(35, 105, 220)
+    private val muted = Color.rgb(125, 137, 155)
+    private val page = Color.rgb(246, 248, 252)
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
 
-        val layout = LinearLayout(this).apply {
+        window.statusBarColor = navy
+        window.navigationBarColor = Color.WHITE
+        window.decorView.systemUiVisibility =
+            android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(page)
+        }
+
+        val header = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(22), dp(22), dp(22), dp(20))
+            setBackgroundColor(navy)
+        }
+
+        val top = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+        }
+
+        val brand = TextView(this).apply {
+            text = "HASTA CHAT"
+            textSize = 23f
+            setTextColor(Color.WHITE)
+            typeface = Typeface.DEFAULT_BOLD
+        }
+        top.addView(brand, LinearLayout.LayoutParams(0, -2, 1f))
+
+        val status = TextView(this).apply {
+            text = "● EN LIGNE"
+            textSize = 11f
+            setTextColor(Color.rgb(116, 231, 177))
+        }
+        top.addView(status)
+        header.addView(top)
+
+        val greeting = TextView(this).apply {
+            text = "Restez proches,\noù que vous soyez."
+            textSize = 25f
+            setTextColor(Color.WHITE)
+            typeface = Typeface.DEFAULT_BOLD
+            setPadding(0, dp(22), 0, dp(5))
+        }
+        header.addView(greeting)
+
+        val subtitle = TextView(this).apply {
+            text = "Vos conversations, au même endroit."
+            textSize = 14f
+            setTextColor(Color.LTGRAY)
+        }
+        header.addView(subtitle)
+        root.addView(header)
+
+        val search = TextView(this).apply {
+            text = "⌕    Rechercher une conversation"
+            textSize = 15f
+            setTextColor(muted)
+            setPadding(dp(16), dp(14), dp(16), dp(14))
+            background = rounded(Color.WHITE, 14)
+            elevation = dp(2).toFloat()
+        }
+
+        val searchParams = LinearLayout.LayoutParams(-1, -2).apply {
+            setMargins(dp(18), dp(18), dp(18), dp(16))
+        }
+        root.addView(search, searchParams)
+
+        val section = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(20), dp(2), dp(20), dp(10))
+        }
+
+        val sectionTitle = TextView(this).apply {
+            text = "Messages"
+            textSize = 20f
+            setTextColor(navy)
+            typeface = Typeface.DEFAULT_BOLD
+        }
+        section.addView(sectionTitle, LinearLayout.LayoutParams(0, -2, 1f))
+
+        val all = TextView(this).apply {
+            text = "TOUS"
+            textSize = 11f
+            setTextColor(blue)
+        }
+        section.addView(all)
+        root.addView(section)
+
+        val scroll = ScrollView(this)
+        val chats = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(14), 0, dp(14), dp(12))
+        }
+
+        addChat(chats, "AM", "Aminata Maïga",
+            "Salut ! Comment vas-tu ?", "10:42", 2,
+            Color.rgb(224, 237, 255))
+
+        addChat(chats, "IK", "Ibrahim Koné",
+            "On se retrouve demain ?", "09:18", 0,
+            Color.rgb(255, 232, 215))
+
+        addChat(chats, "SF", "Saffo",
+            "Merci pour ton message ❤️", "Hier", 1,
+            Color.rgb(255, 225, 235))
+
+        addChat(chats, "PC", "PARABATAIS",
+            "Pablo : réunion ce soir.", "Hier", 0,
+            Color.rgb(231, 226, 255))
+
+        addChat(chats, "HD", "HASTA PRODUCTION",
+            "Bienvenue dans notre espace !", "Lun.", 0,
+            Color.rgb(222, 245, 235))
+
+        addChat(chats, "MD", "Mamadou Diallo",
+            "Le fichier est prêt.", "Dim.", 0,
+            Color.rgb(255, 241, 211))
+
+        scroll.addView(chats)
+        root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
+
+        val bottom = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER
+            setPadding(dp(8), dp(10), dp(8), dp(10))
+            setBackgroundColor(Color.WHITE)
+            elevation = dp(8).toFloat()
+        }
+
+        addNav(bottom, "Messages", true)
+        addNav(bottom, "Contacts", false)
+        addNav(bottom, "Appels", false)
+        addNav(bottom, "Profil", false)
+
+        root.addView(bottom)
+        setContentView(root)
+    }
+
+    private fun addChat(
+        parent: LinearLayout,
+        initials: String,
+        name: String,
+        message: String,
+        time: String,
+        unread: Int,
+        avatarColor: Int
+    ) {
+        val item = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(12), dp(13), dp(12), dp(13))
+            background = rounded(Color.WHITE, 16)
+        }
+
+        val params = LinearLayout.LayoutParams(-1, -2).apply {
+            setMargins(0, dp(5), 0, dp(5))
+        }
+
+        val avatar = TextView(this).apply {
+            text = initials
+            textSize = 15f
+            setTextColor(navy)
+            typeface = Typeface.DEFAULT_BOLD
+            gravity = Gravity.CENTER
+            background = circle(avatarColor)
+        }
+
+        item.addView(avatar, LinearLayout.LayoutParams(dp(48), dp(48)))
+
+        val details = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(12), 0, dp(6), 0)
+        }
+
+        val nameView = TextView(this).apply {
+            text = name
+            textSize = 15f
+            setTextColor(navy)
+            typeface = Typeface.DEFAULT_BOLD
+            maxLines = 1
+        }
+
+        val messageView = TextView(this).apply {
+            text = message
+            textSize = 13f
+            setTextColor(muted)
+            maxLines = 1
+            setPadding(0, dp(4), 0, 0)
+        }
+
+        details.addView(nameView)
+        details.addView(messageView)
+        item.addView(details, LinearLayout.LayoutParams(0, -2, 1f))
+
+        val side = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.END or Gravity.CENTER_VERTICAL
+        }
+
+        val timeView = TextView(this).apply {
+            text = time
+            textSize = 11f
+            setTextColor(muted)
+        }
+        side.addView(timeView)
+
+        if (unread > 0) {
+            val badge = TextView(this).apply {
+                text = unread.toString()
+                textSize = 10f
+                setTextColor(Color.WHITE)
+                gravity = Gravity.CENTER
+                background = circle(blue)
+                setPadding(dp(6), dp(3), dp(6), dp(3))
+                setTypeface(null, Typeface.BOLD)
+            }
+
+            val badgeParams = LinearLayout.LayoutParams(-2, -2).apply {
+                topMargin = dp(6)
+            }
+            side.addView(badge, badgeParams)
+        }
+
+        item.addView(side)
+        parent.addView(item, params)
+    }
+
+    private fun addNav(
+        parent: LinearLayout,
+        label: String,
+        selected: Boolean
+    ) {
+        val item = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
-            setBackgroundColor(Color.rgb(240, 246, 255))
-            setPadding(30, 30, 30, 30)
+            setPadding(dp(4), dp(2), dp(4), dp(2))
+        }
+
+        val symbol = TextView(this).apply {
+            text = when (label) {
+                "Messages" -> "●"
+                "Contacts" -> "◉"
+                "Appels" -> "☎"
+                else -> "○"
+            }
+            textSize = 19f
+            gravity = Gravity.CENTER
+            setTextColor(if (selected) blue else muted)
         }
 
         val title = TextView(this).apply {
-            text = "HASTA CHAT"
-            textSize = 34f
-            setTextColor(Color.rgb(30, 105, 220))
+            text = label
+            textSize = 10f
             gravity = Gravity.CENTER
+            setTextColor(if (selected) blue else muted)
+            if (selected) setTypeface(null, Typeface.BOLD)
+            setPadding(0, dp(3), 0, 0)
         }
 
-        val subtitle = TextView(this).apply {
-            text = "Connectés partout, proches à tout moment."
-            textSize = 16f
-            setTextColor(Color.DKGRAY)
-            gravity = Gravity.CENTER
-            setPadding(0, 20, 0, 40)
+        item.addView(symbol)
+        item.addView(title)
+        parent.addView(item, LinearLayout.LayoutParams(0, -2, 1f))
+    }
+
+    private fun rounded(color: Int, radius: Int): GradientDrawable {
+        return GradientDrawable().apply {
+            setColor(color)
+            cornerRadius = dp(radius).toFloat()
         }
+    }
 
-        val welcome = TextView(this).apply {
-            text = "Bienvenue dans votre espace de communication."
-            textSize = 18f
-            setTextColor(Color.BLACK)
-            gravity = Gravity.CENTER
+    private fun circle(color: Int): GradientDrawable {
+        return GradientDrawable().apply {
+            shape = GradientDrawable.OVAL
+            setColor(color)
         }
+    }
 
-        layout.addView(title)
-        layout.addView(subtitle)
-        layout.addView(welcome)
-
-        setContentView(layout)
+    private fun dp(value: Int): Int {
+        return (value * resources.displayMetrics.density).toInt()
     }
 }
