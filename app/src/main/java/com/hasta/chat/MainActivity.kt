@@ -546,6 +546,15 @@ for (i in 0 until receivedMessages.length()) {
             .setPositiveButton("Envoyer") { _, _ ->
                 val receivedText = receivedInput.text.toString().trim()
                 if (receivedText.isNotEmpty()) {
+                    val receivedMessages = loadReceivedMessages(name)
+
+for (i in 0 until receivedMessages.length()) {
+    addReceivedMessage(
+        messages,
+        name,
+        receivedMessages.getString(i)
+    )
+}
                     addReceivedMessage(messages, name, receivedText)
                     scroll.post { scroll.fullScroll(View.FOCUS_DOWN) }
                 }
