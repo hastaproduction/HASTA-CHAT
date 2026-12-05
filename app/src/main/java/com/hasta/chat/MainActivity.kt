@@ -205,9 +205,13 @@ class MainActivity : Activity() {
             gravity = Gravity.CENTER_VERTICAL
             setPadding(dp(12), dp(13), dp(12), dp(13))
             background = rounded(Color.WHITE, 16)
+   
+            }
+        item.setOnClickListener {
+    openChat(name)
         }
 
-        val params = LinearLayout.LayoutParams(-1, -2).apply {
+      val params = LinearLayout.LayoutParams(-1, -2).apply {
             setMargins(0, dp(5), 0, dp(5))
         }
 
@@ -281,7 +285,97 @@ class MainActivity : Activity() {
         parent.addView(item, params)
         return item
     }
+      private fun openChat(name: String) {
+    val root = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        setBackgroundColor(page)
+    }
 
+    val header = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+        setPadding(dp(16), dp(18), dp(16), dp(18))
+        setBackgroundColor(navy)
+    }
+
+    val back = TextView(this).apply {
+        text = "‹"
+        textSize = 32f
+        setTextColor(Color.WHITE)
+        setPadding(0, 0, dp(18), 0)
+        setOnClickListener {
+            onCreate(Bundle())
+        }
+    }
+
+    val contact = TextView(this).apply {
+        text = name
+        textSize = 19f
+        setTextColor(Color.WHITE)
+        typeface = Typeface.DEFAULT_BOLD
+    }
+
+    header.addView(back)
+    header.addView(contact)
+    root.addView(header)
+
+    val messages = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        setPadding(dp(14), dp(14), dp(14), dp(14))
+    }
+
+    val scroll = ScrollView(this)
+    scroll.addView(messages)
+    root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
+
+    val inputBar = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+        setPadding(dp(10), dp(8), dp(10), dp(8))
+        setBackgroundColor(Color.WHITE)
+    }
+
+    val input = EditText(this).apply {
+        hint = "Écrire un message..."
+        setSingleLine(true)
+        textSize = 15f
+    }
+
+    val send = TextView(this).apply {
+        text = "ENVOYER"
+        textSize = 12f
+        setTextColor(blue)
+        setPadding(dp(12), dp(12), dp(8), dp(12))
+        setTypeface(null, Typeface.BOLD)
+    }
+
+    inputBar.addView(input, LinearLayout.LayoutParams(0, -2, 1f))
+    inputBar.addView(send)
+    root.addView(inputBar)
+
+    send.setOnClickListener {
+        val message = input.text.toString().trim()
+        if (message.isNotEmpty()) {
+            val bubble = TextView(this).apply {
+                text = message
+                textSize = 15f
+                setTextColor(Color.WHITE)
+                setPadding(dp(14), dp(10), dp(14), dp(10))
+                background = rounded(blue, 16)
+            }
+
+            val params = LinearLayout.LayoutParams(-2, -2)
+            params.gravity = Gravity.END
+            params.setMargins(0, dp(5), 0, dp(5))
+            messages.addView(bubble, params)
+
+            input.text.clear()
+            scroll.post { scroll.fullScroll(View.FOCUS_DOWN) }
+        }
+    }
+
+    setContentView(root)
+      }
     private fun addNav(
         parent: LinearLayout,
         label: String,
