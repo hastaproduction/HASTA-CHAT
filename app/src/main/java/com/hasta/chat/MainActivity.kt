@@ -69,6 +69,37 @@ private val PICK_CONTACT_IMAGE = 1001
 
     startActivityForResult(intent, PICK_CONTACT_IMAGE)
     }
+    override fun onActivityResult(
+    requestCode: Int,
+    resultCode: Int,
+    data: Intent?
+) {
+    super.onActivityResult(requestCode, resultCode, data)
+
+    if (requestCode == PICK_CONTACT_IMAGE &&
+        resultCode == Activity.RESULT_OK
+    ) {
+        val uri = data?.data ?: return
+
+        try {
+            val flags = data.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION
+            contentResolver.takePersistableUriPermission(uri, flags)
+        } catch (_: Exception) {
+        }
+
+        val contacts = loadContacts()
+
+        if (selectedContactPosition in 0 until contacts.length()) {
+            val contact = contacts.getJSONObject(selectedContactPosition)
+            contact.put("photo", uri.toString())
+
+            val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+            prefs.edit().putString("contacts", contacts.toString()).apply()
+
+            openContacts()
+        }
+    }
+    }
 private fun saveMessage(contact: String, message: String) {
     
     val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
