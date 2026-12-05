@@ -559,6 +559,8 @@ for (i in 0 until savedMessages.length()) {
 
                     true
                                 }
+            
+            }
 
             val params = LinearLayout.LayoutParams(-1, -2)
             params.setMargins(0, dp(8), 0, dp(8))
