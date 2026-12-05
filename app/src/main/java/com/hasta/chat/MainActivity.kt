@@ -414,11 +414,39 @@ private fun saveMessage(contact: String, message: String) {
         }
     }
 
-    val contact = TextView(this).apply {
+    val contactHeader = LinearLayout(this).apply {
+    orientation = LinearLayout.HORIZONTAL
+    gravity = Gravity.CENTER_VERTICAL
+
+    val avatar = ImageView(this@MainActivity).apply {
+        layoutParams = LinearLayout.LayoutParams(dp(42), dp(42))
+        scaleType = ImageView.ScaleType.CENTER_CROP
+        background = circle(Color.LTGRAY)
+
+        val contacts = loadContacts()
+        for (i in 0 until contacts.length()) {
+            val c = contacts.getJSONObject(i)
+            if (c.optString("name") == name) {
+                val photo = c.optString("photo", "")
+                if (photo.isNotEmpty()) {
+                    setImageURI(Uri.parse(photo))
+                }
+                break
+            }
+        }
+    }
+
+    addView(avatar)
+
+    val title = TextView(this@MainActivity).apply {
         text = name
         textSize = 19f
         setTextColor(Color.WHITE)
         typeface = Typeface.DEFAULT_BOLD
+        setPadding(dp(12), 0, 0, 0)
+    }
+
+    addView(title)
     }
 
     header.addView(back)
