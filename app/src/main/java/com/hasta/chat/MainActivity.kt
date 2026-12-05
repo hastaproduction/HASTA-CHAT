@@ -843,6 +843,55 @@ val item = LinearLayout(this).apply {
     refreshContacts()
     setContentView(root)
       }
+      private fun openCalls() {
+    currentScreen = "calls"
+
+    val root = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        setPadding(dp(18), dp(18), dp(18), dp(18))
+        setBackgroundColor(page)
+    }
+
+    val header = LinearLayout(this).apply {
+        orientation = LinearLayout.HORIZONTAL
+        gravity = Gravity.CENTER_VERTICAL
+    }
+
+    val back = TextView(this).apply {
+        text = "‹"
+        textSize = 36f
+        setTextColor(navy)
+        setPadding(0, 0, dp(20), 0)
+        setOnClickListener {
+            onCreate(Bundle())
+        }
+    }
+
+    val title = TextView(this).apply {
+        text = "Historique des appels"
+        textSize = 22f
+        setTextColor(navy)
+        typeface = Typeface.DEFAULT_BOLD
+    }
+
+    header.addView(back)
+    header.addView(title)
+    root.addView(header)
+
+    val empty = TextView(this).apply {
+        text = "Aucun appel pour le moment"
+        textSize = 16f
+        gravity = Gravity.CENTER
+        setTextColor(muted)
+    }
+
+    root.addView(
+        empty,
+        LinearLayout.LayoutParams(-1, 0, 1f)
+    )
+
+    setContentView(root)
+      }
     private fun addNav(
         parent: LinearLayout,
         label: String,
