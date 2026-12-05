@@ -14,9 +14,26 @@ import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
-
+import org.json.JSONArray
+import android.content.Context
 class MainActivity : Activity() {
+private fun saveMessage(contact: String, message: String) {
+    
+    val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+    val key = "messages_$contact"
 
+    val messages = JSONArray(prefs.getString(key, "[]"))
+
+    messages.put(message)
+    
+    prefs.edit().putString(key, messages.toString()).apply()
+}
+  private fun loadMessages(contact: String): JSONArray {
+    val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+    val key = "messages_$contact"
+
+    return JSONArray(prefs.getString(key, "[]"))
+  }
     private val navy = Color.rgb(20, 35, 65)
     private val blue = Color.rgb(35, 105, 220)
     private val muted = Color.rgb(125, 137, 155)
@@ -327,6 +344,23 @@ class MainActivity : Activity() {
     val scroll = ScrollView(this)
     scroll.addView(messages)
     root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
+    val savedMessages = loadMessages(name)
+
+for (i in 0 until savedMessages.length()) {
+    val bubble = TextView(this).apply {
+        text = savedMessages.getString(i)
+        textSize = 15f
+        setTextColor(Color.WHITE)
+        setPadding(dp(14), dp(10), dp(14), dp(10))
+        background = rounded(blue, 16)
+    }
+
+    val params = LinearLayout.LayoutParams(-2, -2)
+    params.gravity = Gravity.END
+    params.setMargins(0, dp(5), 0, dp(5))
+    messages.addView(bubble, params)
+    saveMessage(name, message)
+}
 
     val inputBar = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
