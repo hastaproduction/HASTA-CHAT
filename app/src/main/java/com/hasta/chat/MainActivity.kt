@@ -409,6 +409,7 @@ private fun loadReceivedMessages(contact: String): JSONArray {
         return item
     }
       private fun openChat(name: String) {
+          currentScreen = "chat"
     val root = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
         setBackgroundColor(page)
