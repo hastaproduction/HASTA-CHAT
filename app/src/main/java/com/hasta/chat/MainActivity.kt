@@ -1005,6 +1005,7 @@ for (i in 0 until savedMessages.length()) {
         textSize = 15f
         setText(getSharedPreferences("hasta_chat", Context.MODE_PRIVATE).getString(draftKey, ""))
     }
+    input.setSelection(input.text.length)
 
     val send = TextView(this).apply {
         text = "ENVOYER"
