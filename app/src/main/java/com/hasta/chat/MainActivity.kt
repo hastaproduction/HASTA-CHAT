@@ -959,7 +959,7 @@ val callsCount = TextView(this).apply {
     setTypeface(null, android.graphics.Typeface.BOLD)
     setTextColor(muted)
     gravity = Gravity.CENTER
-    setPadding(0, dp(12), 0, dp(12))
+    setPadding(dp(8), dp(16), dp(8), dp(16))
 }
 
 root.addView(callsCount)
