@@ -945,6 +945,18 @@ if (!savedPhoto.isNullOrEmpty()) {
     hint = "Ton nom"
     isSingleLine = true
 }
+          val phone = EditText(this).apply {
+    setText(
+        getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+            .getString("profile_phone", "")
+    )
+    textSize = 18f
+    setTextColor(navy)
+    gravity = Gravity.CENTER
+    hint = "Ton numéro de téléphone"
+    isSingleLine = true
+    inputType = android.text.InputType.TYPE_CLASS_PHONE
+          }
     val info = TextView(this).apply {
         text = "Bienvenue sur HASTA CHAT"
         textSize = 15f
