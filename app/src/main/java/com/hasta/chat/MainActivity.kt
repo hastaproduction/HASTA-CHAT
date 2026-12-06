@@ -724,10 +724,16 @@ private fun copyMessageToClipboard(message: String) {
         addView(title)
         if (contactPhone.isNotEmpty()) {
             val phoneText = TextView(this@MainActivity).apply {
-                text = contactPhone
+                text = "☎ $contactPhone"
                 textSize = 12f
                 setTextColor(Color.LTGRAY)
                 setPadding(dp(12), dp(2), 0, 0)
+                contentDescription = "Copier le numéro de $name"
+                setOnClickListener {
+                    val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                    clipboard.setPrimaryClip(android.content.ClipData.newPlainText("Numéro de $name", contactPhone))
+                    Toast.makeText(this@MainActivity, "Numéro copié", Toast.LENGTH_SHORT).show()
+                }
             }
             addView(phoneText)
         }
