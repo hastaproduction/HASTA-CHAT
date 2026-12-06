@@ -820,6 +820,8 @@ private fun copyMessageToClipboard(message: String) {
             gravity = Gravity.CENTER
             setPadding(dp(10), dp(4), dp(8), dp(4))
             contentDescription = "Appeler $name"
+            minWidth = dp(44)
+            minHeight = dp(44)
             setOnClickListener {
                 saveCall(name, contactPhone)
                 val dial = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$contactPhone"))
