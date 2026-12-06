@@ -974,6 +974,7 @@ if (!savedPhoto.isNullOrEmpty()) {
     }
 )
     root.addView(name)
+    root.addView(phone)
     val saveName = TextView(this).apply {
     text = "Enregistrer mon nom"
     textSize = 16f
