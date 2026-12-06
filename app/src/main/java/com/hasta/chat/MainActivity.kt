@@ -716,6 +716,8 @@ private fun copyMessageToClipboard(message: String) {
       private fun openChat(name: String) {
           getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
               .edit().putInt("unread_$name", 0).apply()
+          (getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager)
+              .cancel(name.hashCode())
           currentScreen = "chat"
     val root = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
