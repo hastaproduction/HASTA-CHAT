@@ -1257,10 +1257,23 @@ val saveName = TextView(this).apply {
     setPadding(dp(15), dp(12), dp(15), dp(12))
     background = rounded(blue, 18)
     setOnClickListener {
+        val profileName = name.text.toString().trim()
+        val profilePhone = phone.text.toString().trim()
+
+        if (profileName.isEmpty()) {
+            name.error = "Veuillez saisir votre nom"
+            name.requestFocus()
+            Toast.makeText(this@MainActivity, "Le nom est obligatoire", Toast.LENGTH_SHORT).show()
+            return@setOnClickListener
+        }
+
         val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
-        prefs.edit().putString("profile_name", name.text.toString()).apply()
-        Toast.makeText(this@MainActivity, "Informations enregistrées avec succès !", Toast.LENGTH_SHORT).show()
-        prefs.edit().putString("profile_phone", phone.text.toString()).apply()
+        prefs.edit()
+            .putString("profile_name", profileName)
+            .putString("profile_phone", profilePhone)
+            .apply()
+
+        Toast.makeText(this@MainActivity, "Profil enregistré avec succès !", Toast.LENGTH_SHORT).show()
     }
 }
 
