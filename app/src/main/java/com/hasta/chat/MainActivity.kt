@@ -1181,6 +1181,13 @@ val savedPhoto = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
 if (!savedPhoto.isNullOrEmpty()) {
     profilePhoto.setImageURI(Uri.parse(savedPhoto))
 }
+profilePhoto.setOnClickListener {
+    val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+        addCategory(Intent.CATEGORY_OPENABLE)
+        type = "image/*"
+    }
+    startActivityForResult(intent, 200)
+}
           val name = EditText(this).apply {
     setText(
         getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
@@ -1220,6 +1227,15 @@ if (!savedPhoto.isNullOrEmpty()) {
         bottomMargin = dp(20)
     }
 )
+    val photoCaption = TextView(this).apply {
+    text = "Appuie sur la photo pour la modifier"
+    textSize = 13f
+    setTextColor(muted)
+    gravity = Gravity.CENTER
+}
+root.addView(photoCaption, LinearLayout.LayoutParams(-1, -2).apply {
+    bottomMargin = dp(18)
+})
     val nameLabel = TextView(this).apply {
     text = "Nom complet"
     textSize = 14f
