@@ -1008,8 +1008,7 @@ val saveName = TextView(this).apply {
     gravity = Gravity.CENTER
     setTextColor(Color.WHITE)
     setPadding(dp(15), dp(12), dp(15), dp(12))
-    background = circle(blue)
-
+    background = rounded(blue, 18)
     setOnClickListener {
         val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
         prefs.edit().putString("profile_name", name.text.toString()).apply()
