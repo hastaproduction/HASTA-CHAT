@@ -717,7 +717,7 @@ root.addView(header)
     val searchInput = EditText(this).apply {
         hint = "🔍 Rechercher un contact ou un numéro"
         textSize = 15f
-        singleLine = true
+        isSingleLine = true
         setPadding(dp(14), dp(12), dp(14), dp(12))
         background = rounded(Color.WHITE, 12)
     }
