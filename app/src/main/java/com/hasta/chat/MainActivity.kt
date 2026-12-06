@@ -965,6 +965,12 @@ root.addView(
     separator,
     LinearLayout.LayoutParams(-1, dp(1))
 )
+val callsScroll = ScrollView(this)
+val callsContainer = LinearLayout(this).apply {
+    orientation = LinearLayout.VERTICAL
+}
+callsScroll.addView(callsContainer)
+root.addView(callsScroll, LinearLayout.LayoutParams(-1, 0, 1f))
 if (calls.length() == 0) {
     val empty = TextView(this).apply {
         text = "Aucun appel pour le moment"
