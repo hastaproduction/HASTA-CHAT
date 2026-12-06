@@ -950,7 +950,11 @@ callButton.setOnClickListener {
 
     val calls = loadCalls()
 val callsCount = TextView(this).apply {
-    text = "${calls.length()} appel(s) enregistré(s)"
+    text = if (calls.length() == 1) {
+    "1 appel enregistré"
+} else {
+    "${calls.length()} appels enregistrés"
+    }
     textSize = 14f
     setTextColor(muted)
     setPadding(0, dp(12), 0, dp(12))
