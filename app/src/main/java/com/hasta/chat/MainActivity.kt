@@ -1773,6 +1773,8 @@ val clearButton = TextView(this).apply {
     setTextColor(Color.WHITE)
     minWidth = dp(44)
     minHeight = dp(44)
+    isEnabled = calls.length() > 0
+    alpha = if (isEnabled) 1f else 0.45f
     setPadding(dp(12), dp(14), dp(12), dp(14))
     background = rounded(Color.RED, 12)
 }
