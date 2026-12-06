@@ -999,6 +999,7 @@ if (calls.length() == 0) {
         val item = TextView(this).apply {
             text = "📞 $name\n\n$phone\n\n🕒 $date\n\n👆 Touchez pour rappeler"
             textSize = 17f
+            setLineSpacing(dp(3).toFloat(), 1f)
 setTextColor(navy)
 setPadding(dp(20), dp(22), dp(20), dp(22))
 background = rounded(Color.WHITE, 20)
