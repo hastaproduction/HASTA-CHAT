@@ -279,6 +279,23 @@ private fun getTotalUnreadMessages(): Int {
         .sumOf { (it as? Int) ?: 0 }
 }
 
+private fun markAllMessagesAsRead() {
+    val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+    val editor = prefs.edit()
+    prefs.all.keys
+        .filter { it.startsWith("unread_") }
+        .forEach { editor.putInt(it, 0) }
+    listOf(
+        "Aminata Maïga",
+        "Ibrahim Koné",
+        "Saffo",
+        "PARABATAIS",
+        "HASTA PRODUCTION",
+        "Mamadou Diallo"
+    ).forEach { editor.putInt("unread_$it", 0) }
+    editor.apply()
+}
+
 private fun markSentMessagesAsRead(contact: String) {
     val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
     val messages = JSONArray(prefs.getString("messages_$contact", "[]"))
@@ -388,9 +405,16 @@ private fun formatMessageTime(timestamp: Long): String {
         section.addView(sectionTitle, LinearLayout.LayoutParams(0, -2, 1f))
 
         val all = TextView(this).apply {
-            text = "TOUS"
-            textSize = 11f
+            text = "TOUT MARQUER COMME LU"
+            textSize = 10f
             setTextColor(blue)
+            typeface = Typeface.DEFAULT_BOLD
+            setPadding(dp(8), dp(8), dp(8), dp(8))
+            setOnClickListener {
+                markAllMessagesAsRead()
+                Toast.makeText(this@MainActivity, "Tous les messages sont marqués comme lus", Toast.LENGTH_SHORT).show()
+                onCreate(Bundle())
+            }
         }
         section.addView(all)
         root.addView(section)
@@ -548,9 +572,12 @@ private fun formatMessageTime(timestamp: Long): String {
         }
         side.addView(timeView)
 
-        if (unread > 0) {
+        val displayedUnread = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+            .getInt("unread_$name", unread)
+
+        if (displayedUnread > 0) {
             val badge = TextView(this).apply {
-                text = unread.toString()
+                text = displayedUnread.toString()
                 textSize = 10f
                 setTextColor(Color.WHITE)
                 gravity = Gravity.CENTER
