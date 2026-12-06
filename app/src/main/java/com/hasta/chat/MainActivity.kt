@@ -709,6 +709,43 @@ private fun copyMessageToClipboard(message: String) {
     }
 
     header.addView(contactHeader)
+
+    val shareConversation = TextView(this).apply {
+        text = "↗"
+        textSize = 25f
+        setTextColor(Color.WHITE)
+        gravity = Gravity.CENTER
+        setPadding(dp(14), dp(4), dp(4), dp(4))
+        setOnClickListener {
+            val sent = loadMessages(name)
+            val received = loadReceivedMessages(name)
+            if (sent.length() == 0 && received.length() == 0) {
+                Toast.makeText(this@MainActivity, "Aucun message à partager", Toast.LENGTH_SHORT).show()
+            } else {
+                val conversationText = buildString {
+                    append("Conversation HASTA CHAT avec $name\n\n")
+                    if (sent.length() > 0) {
+                        append("Mes messages :\n")
+                        for (i in 0 until sent.length()) {
+                            append("• ").append(sent.optString(i)).append("\n")
+                        }
+                    }
+                    if (received.length() > 0) {
+                        append("\nMessages reçus :\n")
+                        for (i in 0 until received.length()) {
+                            append("• ").append(received.optString(i)).append("\n")
+                        }
+                    }
+                }
+                val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                    type = "text/plain"
+                    putExtra(Intent.EXTRA_TEXT, conversationText)
+                }
+                startActivity(Intent.createChooser(shareIntent, "Partager la conversation"))
+            }
+        }
+    }
+    header.addView(shareConversation)
     root.addView(header)
 
     val messages = LinearLayout(this).apply {
