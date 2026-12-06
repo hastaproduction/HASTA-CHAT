@@ -928,6 +928,14 @@ val profilePhoto = ImageView(this).apply {
     }
 
     root.addView(title)
+    root.addView(
+    profilePhoto,
+    LinearLayout.LayoutParams(dp(120), dp(120)).apply {
+        gravity = Gravity.CENTER
+        topMargin = dp(25)
+        bottomMargin = dp(20)
+    }
+)
     root.addView(name)
     root.addView(info)
 
