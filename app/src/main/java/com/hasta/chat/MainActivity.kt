@@ -502,17 +502,36 @@ private fun copyMessageToClipboard(message: String) {
     Color.rgb(255, 241, 211)))
 
         var showFavoritesOnly = false
+        val emptyChatsMessage = TextView(this).apply {
+            text = "Aucune conversation ne correspond à ta recherche."
+            textSize = 14f
+            setTextColor(muted)
+            gravity = Gravity.CENTER
+            setPadding(dp(20), dp(28), dp(20), dp(28))
+            visibility = View.GONE
+        }
+        chats.addView(emptyChatsMessage, LinearLayout.LayoutParams(-1, -2))
+
         fun applyChatFilters() {
             val query = search.text.toString().trim().lowercase()
             val favorites = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
                 .getStringSet("favorite_contacts", emptySet()) ?: emptySet()
+            var visibleCount = 0
             chatItems.forEach { item ->
                 val searchableText = (item.tag as? String).orEmpty()
                 val contactName = item.contentDescription?.toString().orEmpty()
                 val matchesSearch = searchableText.contains(query)
                 val matchesFavorite = !showFavoritesOnly || favorites.contains(contactName)
                 item.visibility = if (matchesSearch && matchesFavorite) View.VISIBLE else View.GONE
+                if (matchesSearch && matchesFavorite) visibleCount++
             }
+            emptyChatsMessage.text = when {
+                showFavoritesOnly && query.isNotEmpty() -> "Aucun favori ne correspond à ta recherche."
+                showFavoritesOnly -> "Tu n'as pas encore ajouté de conversation aux favoris."
+                query.isNotEmpty() -> "Aucune conversation ne correspond à ta recherche."
+                else -> ""
+            }
+            emptyChatsMessage.visibility = if (visibleCount == 0) View.VISIBLE else View.GONE
         }
 
         val favoritesFilter = TextView(this).apply {
