@@ -1743,13 +1743,20 @@ elevation = dp(4).toFloat()
                 val dial = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$phone"))
                 startActivity(dial)
             } else {
-                calls.remove(i)
-                getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
-                    .edit()
-                    .putString("calls", calls.toString())
-                    .apply()
+                AlertDialog.Builder(this)
+                    .setTitle("Supprimer cet appel ?")
+                    .setMessage("L'appel de $name sera supprimé de l'historique.")
+                    .setNegativeButton("Annuler", null)
+                    .setPositiveButton("Supprimer") { _, _ ->
+                        calls.remove(i)
+                        getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+                            .edit()
+                            .putString("calls", calls.toString())
+                            .apply()
 
-                openCalls()
+                        openCalls()
+                    }
+                    .show()
             }
         }
         .setNegativeButton("Annuler", null)
