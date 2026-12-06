@@ -976,7 +976,7 @@ if (!savedPhoto.isNullOrEmpty()) {
     root.addView(name)
     root.addView(phone)
     val saveName = TextView(this).apply {
-    text = "Enregistrer mon nom"
+    text = "Enregistrer mes informations"
     textSize = 16f
     gravity = Gravity.CENTER
     setTextColor(Color.WHITE)
