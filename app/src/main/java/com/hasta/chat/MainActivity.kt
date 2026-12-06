@@ -953,7 +953,7 @@ val callsCount = TextView(this).apply {
     text = if (calls.length() == 1) {
     "📋 1 appel enregistré"
 } else {
-    "${calls.length()} appels enregistrés"
+"📋 ${calls.length()} appels enregistrés"
     }
     textSize = 15f
     setTextColor(muted)
