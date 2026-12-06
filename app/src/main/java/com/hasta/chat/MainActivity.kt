@@ -1597,6 +1597,21 @@ root.addView(saveName, LinearLayout.LayoutParams(
     gravity = Gravity.CENTER
     topMargin = dp(10)
 })
+
+    val profileStorageInfo = TextView(this).apply {
+        text = "🔒 Tes informations de profil sont enregistrées sur cet appareil."
+        textSize = 12f
+        gravity = Gravity.CENTER
+        setTextColor(muted)
+        setPadding(dp(12), dp(10), dp(12), dp(10))
+    }
+    root.addView(profileStorageInfo, LinearLayout.LayoutParams(
+        LinearLayout.LayoutParams.MATCH_PARENT,
+        LinearLayout.LayoutParams.WRAP_CONTENT
+    ).apply {
+        bottomMargin = dp(8)
+    })
+
     val changePhoto = TextView(this).apply {
     text = "Changer ma photo"
     textSize = 15f
