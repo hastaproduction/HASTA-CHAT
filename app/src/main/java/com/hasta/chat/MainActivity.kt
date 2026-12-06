@@ -973,6 +973,12 @@ if (!savedPhoto.isNullOrEmpty()) {
         bottomMargin = dp(20)
     }
 )
+    val nameLabel = TextView(this).apply {
+    text = "Nom complet"
+    textSize = 14f
+    setTextColor(muted)
+}
+root.addView(nameLabel)
     root.addView(name)
     root.addView(phone)
     val saveName = TextView(this).apply {
