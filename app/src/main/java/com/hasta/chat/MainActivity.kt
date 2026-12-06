@@ -1713,6 +1713,8 @@ if (calls.length() == 0) {
 
         val item = TextView(this).apply {
             text = "📞 $name\n\n$phone\n\n🕒 $date\n\n👆 Touchez pour rappeler"
+            contentDescription = "Appel de $name, numéro $phone, $date. Toucher pour rappeler"
+            minHeight = dp(72)
             textSize = 17f
             setLineSpacing(dp(3).toFloat(), 1f)
 setTextColor(navy)
