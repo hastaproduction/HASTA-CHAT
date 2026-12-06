@@ -957,6 +957,14 @@ val callsCount = TextView(this).apply {
 }
 
 root.addView(callsCount)
+val separator = View(this).apply {
+    setBackgroundColor(Color.LTGRAY)
+}
+
+root.addView(
+    separator,
+    LinearLayout.LayoutParams(-1, dp(1))
+)
 if (calls.length() == 0) {
     val empty = TextView(this).apply {
         text = "Aucun appel pour le moment"
