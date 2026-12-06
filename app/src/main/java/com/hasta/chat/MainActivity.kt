@@ -967,6 +967,7 @@ when (label) {
     "Messages" -> onCreate(Bundle())
     "Contacts" -> openContacts()
     "Appels" -> openCalls()
+    "Profil" -> openProfile()
 }
         }
         parent.addView(item, LinearLayout.LayoutParams(0, -2, 1f))
