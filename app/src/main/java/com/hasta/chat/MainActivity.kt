@@ -980,6 +980,12 @@ if (!savedPhoto.isNullOrEmpty()) {
 }
 root.addView(nameLabel)
     root.addView(name)
+    val phoneLabel = TextView(this).apply {
+    text = "Numéro de téléphone"
+    textSize = 14f
+    setTextColor(muted)
+}
+root.addView(phoneLabel)
     root.addView(phone)
     val saveName = TextView(this).apply {
     text = "Enregistrer mes informations"
