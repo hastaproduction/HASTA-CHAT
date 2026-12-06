@@ -943,7 +943,13 @@ val profilePhoto = ImageView(this).apply {
     gravity = Gravity.CENTER
     setTextColor(blue)
     setPadding(dp(12), dp(12), dp(12), dp(12))
-}
+
+    setOnClickListener {
+        val intent = Intent(Intent.ACTION_GET_CONTENT)
+        intent.type = "image/*"
+        startActivityForResult(intent, 200)
+    }
+    }
 
 root.addView(changePhoto)
     root.addView(info)
