@@ -1024,8 +1024,8 @@ elevation = dp(2).toFloat()
     true
         }
 
-        root.addView(
-            item,
+        callsContainer.addView(
+    item,
             LinearLayout.LayoutParams(-1, -2).apply {
                 bottomMargin = dp(10)
             }
