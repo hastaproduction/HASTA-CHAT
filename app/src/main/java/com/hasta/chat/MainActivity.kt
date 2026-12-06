@@ -1702,6 +1702,31 @@ root.addView(changePhoto)
         bottomMargin = dp(12)
     })
 
+    val copyProfileName = TextView(this).apply {
+        text = "Copier mon nom"
+        textSize = 15f
+        gravity = Gravity.CENTER
+        setTextColor(blue)
+        setPadding(dp(12), dp(12), dp(12), dp(12))
+        background = rounded(Color.WHITE, 14)
+        setOnClickListener {
+            val profileName = name.text.toString().trim()
+            if (profileName.isEmpty()) {
+                Toast.makeText(this@MainActivity, "Ajoute d'abord ton nom", Toast.LENGTH_SHORT).show()
+            } else {
+                val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                clipboard.setPrimaryClip(android.content.ClipData.newPlainText("Mon nom HASTA CHAT", profileName))
+                Toast.makeText(this@MainActivity, "Nom copié", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+    root.addView(copyProfileName, LinearLayout.LayoutParams(
+        LinearLayout.LayoutParams.MATCH_PARENT,
+        dp(50)
+    ).apply {
+        bottomMargin = dp(12)
+    })
+
     root.addView(info)
 
     setContentView(root)
