@@ -948,6 +948,9 @@ callButton.setOnClickListener {
     }
 }
 
+    val calls = loadCalls()
+
+if (calls.length() == 0) {
     val empty = TextView(this).apply {
         text = "Aucun appel pour le moment"
         textSize = 16f
@@ -955,10 +958,33 @@ callButton.setOnClickListener {
         setTextColor(muted)
     }
 
-    root.addView(
-        empty,
-        LinearLayout.LayoutParams(-1, 0, 1f)
-    )
+    root.addView(empty, LinearLayout.LayoutParams(-1, 0, 1f))
+} else {
+    for (i in 0 until calls.length()) {
+        val call = calls.getJSONObject(i)
+        val name = call.getString("name")
+        val phone = call.getString("phone")
+        val date = java.text.SimpleDateFormat(
+            "dd/MM/yyyy à HH:mm",
+            java.util.Locale.getDefault()
+        ).format(java.util.Date(call.getLong("date")))
+
+        val item = TextView(this).apply {
+            text = "📞 $name\n$phone\n$date"
+            textSize = 16f
+            setTextColor(navy)
+            setPadding(dp(14), dp(14), dp(14), dp(14))
+            background = rounded(Color.WHITE, 12)
+        }
+
+        root.addView(
+            item,
+            LinearLayout.LayoutParams(-1, -2).apply {
+                bottomMargin = dp(10)
+            }
+        )
+    }
+}
 
     setContentView(root)
       }
