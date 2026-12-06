@@ -907,7 +907,12 @@ val item = LinearLayout(this).apply {
         setTextColor(navy)
         typeface = Typeface.DEFAULT_BOLD
     }
-
+val profilePhoto = ImageView(this).apply {
+    setImageResource(android.R.drawable.ic_menu_camera)
+    scaleType = ImageView.ScaleType.CENTER_CROP
+    background = circle(blue)
+    setPadding(dp(20), dp(20), dp(20), dp(20))
+}
     val name = TextView(this).apply {
         text = "Utilisateur HASTA"
         textSize = 22f
