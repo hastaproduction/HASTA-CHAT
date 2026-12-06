@@ -1020,6 +1020,14 @@ for (i in 0 until savedMessages.length()) {
         setPadding(dp(8), dp(2), dp(14), dp(4))
     }
     root.addView(characterCount)
+    val draftStatus = TextView(this).apply {
+        text = "Aucun brouillon"
+        textSize = 10f
+        setTextColor(muted)
+        gravity = Gravity.END
+        setPadding(dp(8), 0, dp(14), dp(5))
+    }
+    root.addView(draftStatus)
     input.addTextChangedListener(object : android.text.TextWatcher {
         override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
         override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
@@ -1041,6 +1049,7 @@ for (i in 0 until savedMessages.length()) {
                 }
             )
             val hasText = !s.isNullOrBlank()
+            draftStatus.text = if (hasText) "Brouillon enregistré automatiquement" else "Aucun brouillon"
             send.isEnabled = hasText
             send.alpha = if (hasText) 1f else 0.5f
         }
@@ -1062,6 +1071,7 @@ for (i in 0 until savedMessages.length()) {
         }
     )
     val hasRestoredDraft = !input.text.isNullOrBlank()
+    draftStatus.text = if (hasRestoredDraft) "Brouillon enregistré automatiquement" else "Aucun brouillon"
     send.isEnabled = hasRestoredDraft
     send.alpha = if (hasRestoredDraft) 1f else 0.5f
 
