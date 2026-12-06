@@ -719,6 +719,9 @@ private fun copyMessageToClipboard(message: String) {
         setOnClickListener {
             val sent = loadMessages(name)
             val received = loadReceivedMessages(name)
+            val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+            val sentTimes = JSONArray(prefs.getString("message_times_$name", "[]"))
+            val receivedTimes = JSONArray(prefs.getString("received_times_$name", "[]"))
             if (sent.length() == 0 && received.length() == 0) {
                 Toast.makeText(this@MainActivity, "Aucun message à partager", Toast.LENGTH_SHORT).show()
             } else {
@@ -727,13 +730,19 @@ private fun copyMessageToClipboard(message: String) {
                     if (sent.length() > 0) {
                         append("Mes messages :\n")
                         for (i in 0 until sent.length()) {
-                            append("• ").append(sent.optString(i)).append("\n")
+                            val time = formatMessageTime(sentTimes.optLong(i, 0L))
+                            append("• ")
+                            if (time.isNotEmpty()) append("[$time] ")
+                            append(sent.optString(i)).append("\n")
                         }
                     }
                     if (received.length() > 0) {
                         append("\nMessages reçus :\n")
                         for (i in 0 until received.length()) {
-                            append("• ").append(received.optString(i)).append("\n")
+                            val time = formatMessageTime(receivedTimes.optLong(i, 0L))
+                            append("• ")
+                            if (time.isNotEmpty()) append("[$time] ")
+                            append(received.optString(i)).append("\n")
                         }
                     }
                 }
