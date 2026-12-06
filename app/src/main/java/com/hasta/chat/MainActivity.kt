@@ -1011,7 +1011,18 @@ for (i in 0 until savedMessages.length()) {
         alpha = 0.5f
     }
 
+    val clearDraft = TextView(this).apply {
+        text = "✕"
+        textSize = 18f
+        setTextColor(muted)
+        gravity = Gravity.CENTER
+        setPadding(dp(10), dp(8), dp(10), dp(8))
+        visibility = View.GONE
+        setOnClickListener { input.text?.clear() }
+    }
+
     inputBar.addView(input, LinearLayout.LayoutParams(0, -2, 1f))
+    inputBar.addView(clearDraft)
     inputBar.addView(send)
     root.addView(inputBar)
 
@@ -1053,6 +1064,7 @@ for (i in 0 until savedMessages.length()) {
             )
             val hasText = !s.isNullOrBlank()
             draftStatus.text = if (hasText) "Brouillon enregistré automatiquement" else "Aucun brouillon"
+            clearDraft.visibility = if (hasText) View.VISIBLE else View.GONE
             send.isEnabled = hasText
             send.alpha = if (hasText) 1f else 0.5f
         }
@@ -1075,6 +1087,7 @@ for (i in 0 until savedMessages.length()) {
     )
     val hasRestoredDraft = !input.text.isNullOrBlank()
     draftStatus.text = if (hasRestoredDraft) "Brouillon enregistré automatiquement" else "Aucun brouillon"
+    clearDraft.visibility = if (hasRestoredDraft) View.VISIBLE else View.GONE
     send.isEnabled = hasRestoredDraft
     send.alpha = if (hasRestoredDraft) 1f else 0.5f
 
