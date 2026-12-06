@@ -714,6 +714,15 @@ root.addView(header)
 
     root.addView(addButton)
 
+    val contactsCount = TextView(this).apply {
+        textSize = 15f
+        setTypeface(null, android.graphics.Typeface.BOLD)
+        setTextColor(muted)
+        gravity = Gravity.CENTER
+        setPadding(dp(8), dp(14), dp(8), dp(14))
+    }
+    root.addView(contactsCount)
+
     val list = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
     }
@@ -726,6 +735,11 @@ root.addView(header)
         list.removeAllViews()
 
         val contacts = loadContacts()
+        contactsCount.text = if (contacts.length() == 1) {
+            "👥 1 contact enregistré"
+        } else {
+            "👥 ${contacts.length()} contacts enregistrés"
+        }
 
         for (i in 0 until contacts.length()) {
             val contact = contacts.getJSONObject(i)
