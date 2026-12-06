@@ -986,6 +986,7 @@ if (!savedPhoto.isNullOrEmpty()) {
     setOnClickListener {
         val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
         prefs.edit().putString("profile_name", name.text.toString()).apply()
+        prefs.edit().putString("profile_phone", phone.text.toString()).apply()
     }
 }
 
