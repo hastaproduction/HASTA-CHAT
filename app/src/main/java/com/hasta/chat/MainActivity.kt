@@ -979,6 +979,8 @@ if (!savedPhoto.isNullOrEmpty()) {
     setTextColor(muted)
 }
 root.addView(nameLabel)
+name.background = rounded(Color.WHITE, 12)
+name.setPadding(dp(12), 0, dp(12), 0)
     root.addView(name, LinearLayout.LayoutParams(
     LinearLayout.LayoutParams.MATCH_PARENT,
     dp(50)
