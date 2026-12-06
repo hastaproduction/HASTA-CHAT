@@ -1919,6 +1919,8 @@ phone.setPadding(dp(12), 0, dp(12), 0)
     val profileStatus = TextView(this).apply {
         textSize = 13f
         gravity = Gravity.CENTER
+        contentDescription = "État de complétion du profil"
+        accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
         setPadding(dp(10), dp(8), dp(10), dp(8))
     }
     val updateProfileStatus = {
@@ -1955,6 +1957,8 @@ phone.setPadding(dp(12), 0, dp(12), 0)
 val saveName = TextView(this).apply {
     elevation = dp(4).toFloat()
     text = "Enregistrer mes informations"
+    contentDescription = "Enregistrer le nom et le numéro de téléphone du profil"
+    minHeight = dp(44)
     textSize = 16f
     gravity = Gravity.CENTER
     setTextColor(Color.WHITE)
