@@ -1612,6 +1612,12 @@ root.addView(changePhoto)
         setOnClickListener {
             val profileName = name.text.toString().trim()
             val profilePhone = phone.text.toString().trim()
+            if (profileName.isEmpty()) {
+                name.error = "Veuillez saisir votre nom"
+                name.requestFocus()
+                Toast.makeText(this@MainActivity, "Ajoute ton nom avant de partager ton profil", Toast.LENGTH_SHORT).show()
+                return@setOnClickListener
+            }
             val profileDetails = buildString {
                 append("Mon profil HASTA CHAT\\n")
                 append("Nom : $profileName")
