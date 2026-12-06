@@ -743,7 +743,7 @@ root.addView(header)
 
         if (contacts.length() == 0) {
             val empty = TextView(this).apply {
-                text = "👥 Aucun contact pour le moment\\n\\nAppuyez sur « + Ajouter un contact » pour commencer."
+                text = "👥 Aucun contact pour le moment\n\nAppuyez sur « + Ajouter un contact » pour commencer."
                 textSize = 16f
                 gravity = Gravity.CENTER
                 setTextColor(muted)
