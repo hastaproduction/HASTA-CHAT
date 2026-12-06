@@ -951,7 +951,7 @@ callButton.setOnClickListener {
     val calls = loadCalls()
 val callsCount = TextView(this).apply {
     text = if (calls.length() == 1) {
-    "1 appel enregistré"
+    "📋 1 appel enregistré"
 } else {
     "${calls.length()} appels enregistrés"
     }
