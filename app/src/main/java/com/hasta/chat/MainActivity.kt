@@ -738,6 +738,23 @@ private fun copyMessageToClipboard(message: String) {
 
     header.addView(contactHeader)
 
+    if (contactPhone.isNotEmpty()) {
+        val callContact = TextView(this).apply {
+            text = "☎"
+            textSize = 23f
+            setTextColor(Color.WHITE)
+            gravity = Gravity.CENTER
+            setPadding(dp(10), dp(4), dp(8), dp(4))
+            contentDescription = "Appeler $name"
+            setOnClickListener {
+                saveCall(name, contactPhone)
+                val dial = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$contactPhone"))
+                startActivity(dial)
+            }
+        }
+        header.addView(callContact)
+    }
+
     val shareConversation = TextView(this).apply {
         text = "↗"
         textSize = 25f
