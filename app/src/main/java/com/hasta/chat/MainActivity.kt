@@ -1601,6 +1601,39 @@ root.addView(changePhoto)
         }
     }
     root.addView(removePhoto)
+
+    val shareProfile = TextView(this).apply {
+        text = "Partager mon profil"
+        textSize = 15f
+        gravity = Gravity.CENTER
+        setTextColor(Color.WHITE)
+        setPadding(dp(14), dp(12), dp(14), dp(12))
+        background = rounded(navy, 16)
+        setOnClickListener {
+            val profileName = name.text.toString().trim()
+            val profilePhone = phone.text.toString().trim()
+            val profileDetails = buildString {
+                append("Mon profil HASTA CHAT\\n")
+                append("Nom : $profileName")
+                if (profilePhone.isNotEmpty()) {
+                    append("\\nTéléphone : $profilePhone")
+                }
+            }
+            val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                type = "text/plain"
+                putExtra(Intent.EXTRA_TEXT, profileDetails)
+            }
+            startActivity(Intent.createChooser(shareIntent, "Partager mon profil"))
+        }
+    }
+    root.addView(shareProfile, LinearLayout.LayoutParams(
+        LinearLayout.LayoutParams.MATCH_PARENT,
+        dp(52)
+    ).apply {
+        topMargin = dp(12)
+        bottomMargin = dp(12)
+    })
+
     root.addView(info)
 
     setContentView(root)
