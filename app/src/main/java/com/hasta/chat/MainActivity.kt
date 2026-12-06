@@ -956,6 +956,7 @@ val callsCount = TextView(this).apply {
 "📋 ${calls.length()} appels enregistrés"
     }
     textSize = 15f
+    setTypeface(null, android.graphics.Typeface.BOLD)
     setTextColor(muted)
     gravity = Gravity.CENTER
     setPadding(0, dp(12), 0, dp(12))
