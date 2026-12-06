@@ -991,6 +991,7 @@ for (i in 0 until savedMessages.length()) {
     val draftKey = "draft_$name"
     val input = EditText(this).apply {
         hint = "Écrire un message..."
+        contentDescription = "Zone de rédaction d'un message pour $name"
         setSingleLine(false)
         minLines = 1
         maxLines = 4
