@@ -976,6 +976,10 @@ if (calls.length() == 0) {
             setPadding(dp(14), dp(14), dp(14), dp(14))
             background = rounded(Color.WHITE, 12)
         }
+        item.setOnClickListener {
+    val dial = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$phone"))
+    startActivity(dial)
+        }
 
         root.addView(
             item,
