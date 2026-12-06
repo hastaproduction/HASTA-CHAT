@@ -1621,6 +1621,9 @@ val item = LinearLayout(this).apply {
     val callButton = TextView(this).apply {
     text = "📞 Passer un appel"
     textSize = 16f
+    contentDescription = "Passer un appel"
+    minWidth = dp(44)
+    minHeight = dp(44)
     gravity = Gravity.CENTER
     setTextColor(Color.WHITE)
     setPadding(dp(12), dp(14), dp(12), dp(14))
