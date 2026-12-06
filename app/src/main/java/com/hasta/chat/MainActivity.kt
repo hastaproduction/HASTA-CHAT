@@ -945,8 +945,10 @@ val profilePhoto = ImageView(this).apply {
     setPadding(dp(12), dp(12), dp(12), dp(12))
 
     setOnClickListener {
-        val intent = Intent(Intent.ACTION_GET_CONTENT)
-        intent.type = "image/*"
+        val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
+    addCategory(Intent.CATEGORY_OPENABLE)
+    type = "image/*"
+        }
         startActivityForResult(intent, 200)
     }
     }
