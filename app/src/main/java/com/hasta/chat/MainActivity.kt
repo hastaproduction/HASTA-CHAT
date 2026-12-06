@@ -796,6 +796,8 @@ for (i in 0 until savedMessages.length()) {
         setTextColor(blue)
         setPadding(dp(12), dp(12), dp(8), dp(12))
         setTypeface(null, Typeface.BOLD)
+        isEnabled = false
+        alpha = 0.5f
     }
 
     inputBar.addView(input, LinearLayout.LayoutParams(0, -2, 1f))
@@ -815,6 +817,9 @@ for (i in 0 until savedMessages.length()) {
         override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
             val total = s?.length ?: 0
             characterCount.text = if (total == 1) "1 caractère" else "$total caractères"
+            val hasText = !s.isNullOrBlank()
+            send.isEnabled = hasText
+            send.alpha = if (hasText) 1f else 0.5f
         }
         override fun afterTextChanged(s: android.text.Editable?) {}
     })
