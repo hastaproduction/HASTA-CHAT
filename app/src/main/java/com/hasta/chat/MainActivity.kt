@@ -937,6 +937,15 @@ val profilePhoto = ImageView(this).apply {
     }
 )
     root.addView(name)
+    val changePhoto = TextView(this).apply {
+    text = "Changer ma photo"
+    textSize = 15f
+    gravity = Gravity.CENTER
+    setTextColor(blue)
+    setPadding(dp(12), dp(12), dp(12), dp(12))
+}
+
+root.addView(changePhoto)
     root.addView(info)
 
     setContentView(root)
