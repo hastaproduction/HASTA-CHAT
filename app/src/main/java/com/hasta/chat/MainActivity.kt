@@ -315,6 +315,13 @@ private fun formatMessageTime(timestamp: Long): String {
     if (timestamp <= 0L) return ""
     return SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date(timestamp))
 }
+
+private fun copyMessageToClipboard(message: String) {
+    val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+    clipboard.setPrimaryClip(android.content.ClipData.newPlainText("Message HASTA CHAT", message))
+    Toast.makeText(this, "Message copié", Toast.LENGTH_SHORT).show()
+}
+
     private val navy = Color.rgb(20, 35, 65)
     private val blue = Color.rgb(35, 105, 220)
     private val muted = Color.rgb(125, 137, 155)
@@ -722,6 +729,10 @@ for (i in 0 until savedMessages.length()) {
         setLineSpacing(dp(3).toFloat(), 1f)
         maxWidth = dp(280)
         background = rounded(blue, 18)
+        setOnLongClickListener {
+            copyMessageToClipboard(text.toString())
+            true
+        }
     }
     val bubbleColumn = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
@@ -813,6 +824,10 @@ for (i in 0 until savedMessages.length()) {
                 setLineSpacing(dp(3).toFloat(), 1f)
                 maxWidth = dp(280)
                 background = rounded(blue, 18)
+                setOnLongClickListener {
+                    copyMessageToClipboard(text.toString())
+                    true
+                }
             }
 
             val sentRow = LinearLayout(this).apply {
@@ -905,6 +920,10 @@ for (i in 0 until savedMessages.length()) {
             maxWidth = dp(280)
             background = rounded(Color.WHITE, 18)
             elevation = dp(1).toFloat()
+            setOnLongClickListener {
+                copyMessageToClipboard(text.toString())
+                true
+            }
         }
 
         row.addView(avatar)
