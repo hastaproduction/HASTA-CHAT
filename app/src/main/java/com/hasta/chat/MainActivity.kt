@@ -832,6 +832,9 @@ private fun copyMessageToClipboard(message: String) {
     val shareConversation = TextView(this).apply {
         text = "↗"
         textSize = 25f
+        contentDescription = "Partager la conversation avec $name"
+        minWidth = dp(44)
+        minHeight = dp(44)
         setTextColor(Color.WHITE)
         gravity = Gravity.CENTER
         setPadding(dp(14), dp(4), dp(4), dp(4))
