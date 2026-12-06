@@ -1511,7 +1511,7 @@ name.setPadding(dp(12), 0, dp(12), 0)
     bottomMargin = dp(15)
 })
     val phoneLabel = TextView(this).apply {
-    text = "Numéro de téléphone"
+    text = "Numéro de téléphone (facultatif)"
     textSize = 14f
     setTextColor(muted)
 }
