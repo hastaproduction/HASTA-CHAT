@@ -41,6 +41,23 @@ private val PICK_CONTACT_IMAGE = 1001
     val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
     return JSONArray(prefs.getString("contacts", "[]"))
     }
+    private fun saveCall(name: String, phone: String) {
+    val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+    val calls = loadCalls()
+
+    val call = org.json.JSONObject()
+    call.put("name", name)
+    call.put("phone", phone)
+    call.put("date", System.currentTimeMillis())
+
+    calls.put(0, call)
+    prefs.edit().putString("calls", calls.toString()).apply()
+}
+
+private fun loadCalls(): JSONArray {
+    val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+    return JSONArray(prefs.getString("calls", "[]"))
+}
     private fun deleteContact(position: Int) {
     val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
     val contacts = loadContacts()
