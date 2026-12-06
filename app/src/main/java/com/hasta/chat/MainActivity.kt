@@ -2005,6 +2005,7 @@ root.addView(saveName, LinearLayout.LayoutParams(
 
     val resetProfileChanges = TextView(this).apply {
         text = "Annuler les modifications"
+        contentDescription = "Annuler les modifications du profil et restaurer les informations enregistrées"
         textSize = 14f
         gravity = Gravity.CENTER
         setTextColor(muted)
@@ -2073,6 +2074,7 @@ root.addView(changePhoto)
 
     val shareProfile = TextView(this).apply {
         text = "Partager mon profil"
+        contentDescription = "Partager mon nom et mon numéro de téléphone"
         textSize = 15f
         gravity = Gravity.CENTER
         setTextColor(Color.WHITE)
@@ -2111,6 +2113,7 @@ root.addView(changePhoto)
 
     val copyPhone = TextView(this).apply {
         text = "Copier mon numéro"
+        contentDescription = "Copier le numéro de téléphone du profil"
         textSize = 15f
         gravity = Gravity.CENTER
         setTextColor(blue)
@@ -2136,6 +2139,7 @@ root.addView(changePhoto)
 
     val copyProfileName = TextView(this).apply {
         text = "Copier mon nom"
+        contentDescription = "Copier le nom du profil"
         textSize = 15f
         gravity = Gravity.CENTER
         setTextColor(blue)
@@ -2161,6 +2165,7 @@ root.addView(changePhoto)
 
     val copyProfileDetails = TextView(this).apply {
         text = "Copier mes coordonnées"
+        contentDescription = "Copier le nom et le numéro de téléphone du profil"
         textSize = 15f
         gravity = Gravity.CENTER
         setTextColor(blue)
