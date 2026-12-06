@@ -989,7 +989,32 @@ if (calls.length() == 0) {
         )
     }
 }
+val clearButton = TextView(this).apply {
+    text = "🗑️ Effacer l'historique"
+    textSize = 15f
+    gravity = Gravity.CENTER
+    setTextColor(Color.WHITE)
+    setPadding(dp(12), dp(14), dp(12), dp(14))
+    background = rounded(Color.RED, 12)
+}
 
+root.addView(clearButton)
+
+clearButton.setOnClickListener {
+    AlertDialog.Builder(this)
+        .setTitle("Effacer l'historique")
+        .setMessage("Voulez-vous vraiment supprimer tous les appels enregistrés ?")
+        .setNegativeButton("Annuler", null)
+        .setPositiveButton("Supprimer") { _, _ ->
+            getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+                .edit()
+                .putString("calls", "[]")
+                .apply()
+
+            openCalls()
+        }
+        .show()
+}
     setContentView(root)
       }
       private fun openProfile() {
