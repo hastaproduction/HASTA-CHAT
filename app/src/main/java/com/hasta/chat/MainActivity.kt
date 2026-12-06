@@ -1634,6 +1634,31 @@ root.addView(changePhoto)
         bottomMargin = dp(12)
     })
 
+    val copyPhone = TextView(this).apply {
+        text = "Copier mon numéro"
+        textSize = 15f
+        gravity = Gravity.CENTER
+        setTextColor(blue)
+        setPadding(dp(12), dp(12), dp(12), dp(12))
+        background = rounded(Color.WHITE, 14)
+        setOnClickListener {
+            val profilePhone = phone.text.toString().trim()
+            if (profilePhone.isEmpty()) {
+                Toast.makeText(this@MainActivity, "Ajoute d'abord ton numéro de téléphone", Toast.LENGTH_SHORT).show()
+            } else {
+                val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                clipboard.setPrimaryClip(android.content.ClipData.newPlainText("Mon numéro HASTA CHAT", profilePhone))
+                Toast.makeText(this@MainActivity, "Numéro copié", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+    root.addView(copyPhone, LinearLayout.LayoutParams(
+        LinearLayout.LayoutParams.MATCH_PARENT,
+        dp(50)
+    ).apply {
+        bottomMargin = dp(12)
+    })
+
     root.addView(info)
 
     setContentView(root)
