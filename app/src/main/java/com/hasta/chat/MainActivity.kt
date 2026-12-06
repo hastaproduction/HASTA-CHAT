@@ -949,7 +949,14 @@ callButton.setOnClickListener {
 }
 
     val calls = loadCalls()
+val callsCount = TextView(this).apply {
+    text = "${calls.length()} appel(s) enregistré(s)"
+    textSize = 14f
+    setTextColor(muted)
+    setPadding(0, dp(12), 0, dp(12))
+}
 
+root.addView(callsCount)
 if (calls.length() == 0) {
     val empty = TextView(this).apply {
         text = "Aucun appel pour le moment"
