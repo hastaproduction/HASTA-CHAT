@@ -1602,7 +1602,11 @@ val item = LinearLayout(this).apply {
 
     val back = TextView(this).apply {
         text = "‹"
+        contentDescription = "Retour à l'écran précédent"
+        minWidth = dp(44)
+        minHeight = dp(44)
         textSize = 36f
+        gravity = Gravity.CENTER
         setTextColor(navy)
         setPadding(0, 0, dp(20), 0)
         setOnClickListener {
