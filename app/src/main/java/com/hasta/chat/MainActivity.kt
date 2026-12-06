@@ -933,14 +933,17 @@ val savedPhoto = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
 
 if (!savedPhoto.isNullOrEmpty()) {
     profilePhoto.setImageURI(Uri.parse(savedPhoto))
+}val name = EditText(this).apply {
+    setText(
+        getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+            .getString("profile_name", "Utilisateur HASTA")
+    )
+    textSize = 20f
+    setTextColor(navy)
+    gravity = Gravity.CENTER
+    hint = "Ton nom"
+    singleLine = true
 }
-    val name = TextView(this).apply {
-        text = "Utilisateur HASTA"
-        textSize = 22f
-        setTextColor(navy)
-        gravity = Gravity.CENTER
-    }
-
     val info = TextView(this).apply {
         text = "Bienvenue sur HASTA CHAT"
         textSize = 15f
