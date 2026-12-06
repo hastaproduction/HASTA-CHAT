@@ -990,7 +990,7 @@ for (i in 0 until savedMessages.length()) {
 
     val draftKey = "draft_$name"
     val input = EditText(this).apply {
-        hint = "Écrire un message..."
+        hint = "Écrire à $name..."
         contentDescription = "Zone de rédaction d'un message pour $name"
         inputType = android.text.InputType.TYPE_CLASS_TEXT or
             android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES or
