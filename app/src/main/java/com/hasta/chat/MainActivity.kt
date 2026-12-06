@@ -988,12 +988,14 @@ for (i in 0 until savedMessages.length()) {
         setBackgroundColor(Color.WHITE)
     }
 
+    val draftKey = "draft_$name"
     val input = EditText(this).apply {
         hint = "Écrire un message..."
         setSingleLine(true)
         filters = arrayOf(android.text.InputFilter.LengthFilter(1000))
         imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_SEND
         textSize = 15f
+        setText(getSharedPreferences("hasta_chat", Context.MODE_PRIVATE).getString(draftKey, ""))
     }
 
     val send = TextView(this).apply {
@@ -1022,6 +1024,10 @@ for (i in 0 until savedMessages.length()) {
         override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
         override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
             val total = s?.length ?: 0
+            getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+                .edit()
+                .putString(draftKey, s?.toString().orEmpty())
+                .apply()
             characterCount.text = when {
                 total >= 950 -> "$total/1000 caractères · limite proche"
                 total >= 800 -> "$total/1000 caractères"
@@ -1134,6 +1140,10 @@ for (i in 0 until savedMessages.length()) {
             emptyConversation.visibility = View.GONE
 
             input.text.clear()
+            getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+                .edit()
+                .remove(draftKey)
+                .apply()
             scroll.post { scroll.fullScroll(View.FOCUS_DOWN) }
         }
     }
