@@ -903,6 +903,28 @@ val item = LinearLayout(this).apply {
 }
 
 root.addView(callButton)
+callButton.setOnClickListener {
+    val contacts = loadContacts()
+
+    if (contacts.length() == 0) {
+        Toast.makeText(this, "Aucun contact disponible", Toast.LENGTH_SHORT).show()
+    } else {
+        val names = Array(contacts.length()) { i ->
+            val contact = contacts.getJSONObject(i)
+            "${contact.getString("name")} - ${contact.getString("phone")}"
+        }
+
+        AlertDialog.Builder(this)
+            .setTitle("Choisir un contact")
+            .setItems(names) { _, which ->
+                val phone = contacts.getJSONObject(which).getString("phone")
+                val dial = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$phone"))
+                startActivity(dial)
+            }
+            .setNegativeButton("Annuler", null)
+            .show()
+    }
+}
 
     val empty = TextView(this).apply {
         text = "Aucun appel pour le moment"
