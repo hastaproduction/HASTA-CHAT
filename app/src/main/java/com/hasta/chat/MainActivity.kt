@@ -979,7 +979,7 @@ callsScroll.addView(callsContainer)
 root.addView(callsScroll, LinearLayout.LayoutParams(-1, 0, 1f))
 if (calls.length() == 0) {
     val empty = TextView(this).apply {
-        text = "Aucun appel pour le moment"
+        text = "📭 Aucun appel pour le moment\n\nVos appels apparaîtront ici."
         textSize = 16f
         gravity = Gravity.CENTER
         setTextColor(muted)
