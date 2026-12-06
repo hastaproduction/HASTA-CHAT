@@ -750,8 +750,9 @@ root.addView(header)
 val item = LinearLayout(this).apply {
     orientation = LinearLayout.HORIZONTAL
     gravity = Gravity.CENTER_VERTICAL
-    setPadding(dp(14), dp(14), dp(14), dp(14))
-    background = rounded(Color.WHITE, 12)
+    setPadding(dp(16), dp(16), dp(16), dp(16))
+    background = rounded(Color.WHITE, 16)
+    elevation = dp(3).toFloat()
 
     val avatar = ImageView(this@MainActivity).apply {
         scaleType = ImageView.ScaleType.CENTER_CROP
