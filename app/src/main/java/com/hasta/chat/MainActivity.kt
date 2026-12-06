@@ -893,6 +893,16 @@ val item = LinearLayout(this).apply {
     header.addView(back)
     header.addView(title)
     root.addView(header)
+    val callButton = TextView(this).apply {
+    text = "📞 Passer un appel"
+    textSize = 16f
+    gravity = Gravity.CENTER
+    setTextColor(Color.WHITE)
+    setPadding(dp(12), dp(14), dp(12), dp(14))
+    background = rounded(blue, 12)
+}
+
+root.addView(callButton)
 
     val empty = TextView(this).apply {
         text = "Aucun appel pour le moment"
