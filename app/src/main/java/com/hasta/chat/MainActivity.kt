@@ -979,7 +979,12 @@ if (!savedPhoto.isNullOrEmpty()) {
     setTextColor(muted)
 }
 root.addView(nameLabel)
-    root.addView(name)
+    root.addView(name, LinearLayout.LayoutParams(
+    LinearLayout.LayoutParams.MATCH_PARENT,
+    dp(50)
+).apply {
+    bottomMargin = dp(15)
+})
     val phoneLabel = TextView(this).apply {
     text = "Numéro de téléphone"
     textSize = 14f
