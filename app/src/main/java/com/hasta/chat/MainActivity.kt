@@ -800,6 +800,35 @@ private fun copyMessageToClipboard(message: String) {
         }
     }
     header.addView(shareConversation)
+
+    val clearConversation = TextView(this).apply {
+        text = "🗑"
+        textSize = 21f
+        setTextColor(Color.WHITE)
+        gravity = Gravity.CENTER
+        setPadding(dp(12), dp(4), dp(4), dp(4))
+        contentDescription = "Effacer la conversation"
+        setOnClickListener {
+            AlertDialog.Builder(this@MainActivity)
+                .setTitle("Effacer la conversation ?")
+                .setMessage("Tous les messages échangés avec $name seront supprimés définitivement de cet appareil.")
+                .setNegativeButton("Annuler", null)
+                .setPositiveButton("Effacer") { _, _ ->
+                    val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+                    prefs.edit()
+                        .remove("messages_$name")
+                        .remove("received_$name")
+                        .remove("message_times_$name")
+                        .remove("received_times_$name")
+                        .remove("message_status_$name")
+                        .apply()
+                    Toast.makeText(this@MainActivity, "Conversation effacée", Toast.LENGTH_SHORT).show()
+                    openChat(name)
+                }
+                .show()
+        }
+    }
+    header.addView(clearConversation)
     root.addView(header)
 
     val messages = LinearLayout(this).apply {
