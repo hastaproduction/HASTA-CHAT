@@ -995,7 +995,7 @@ if (calls.length() == 0) {
             textSize = 17f
 setTextColor(navy)
 setPadding(dp(20), dp(22), dp(20), dp(22))
-background = rounded(Color.WHITE, 16)
+background = rounded(Color.WHITE, 20)
 elevation = dp(2).toFloat()
         }
         item.setOnClickListener {
