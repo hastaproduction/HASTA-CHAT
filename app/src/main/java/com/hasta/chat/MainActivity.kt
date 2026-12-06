@@ -1004,6 +1004,8 @@ for (i in 0 until savedMessages.length()) {
     val send = TextView(this).apply {
         text = "ENVOYER"
         textSize = 12f
+        contentDescription = "Envoyer le message"
+        minHeight = dp(44)
         setTextColor(blue)
         setPadding(dp(12), dp(12), dp(8), dp(12))
         setTypeface(null, Typeface.BOLD)
@@ -1016,6 +1018,9 @@ for (i in 0 until savedMessages.length()) {
         textSize = 18f
         setTextColor(muted)
         gravity = Gravity.CENTER
+        contentDescription = "Effacer le brouillon"
+        minWidth = dp(44)
+        minHeight = dp(44)
         setPadding(dp(10), dp(8), dp(10), dp(8))
         visibility = View.GONE
         setOnClickListener { input.text?.clear() }
