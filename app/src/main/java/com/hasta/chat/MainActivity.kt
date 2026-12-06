@@ -76,16 +76,24 @@ class MainActivity : Activity() {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
 
+        val totalUnread = getTotalUnreadMessages()
+        val unreadLabel = if (totalUnread == 1) {
+            "1 message non lu"
+        } else {
+            "$totalUnread messages non lus"
+        }
+
         val notification = builder
             .setContentIntent(pendingIntent)
             .setSmallIcon(android.R.drawable.ic_dialog_email)
             .setContentTitle("Nouveau message de $contact")
-            .setContentText(message)
-            .setSubText("HASTA CHAT")
+            .setContentText("$message · $unreadLabel")
+            .setSubText("HASTA CHAT · $unreadLabel")
+            .setNumber(totalUnread)
             .setStyle(
                 Notification.BigTextStyle()
                     .setBigContentTitle("Message de $contact")
-                    .bigText(message)
+                    .bigText("$message\n\n$unreadLabel")
                     .setSummaryText("HASTA CHAT")
             )
             .setCategory(Notification.CATEGORY_MESSAGE)
