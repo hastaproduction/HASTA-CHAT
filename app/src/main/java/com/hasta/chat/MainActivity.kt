@@ -1695,6 +1695,8 @@ root.addView(callsScroll, LinearLayout.LayoutParams(-1, 0, 1f))
 if (calls.length() == 0) {
     val empty = TextView(this).apply {
         text = "📭 Aucun appel pour le moment\n\nVos appels apparaîtront ici."
+        contentDescription = "Aucun appel enregistré. Vos appels apparaîtront ici."
+        accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
         textSize = 16f
         gravity = Gravity.CENTER
         setLineSpacing(dp(6).toFloat(), 1f)
