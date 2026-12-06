@@ -316,6 +316,24 @@ private fun formatMessageTime(timestamp: Long): String {
     return SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date(timestamp))
 }
 
+private fun showMessageOptions(message: String) {
+    AlertDialog.Builder(this)
+        .setTitle("Options du message")
+        .setItems(arrayOf("📋 Copier le message", "↗️ Partager le message")) { _, choice ->
+            when (choice) {
+                0 -> copyMessageToClipboard(message)
+                1 -> {
+                    val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                        type = "text/plain"
+                        putExtra(Intent.EXTRA_TEXT, message)
+                    }
+                    startActivity(Intent.createChooser(shareIntent, "Partager le message"))
+                }
+            }
+        }
+        .show()
+}
+
 private fun copyMessageToClipboard(message: String) {
     val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
     clipboard.setPrimaryClip(android.content.ClipData.newPlainText("Message HASTA CHAT", message))
@@ -730,7 +748,7 @@ for (i in 0 until savedMessages.length()) {
         maxWidth = dp(280)
         background = rounded(blue, 18)
         setOnLongClickListener {
-            copyMessageToClipboard(text.toString())
+            showMessageOptions(text.toString())
             true
         }
     }
@@ -825,7 +843,7 @@ for (i in 0 until savedMessages.length()) {
                 maxWidth = dp(280)
                 background = rounded(blue, 18)
                 setOnLongClickListener {
-                    copyMessageToClipboard(text.toString())
+                    showMessageOptions(text.toString())
                     true
                 }
             }
@@ -921,7 +939,7 @@ for (i in 0 until savedMessages.length()) {
             background = rounded(Color.WHITE, 18)
             elevation = dp(1).toFloat()
             setOnLongClickListener {
-                copyMessageToClipboard(text.toString())
+                showMessageOptions(text.toString())
                 true
             }
         }
