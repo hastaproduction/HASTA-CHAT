@@ -1539,8 +1539,8 @@ phone.setPadding(dp(12), 0, dp(12), 0)
                 profileStatus.setTextColor(Color.rgb(190, 105, 25))
             }
             !hasPhone -> {
-                profileStatus.text = "ℹ️ Ajoute ton numéro pour compléter ton profil"
-                profileStatus.setTextColor(muted)
+                profileStatus.text = "✓ Profil prêt — numéro facultatif"
+                profileStatus.setTextColor(Color.rgb(35, 150, 85))
             }
             else -> {
                 profileStatus.text = "✓ Ton profil est complet"
