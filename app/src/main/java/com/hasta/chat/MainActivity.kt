@@ -1577,6 +1577,30 @@ root.addView(saveName, LinearLayout.LayoutParams(
     }
 
 root.addView(changePhoto)
+
+    val removePhoto = TextView(this).apply {
+        text = "Supprimer ma photo"
+        textSize = 14f
+        gravity = Gravity.CENTER
+        setTextColor(Color.rgb(210, 55, 65))
+        setPadding(dp(12), dp(10), dp(12), dp(10))
+        setOnClickListener {
+            AlertDialog.Builder(this@MainActivity)
+                .setTitle("Supprimer la photo ?")
+                .setMessage("Ta photo de profil sera remplacée par l'icône par défaut.")
+                .setNegativeButton("Annuler", null)
+                .setPositiveButton("Supprimer") { _, _ ->
+                    getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+                        .edit()
+                        .remove("profile_photo")
+                        .apply()
+                    Toast.makeText(this@MainActivity, "Photo de profil supprimée", Toast.LENGTH_SHORT).show()
+                    openProfile()
+                }
+                .show()
+        }
+    }
+    root.addView(removePhoto)
     root.addView(info)
 
     setContentView(root)
