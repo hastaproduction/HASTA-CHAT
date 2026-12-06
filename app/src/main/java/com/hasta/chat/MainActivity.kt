@@ -1046,6 +1046,7 @@ for (i in 0 until savedMessages.length()) {
         setTextColor(muted)
         gravity = Gravity.END
         setPadding(dp(8), 0, dp(14), dp(5))
+        accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
     }
     root.addView(draftStatus)
     input.addTextChangedListener(object : android.text.TextWatcher {
