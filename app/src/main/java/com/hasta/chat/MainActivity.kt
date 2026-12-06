@@ -437,7 +437,7 @@ private fun formatMessageTime(timestamp: Long): String {
             elevation = dp(8).toFloat()
         }
 
-        addNav(bottom, "Messages", true)
+        addNav(bottom, "Messages", true, 3)
         addNav(bottom, "Contacts", false)
         addNav(bottom, "Appels", false)
         addNav(bottom, "Profil", false)
@@ -1505,12 +1505,18 @@ root.addView(changePhoto)
     private fun addNav(
         parent: LinearLayout,
         label: String,
-        selected: Boolean
+        selected: Boolean,
+        unreadCount: Int = 0
     ) {
         val item = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
             setPadding(dp(4), dp(2), dp(4), dp(2))
+        }
+
+        val symbolRow = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER
         }
 
         val symbol = TextView(this).apply {
@@ -1524,6 +1530,23 @@ root.addView(changePhoto)
             gravity = Gravity.CENTER
             setTextColor(if (selected) blue else muted)
         }
+        symbolRow.addView(symbol)
+
+        if (unreadCount > 0) {
+            val unreadBadge = TextView(this).apply {
+                text = if (unreadCount > 99) "99+" else unreadCount.toString()
+                textSize = 9f
+                gravity = Gravity.CENTER
+                setTextColor(Color.WHITE)
+                setTypeface(null, Typeface.BOLD)
+                setPadding(dp(5), dp(2), dp(5), dp(2))
+                background = rounded(Color.rgb(230, 55, 75), 20)
+            }
+            val badgeParams = LinearLayout.LayoutParams(-2, -2).apply {
+                leftMargin = dp(3)
+            }
+            symbolRow.addView(unreadBadge, badgeParams)
+        }
 
         val title = TextView(this).apply {
             text = label
@@ -1534,7 +1557,7 @@ root.addView(changePhoto)
             setPadding(0, dp(3), 0, 0)
         }
 
-        item.addView(symbol)
+        item.addView(symbolRow)
         item.addView(title)
         item.setOnClickListener {
 when (label) {
