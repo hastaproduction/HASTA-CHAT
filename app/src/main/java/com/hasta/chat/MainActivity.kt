@@ -1668,6 +1668,8 @@ val callsCount = TextView(this).apply {
 } else {
 "📋 ${calls.length()} appels enregistrés"
     }
+    contentDescription = "Nombre d'appels enregistrés : ${calls.length()}"
+    accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
     textSize = 15f
     setTypeface(null, android.graphics.Typeface.BOLD)
     setTextColor(muted)
