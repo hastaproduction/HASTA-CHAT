@@ -1612,6 +1612,28 @@ root.addView(saveName, LinearLayout.LayoutParams(
         bottomMargin = dp(8)
     })
 
+    val resetProfileChanges = TextView(this).apply {
+        text = "Annuler les modifications"
+        textSize = 14f
+        gravity = Gravity.CENTER
+        setTextColor(muted)
+        setPadding(dp(12), dp(10), dp(12), dp(10))
+        setOnClickListener {
+            val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+            name.setText(prefs.getString("profile_name", "Utilisateur HASTA"))
+            phone.setText(prefs.getString("profile_phone", ""))
+            name.error = null
+            updateProfileStatus()
+            Toast.makeText(this@MainActivity, "Modifications annulées", Toast.LENGTH_SHORT).show()
+        }
+    }
+    root.addView(resetProfileChanges, LinearLayout.LayoutParams(
+        LinearLayout.LayoutParams.MATCH_PARENT,
+        dp(44)
+    ).apply {
+        bottomMargin = dp(8)
+    })
+
     val changePhoto = TextView(this).apply {
     text = "Changer ma photo"
     textSize = 15f
