@@ -996,7 +996,7 @@ if (calls.length() == 0) {
 setTextColor(navy)
 setPadding(dp(20), dp(22), dp(20), dp(22))
 background = rounded(Color.WHITE, 20)
-elevation = dp(2).toFloat()
+elevation = dp(4).toFloat()
         }
         item.setOnClickListener {
     val dial = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$phone"))
