@@ -1060,6 +1060,7 @@ for (i in 0 until savedMessages.length()) {
                 total >= 800 -> "$total/1000 caractères"
                 else -> "$total/1000 caractères"
             }
+            characterCount.contentDescription = "$total caractères sur 1000"
             characterCount.setTextColor(
                 when {
                     total >= 950 -> Color.rgb(210, 55, 55)
@@ -1083,6 +1084,7 @@ for (i in 0 until savedMessages.length()) {
         restoredLength >= 800 -> "$restoredLength/1000 caractères"
         else -> "$restoredLength/1000 caractères"
     }
+    characterCount.contentDescription = "$restoredLength caractères sur 1000"
     characterCount.setTextColor(
         when {
             restoredLength >= 950 -> Color.rgb(210, 55, 55)
