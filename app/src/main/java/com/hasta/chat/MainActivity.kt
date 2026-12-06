@@ -147,12 +147,15 @@ private fun saveMessage(contact: String, message: String): Long {
     val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
     val messages = JSONArray(prefs.getString("messages_$contact", "[]"))
     val times = JSONArray(prefs.getString("message_times_$contact", "[]"))
+    val statuses = JSONArray(prefs.getString("message_status_$contact", "[]"))
     val timestamp = System.currentTimeMillis()
     messages.put(message)
     times.put(timestamp)
+    statuses.put("Envoyé")
     prefs.edit()
         .putString("messages_$contact", messages.toString())
         .putString("message_times_$contact", times.toString())
+        .putString("message_status_$contact", statuses.toString())
         .apply()
     return timestamp
 }
@@ -179,6 +182,16 @@ private fun saveReceivedMessage(contact: String, message: String): Long {
 private fun loadReceivedMessages(contact: String): JSONArray {
     val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
     return JSONArray(prefs.getString("received_$contact", "[]"))
+}
+
+private fun markSentMessagesAsRead(contact: String) {
+    val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+    val messages = JSONArray(prefs.getString("messages_$contact", "[]"))
+    val statuses = JSONArray()
+    for (i in 0 until messages.length()) {
+        statuses.put("Lu")
+    }
+    prefs.edit().putString("message_status_$contact", statuses.toString()).apply()
 }
 
 private fun formatMessageTime(timestamp: Long): String {
@@ -531,6 +544,8 @@ val receivedTimes = JSONArray(getSharedPreferences("hasta_chat", Context.MODE_PR
     .getString("received_times_$name", "[]"))
 val sentTimes = JSONArray(getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
     .getString("message_times_$name", "[]"))
+val sentStatuses = JSONArray(getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+    .getString("message_status_$name", "[]"))
 
 for (i in 0 until receivedMessages.length()) {
     addReceivedMessage(
@@ -556,9 +571,11 @@ for (i in 0 until savedMessages.length()) {
         gravity = Gravity.END
         addView(bubble)
         val timeText = formatMessageTime(sentTimes.optLong(i, 0L))
-        if (timeText.isNotEmpty()) {
+        val statusText = sentStatuses.optString(i, "Envoyé")
+        if (timeText.isNotEmpty() || statusText.isNotEmpty()) {
             val time = TextView(this@MainActivity).apply {
-                text = timeText
+                text = listOf(timeText, if (statusText == "Lu") "✓✓ Lu" else "✓ Envoyé")
+                    .filter { it.isNotEmpty() }.joinToString(" · ")
                 textSize = 10f
                 setTextColor(muted)
                 gravity = Gravity.END
@@ -617,19 +634,9 @@ for (i in 0 until savedMessages.length()) {
             .setPositiveButton("Envoyer") { _, _ ->
                 val receivedText = receivedInput.text.toString().trim()
                 if (receivedText.isNotEmpty()) {
-                    val receivedMessages = loadReceivedMessages(name)
-
-for (i in 0 until receivedMessages.length()) {
-    addReceivedMessage(
-        messages,
-        name,
-        receivedMessages.getString(i)
-    )
-}
-val receivedAt = saveReceivedMessage(name, receivedText)
-
-                    addReceivedMessage(messages, name, receivedText, receivedAt)
-                    scroll.post { scroll.fullScroll(View.FOCUS_DOWN) }
+                    saveReceivedMessage(name, receivedText)
+                    markSentMessagesAsRead(name)
+                    openChat(name)
                 }
             }
             .setNegativeButton("Annuler", null)
@@ -682,7 +689,7 @@ val receivedAt = saveReceivedMessage(name, receivedText)
             }
             val sentAt = saveMessage(name, message)
             val sentTime = TextView(this).apply {
-                text = formatMessageTime(sentAt)
+                text = formatMessageTime(sentAt) + " · ✓ Envoyé"
                 textSize = 10f
                 setTextColor(muted)
                 gravity = Gravity.END
