@@ -933,7 +933,8 @@ val savedPhoto = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
 
 if (!savedPhoto.isNullOrEmpty()) {
     profilePhoto.setImageURI(Uri.parse(savedPhoto))
-}val name = EditText(this).apply {
+}
+          val name = EditText(this).apply {
     setText(
         getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
             .getString("profile_name", "Utilisateur HASTA")
