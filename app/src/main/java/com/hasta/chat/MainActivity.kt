@@ -768,11 +768,25 @@ val item = LinearLayout(this).apply {
 
     addView(avatar, LinearLayout.LayoutParams(dp(55), dp(55)))
 
-    val details = TextView(this@MainActivity).apply {
-        text = "$name\n$phone"
-        textSize = 16f
-        setTextColor(navy)
+    val details = LinearLayout(this@MainActivity).apply {
+        orientation = LinearLayout.VERTICAL
         setPadding(dp(14), 0, 0, 0)
+
+        val contactName = TextView(this@MainActivity).apply {
+            text = name
+            textSize = 16f
+            setTypeface(null, android.graphics.Typeface.BOLD)
+            setTextColor(navy)
+        }
+        addView(contactName)
+
+        val contactPhone = TextView(this@MainActivity).apply {
+            text = phone
+            textSize = 14f
+            setTextColor(muted)
+            setPadding(0, dp(4), 0, 0)
+        }
+        addView(contactPhone)
     }
 
     addView(details, LinearLayout.LayoutParams(0, -2, 1f))
