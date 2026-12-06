@@ -1767,9 +1767,12 @@ elevation = dp(4).toFloat()
 }
 val clearButton = TextView(this).apply {
     text = "🗑️ Effacer l'historique"
+    contentDescription = "Effacer tout l'historique des appels"
     textSize = 15f
     gravity = Gravity.CENTER
     setTextColor(Color.WHITE)
+    minWidth = dp(44)
+    minHeight = dp(44)
     setPadding(dp(12), dp(14), dp(12), dp(14))
     background = rounded(Color.RED, 12)
 }
