@@ -822,6 +822,8 @@ for (i in 0 until savedMessages.length()) {
     messages.addView(bubbleColumn, params)
 }
 
+    scroll.post { scroll.fullScroll(View.FOCUS_DOWN) }
+
     val inputBar = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
         gravity = Gravity.CENTER_VERTICAL
