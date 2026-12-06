@@ -786,6 +786,7 @@ for (i in 0 until savedMessages.length()) {
     val input = EditText(this).apply {
         hint = "Écrire un message..."
         setSingleLine(true)
+        imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_SEND
         textSize = 15f
     }
 
@@ -831,7 +832,7 @@ for (i in 0 until savedMessages.length()) {
             .show()
     }
 
-    send.setOnClickListener {
+    val sendMessage = {
         val message = input.text.toString().trim()
         if (message.isNotEmpty()) {
             val bubble = TextView(this).apply {
@@ -894,6 +895,17 @@ for (i in 0 until savedMessages.length()) {
 
             input.text.clear()
             scroll.post { scroll.fullScroll(View.FOCUS_DOWN) }
+        }
+    }
+
+    send.setOnClickListener { sendMessage() }
+    input.setOnEditorActionListener { _, actionId, _ ->
+        if (actionId == android.view.inputmethod.EditorInfo.IME_ACTION_SEND ||
+            actionId == android.view.inputmethod.EditorInfo.IME_ACTION_DONE) {
+            sendMessage()
+            true
+        } else {
+            false
         }
     }
 
