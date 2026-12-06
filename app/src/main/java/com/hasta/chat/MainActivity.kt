@@ -2027,8 +2027,10 @@ root.addView(saveName, LinearLayout.LayoutParams(
 
     val changePhoto = TextView(this).apply {
     text = "Changer ma photo"
+    contentDescription = "Changer la photo de profil"
     textSize = 15f
     gravity = Gravity.CENTER
+    minHeight = dp(44)
     setTextColor(blue)
     setPadding(dp(12), dp(12), dp(12), dp(12))
 
@@ -2045,8 +2047,10 @@ root.addView(changePhoto)
 
     val removePhoto = TextView(this).apply {
         text = "Supprimer ma photo"
+        contentDescription = "Supprimer la photo de profil"
         textSize = 14f
         gravity = Gravity.CENTER
+        minHeight = dp(44)
         setTextColor(Color.rgb(210, 55, 65))
         setPadding(dp(12), dp(10), dp(12), dp(10))
         setOnClickListener {
