@@ -528,8 +528,10 @@ for (i in 0 until receivedMessages.length()) {
             text = savedMessages.getString(i)
             textSize = 15f
             setTextColor(Color.WHITE)
-            setPadding(dp(14), dp(10), dp(14), dp(10))
-            background = rounded(blue, 16)
+            setPadding(dp(15), dp(12), dp(15), dp(12))
+            setLineSpacing(dp(3).toFloat(), 1f)
+            maxWidth = dp(280)
+            background = rounded(blue, 18)
         }
 
         val params = LinearLayout.LayoutParams(-2, -2)
@@ -608,8 +610,10 @@ saveReceivedMessage(name, receivedText)
                 text = message
                 textSize = 15f
                 setTextColor(Color.WHITE)
-                setPadding(dp(14), dp(10), dp(14), dp(10))
-                background = rounded(blue, 16)
+                setPadding(dp(15), dp(12), dp(15), dp(12))
+                setLineSpacing(dp(3).toFloat(), 1f)
+                maxWidth = dp(280)
+                background = rounded(blue, 18)
             }
 
             val sentRow = LinearLayout(this).apply {
@@ -682,9 +686,12 @@ saveReceivedMessage(name, receivedText)
         val bubble = TextView(this).apply {
             text = message
             textSize = 15f
-            setTextColor(Color.BLACK)
-            setPadding(dp(14), dp(10), dp(14), dp(10))
-            background = rounded(Color.LTGRAY, 16)
+            setTextColor(navy)
+            setPadding(dp(15), dp(12), dp(15), dp(12))
+            setLineSpacing(dp(3).toFloat(), 1f)
+            maxWidth = dp(280)
+            background = rounded(Color.WHITE, 18)
+            elevation = dp(1).toFloat()
         }
 
         row.addView(avatar)
