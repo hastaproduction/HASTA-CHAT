@@ -982,6 +982,8 @@ if (calls.length() == 0) {
         text = "📭 Aucun appel pour le moment\n\nVos appels apparaîtront ici."
         textSize = 16f
         gravity = Gravity.CENTER
+        setLineSpacing(dp(6).toFloat(), 1f)
+        setPadding(dp(24), dp(24), dp(24), dp(24))
         setTextColor(muted)
     }
 
