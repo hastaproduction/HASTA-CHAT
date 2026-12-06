@@ -1653,7 +1653,14 @@ override fun onBackPressed() {
     if (currentScreen != "home") {
         onCreate(Bundle())
     } else {
-        super.onBackPressed()
+        AlertDialog.Builder(this)
+            .setTitle("Quitter HASTA CHAT ?")
+            .setMessage("Voulez-vous vraiment fermer l'application ?")
+            .setNegativeButton("Annuler", null)
+            .setPositiveButton("Quitter") { _, _ ->
+                finish()
+            }
+            .show()
     }
 }
 
