@@ -955,7 +955,7 @@ val callsCount = TextView(this).apply {
 } else {
     "${calls.length()} appels enregistrés"
     }
-    textSize = 14f
+    textSize = 15f
     setTextColor(muted)
     setPadding(0, dp(12), 0, dp(12))
 }
