@@ -913,6 +913,15 @@ private fun copyMessageToClipboard(message: String) {
     root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
     val savedMessages = loadMessages(name)
     val receivedMessages = loadReceivedMessages(name)
+    val emptyConversation = TextView(this).apply {
+        text = "👋 Aucun message pour le moment.\nEnvoie le premier message pour commencer la conversation !"
+        textSize = 14f
+        setTextColor(muted)
+        gravity = Gravity.CENTER
+        setPadding(dp(24), dp(36), dp(24), dp(36))
+        visibility = if (savedMessages.length() == 0 && receivedMessages.length() == 0) View.VISIBLE else View.GONE
+    }
+    messages.addView(emptyConversation, LinearLayout.LayoutParams(-1, -2))
 
 val receivedTimes = JSONArray(getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
     .getString("received_times_$name", "[]"))
@@ -1108,6 +1117,7 @@ for (i in 0 until savedMessages.length()) {
             sentRow.addView(bubbleColumn)
             sentRow.addView(myAvatar)
             messages.addView(sentRow)
+            emptyConversation.visibility = View.GONE
 
             input.text.clear()
             scroll.post { scroll.fullScroll(View.FOCUS_DOWN) }
