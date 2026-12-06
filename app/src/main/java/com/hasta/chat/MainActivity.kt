@@ -673,6 +673,19 @@ private fun copyMessageToClipboard(message: String) {
         }
     }
 
+    val contactPhone = run {
+        var phone = ""
+        val savedContacts = loadContacts()
+        for (i in 0 until savedContacts.length()) {
+            val contact = savedContacts.getJSONObject(i)
+            if (contact.optString("name") == name) {
+                phone = contact.optString("phone", "")
+                break
+            }
+        }
+        phone
+    }
+
     val contactHeader = LinearLayout(this).apply {
     orientation = LinearLayout.HORIZONTAL
     gravity = Gravity.CENTER_VERTICAL
@@ -705,7 +718,22 @@ private fun copyMessageToClipboard(message: String) {
         setPadding(dp(12), 0, 0, 0)
     }
 
-    addView(title)
+    val contactInfo = LinearLayout(this@MainActivity).apply {
+        orientation = LinearLayout.VERTICAL
+        gravity = Gravity.CENTER_VERTICAL
+        addView(title)
+        if (contactPhone.isNotEmpty()) {
+            val phoneText = TextView(this@MainActivity).apply {
+                text = contactPhone
+                textSize = 12f
+                setTextColor(Color.LTGRAY)
+                setPadding(dp(12), dp(2), 0, 0)
+            }
+            addView(phoneText)
+        }
+    }
+
+    addView(contactInfo)
     }
 
     header.addView(contactHeader)
