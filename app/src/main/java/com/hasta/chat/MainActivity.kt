@@ -892,6 +892,42 @@ val item = LinearLayout(this).apply {
 
     setContentView(root)
       }
+      private fun openProfile() {
+    currentScreen = "profile"
+
+    val root = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        setPadding(dp(20), dp(20), dp(20), dp(20))
+        setBackgroundColor(page)
+    }
+
+    val title = TextView(this).apply {
+        text = "Mon profil"
+        textSize = 26f
+        setTextColor(navy)
+        typeface = Typeface.DEFAULT_BOLD
+    }
+
+    val name = TextView(this).apply {
+        text = "Utilisateur HASTA"
+        textSize = 22f
+        setTextColor(navy)
+        gravity = Gravity.CENTER
+    }
+
+    val info = TextView(this).apply {
+        text = "Bienvenue sur HASTA CHAT"
+        textSize = 15f
+        setTextColor(muted)
+        gravity = Gravity.CENTER
+    }
+
+    root.addView(title)
+    root.addView(name)
+    root.addView(info)
+
+    setContentView(root)
+      }
     private fun addNav(
         parent: LinearLayout,
         label: String,
