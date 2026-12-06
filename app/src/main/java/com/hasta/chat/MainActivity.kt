@@ -992,6 +992,10 @@ for (i in 0 until savedMessages.length()) {
     val input = EditText(this).apply {
         hint = "Écrire un message..."
         contentDescription = "Zone de rédaction d'un message pour $name"
+        inputType = android.text.InputType.TYPE_CLASS_TEXT or
+            android.text.InputType.TYPE_TEXT_FLAG_CAP_SENTENCES or
+            android.text.InputType.TYPE_TEXT_FLAG_AUTO_CORRECT or
+            android.text.InputType.TYPE_TEXT_FLAG_MULTI_LINE
         setSingleLine(false)
         minLines = 1
         maxLines = 4
