@@ -979,7 +979,7 @@ if (calls.length() == 0) {
         setTextColor(muted)
     }
 
-    root.addView(empty, LinearLayout.LayoutParams(-1, 0, 1f))
+    callsContainer.addView(empty, LinearLayout.LayoutParams(-1, -1))
 } else {
     for (i in 0 until calls.length()) {
         val call = calls.getJSONObject(i)
