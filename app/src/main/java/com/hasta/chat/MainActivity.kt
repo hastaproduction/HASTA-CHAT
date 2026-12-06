@@ -612,10 +612,35 @@ saveReceivedMessage(name, receivedText)
                 background = rounded(blue, 16)
             }
 
-            val params = LinearLayout.LayoutParams(-2, -2)
-            params.gravity = Gravity.END
-            params.setMargins(0, dp(5), 0, dp(5))
-            messages.addView(bubble, params)
+            val sentRow = LinearLayout(this).apply {
+                orientation = LinearLayout.HORIZONTAL
+                gravity = Gravity.CENTER_VERTICAL or Gravity.END
+                setPadding(0, dp(5), 0, dp(5))
+            }
+
+            val myAvatar = ImageView(this).apply {
+                layoutParams = LinearLayout.LayoutParams(dp(32), dp(32))
+                scaleType = ImageView.ScaleType.CENTER_CROP
+                background = circle(Color.LTGRAY)
+                val myPhoto = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+                    .getString("profile_photo", null)
+                if (!myPhoto.isNullOrEmpty()) {
+                    try {
+                        setImageURI(Uri.parse(myPhoto))
+                    } catch (_: Exception) {
+                        setImageResource(android.R.drawable.ic_menu_myplaces)
+                    }
+                } else {
+                    setImageResource(android.R.drawable.ic_menu_myplaces)
+                }
+            }
+
+            val bubbleParams = LinearLayout.LayoutParams(-2, -2).apply {
+                setMargins(dp(8), 0, dp(8), 0)
+            }
+            sentRow.addView(bubble, bubbleParams)
+            sentRow.addView(myAvatar)
+            messages.addView(sentRow)
             saveMessage(name, message)
 
             input.text.clear()
