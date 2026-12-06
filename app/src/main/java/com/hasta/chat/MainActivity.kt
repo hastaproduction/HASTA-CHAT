@@ -21,6 +21,9 @@ import android.app.AlertDialog
 import android.content.Intent
 import android.net.Uri
 import android.widget.ImageView
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 class MainActivity : Activity() {
     private var selectedContactPosition = -1
     private var currentScreen = "home"
@@ -140,38 +143,47 @@ private fun loadCalls(): JSONArray {
         openProfile()
     }
     }
-private fun saveMessage(contact: String, message: String) {
-    
+private fun saveMessage(contact: String, message: String): Long {
     val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
-    val key = "messages_$contact"
-
-    val messages = JSONArray(prefs.getString(key, "[]"))
-
+    val messages = JSONArray(prefs.getString("messages_$contact", "[]"))
+    val times = JSONArray(prefs.getString("message_times_$contact", "[]"))
+    val timestamp = System.currentTimeMillis()
     messages.put(message)
-    
-    prefs.edit().putString(key, messages.toString()).apply()
+    times.put(timestamp)
+    prefs.edit()
+        .putString("messages_$contact", messages.toString())
+        .putString("message_times_$contact", times.toString())
+        .apply()
+    return timestamp
 }
-  private fun loadMessages(contact: String): JSONArray {
-    val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
-    val key = "messages_$contact"
 
-    return JSONArray(prefs.getString(key, "[]"))
-  }
-  private fun saveReceivedMessage(contact: String, message: String) {
+private fun loadMessages(contact: String): JSONArray {
     val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
-    val key = "received_$contact"
-    val messages = JSONArray(prefs.getString(key, "[]"))
+    return JSONArray(prefs.getString("messages_$contact", "[]"))
+}
 
+private fun saveReceivedMessage(contact: String, message: String): Long {
+    val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+    val messages = JSONArray(prefs.getString("received_$contact", "[]"))
+    val times = JSONArray(prefs.getString("received_times_$contact", "[]"))
+    val timestamp = System.currentTimeMillis()
     messages.put(message)
-
-    prefs.edit().putString(key, messages.toString()).apply()
+    times.put(timestamp)
+    prefs.edit()
+        .putString("received_$contact", messages.toString())
+        .putString("received_times_$contact", times.toString())
+        .apply()
+    return timestamp
 }
 
 private fun loadReceivedMessages(contact: String): JSONArray {
     val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
-    val key = "received_$contact"
+    return JSONArray(prefs.getString("received_$contact", "[]"))
+}
 
-    return JSONArray(prefs.getString(key, "[]"))
+private fun formatMessageTime(timestamp: Long): String {
+    if (timestamp <= 0L) return ""
+    return SimpleDateFormat("HH:mm", Locale.getDefault()).format(Date(timestamp))
 }
     private val navy = Color.rgb(20, 35, 65)
     private val blue = Color.rgb(35, 105, 220)
@@ -515,30 +527,51 @@ private fun loadReceivedMessages(contact: String): JSONArray {
     val savedMessages = loadMessages(name)
     val receivedMessages = loadReceivedMessages(name)
 
+val receivedTimes = JSONArray(getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+    .getString("received_times_$name", "[]"))
+val sentTimes = JSONArray(getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+    .getString("message_times_$name", "[]"))
+
 for (i in 0 until receivedMessages.length()) {
     addReceivedMessage(
         messages,
         name,
-        receivedMessages.getString(i)
+        receivedMessages.getString(i),
+        receivedTimes.optLong(i, 0L)
     )
 }
 
-    for (i in 0 until savedMessages.length()) {
-        val bubble = TextView(this).apply {
-            text = savedMessages.getString(i)
-            textSize = 15f
-            setTextColor(Color.WHITE)
-            setPadding(dp(15), dp(12), dp(15), dp(12))
-            setLineSpacing(dp(3).toFloat(), 1f)
-            maxWidth = dp(280)
-            background = rounded(blue, 18)
-        }
-
-        val params = LinearLayout.LayoutParams(-2, -2)
-        params.gravity = Gravity.END
-        params.setMargins(0, dp(5), 0, dp(5))
-        messages.addView(bubble, params)
+for (i in 0 until savedMessages.length()) {
+    val bubble = TextView(this).apply {
+        text = savedMessages.getString(i)
+        textSize = 15f
+        setTextColor(Color.WHITE)
+        setPadding(dp(15), dp(12), dp(15), dp(12))
+        setLineSpacing(dp(3).toFloat(), 1f)
+        maxWidth = dp(280)
+        background = rounded(blue, 18)
     }
+    val bubbleColumn = LinearLayout(this).apply {
+        orientation = LinearLayout.VERTICAL
+        gravity = Gravity.END
+        addView(bubble)
+        val timeText = formatMessageTime(sentTimes.optLong(i, 0L))
+        if (timeText.isNotEmpty()) {
+            val time = TextView(this@MainActivity).apply {
+                text = timeText
+                textSize = 10f
+                setTextColor(muted)
+                gravity = Gravity.END
+                setPadding(0, dp(3), dp(5), 0)
+            }
+            addView(time, LinearLayout.LayoutParams(-1, -2))
+        }
+    }
+    val params = LinearLayout.LayoutParams(-2, -2)
+    params.gravity = Gravity.END
+    params.setMargins(0, dp(5), 0, dp(5))
+    messages.addView(bubbleColumn, params)
+}
 
     val inputBar = LinearLayout(this).apply {
         orientation = LinearLayout.HORIZONTAL
@@ -593,9 +626,9 @@ for (i in 0 until receivedMessages.length()) {
         receivedMessages.getString(i)
     )
 }
-saveReceivedMessage(name, receivedText)
+val receivedAt = saveReceivedMessage(name, receivedText)
 
-                    addReceivedMessage(messages, name, receivedText)
+                    addReceivedMessage(messages, name, receivedText, receivedAt)
                     scroll.post { scroll.fullScroll(View.FOCUS_DOWN) }
                 }
             }
@@ -639,13 +672,26 @@ saveReceivedMessage(name, receivedText)
                 }
             }
 
-            val bubbleParams = LinearLayout.LayoutParams(-2, -2).apply {
-                setMargins(dp(8), 0, dp(8), 0)
+            val bubbleColumn = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                gravity = Gravity.END
+                val bubbleParams = LinearLayout.LayoutParams(-2, -2).apply {
+                    setMargins(dp(8), 0, dp(8), 0)
+                }
+                addView(bubble, bubbleParams)
             }
-            sentRow.addView(bubble, bubbleParams)
+            val sentAt = saveMessage(name, message)
+            val sentTime = TextView(this).apply {
+                text = formatMessageTime(sentAt)
+                textSize = 10f
+                setTextColor(muted)
+                gravity = Gravity.END
+                setPadding(0, dp(3), dp(12), 0)
+            }
+            bubbleColumn.addView(sentTime, LinearLayout.LayoutParams(-1, -2))
+            sentRow.addView(bubbleColumn)
             sentRow.addView(myAvatar)
             messages.addView(sentRow)
-            saveMessage(name, message)
 
             input.text.clear()
             scroll.post { scroll.fullScroll(View.FOCUS_DOWN) }
@@ -657,7 +703,8 @@ saveReceivedMessage(name, receivedText)
     private fun addReceivedMessage(
         messages: LinearLayout,
         name: String,
-        message: String
+        message: String,
+        timestamp: Long = 0L
     ) {
         val row = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
@@ -696,10 +743,25 @@ saveReceivedMessage(name, receivedText)
 
         row.addView(avatar)
 
-        val params = LinearLayout.LayoutParams(-2, -2)
-        params.setMargins(dp(8), 0, 0, 0)
-        row.addView(bubble, params)
-
+        val bubbleColumn = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.START
+            val params = LinearLayout.LayoutParams(-2, -2)
+            params.setMargins(dp(8), 0, 0, 0)
+            addView(bubble, params)
+            val timeText = formatMessageTime(timestamp)
+            if (timeText.isNotEmpty()) {
+                val time = TextView(this@MainActivity).apply {
+                    text = timeText
+                    textSize = 10f
+                    setTextColor(muted)
+                    gravity = Gravity.START
+                    setPadding(dp(5), dp(3), 0, 0)
+                }
+                addView(time, LinearLayout.LayoutParams(-1, -2))
+            }
+        }
+        row.addView(bubbleColumn)
         messages.addView(row)
     }
       private fun openContacts() {
