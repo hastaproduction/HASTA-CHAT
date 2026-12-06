@@ -1727,6 +1727,36 @@ root.addView(changePhoto)
         bottomMargin = dp(12)
     })
 
+    val copyProfileDetails = TextView(this).apply {
+        text = "Copier mes coordonnées"
+        textSize = 15f
+        gravity = Gravity.CENTER
+        setTextColor(blue)
+        setPadding(dp(12), dp(12), dp(12), dp(12))
+        background = rounded(Color.WHITE, 14)
+        setOnClickListener {
+            val profileName = name.text.toString().trim()
+            val profilePhone = phone.text.toString().trim()
+            if (profileName.isEmpty()) {
+                Toast.makeText(this@MainActivity, "Ajoute d'abord ton nom", Toast.LENGTH_SHORT).show()
+            } else {
+                val details = buildString {
+                    append("Nom : $profileName")
+                    if (profilePhone.isNotEmpty()) append("\\nTéléphone : $profilePhone")
+                }
+                val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                clipboard.setPrimaryClip(android.content.ClipData.newPlainText("Mes coordonnées HASTA CHAT", details))
+                Toast.makeText(this@MainActivity, "Coordonnées copiées", Toast.LENGTH_SHORT).show()
+            }
+        }
+    }
+    root.addView(copyProfileDetails, LinearLayout.LayoutParams(
+        LinearLayout.LayoutParams.MATCH_PARENT,
+        dp(50)
+    ).apply {
+        bottomMargin = dp(12)
+    })
+
     root.addView(info)
 
     setContentView(root)
