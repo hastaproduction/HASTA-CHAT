@@ -991,7 +991,10 @@ for (i in 0 until savedMessages.length()) {
     val draftKey = "draft_$name"
     val input = EditText(this).apply {
         hint = "Écrire un message..."
-        setSingleLine(true)
+        setSingleLine(false)
+        minLines = 1
+        maxLines = 4
+        gravity = Gravity.CENTER_VERTICAL
         filters = arrayOf(android.text.InputFilter.LengthFilter(1000))
         imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_SEND
         textSize = 15f
