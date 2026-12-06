@@ -961,6 +961,21 @@ if (!savedPhoto.isNullOrEmpty()) {
     }
 )
     root.addView(name)
+    val saveName = TextView(this).apply {
+    text = "Enregistrer mon nom"
+    textSize = 16f
+    gravity = Gravity.CENTER
+    setTextColor(Color.WHITE)
+    setPadding(dp(15), dp(12), dp(15), dp(12))
+    background = circle(blue)
+
+    setOnClickListener {
+        val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+        prefs.edit().putString("profile_name", name.text.toString()).apply()
+    }
+}
+
+root.addView(saveName)
     val changePhoto = TextView(this).apply {
     text = "Changer ma photo"
     textSize = 15f
