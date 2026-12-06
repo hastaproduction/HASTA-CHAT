@@ -296,6 +296,11 @@ private fun markAllMessagesAsRead() {
     editor.apply()
 }
 
+private fun clearAllMessageNotifications() {
+    val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+    manager.cancelAll()
+}
+
 private fun markSentMessagesAsRead(contact: String) {
     val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
     val messages = JSONArray(prefs.getString("messages_$contact", "[]"))
@@ -418,6 +423,27 @@ private fun formatMessageTime(timestamp: Long): String {
         }
         section.addView(all)
         root.addView(section)
+
+        val clearNotifications = TextView(this).apply {
+            text = "🗑️ EFFACER LES NOTIFICATIONS"
+            textSize = 11f
+            setTextColor(Color.rgb(220, 70, 70))
+            typeface = Typeface.DEFAULT_BOLD
+            gravity = Gravity.END
+            setPadding(dp(18), dp(4), dp(20), dp(12))
+            setOnClickListener {
+                AlertDialog.Builder(this@MainActivity)
+                    .setTitle("Effacer les notifications ?")
+                    .setMessage("Toutes les notifications HASTA CHAT seront supprimées.")
+                    .setNegativeButton("Annuler", null)
+                    .setPositiveButton("Effacer") { _, _ ->
+                        clearAllMessageNotifications()
+                        Toast.makeText(this@MainActivity, "Toutes les notifications ont été effacées", Toast.LENGTH_SHORT).show()
+                    }
+                    .show()
+            }
+        }
+        root.addView(clearNotifications)
 
         val scroll = ScrollView(this)
         val chatItems = mutableListOf<LinearLayout>()
