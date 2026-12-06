@@ -933,11 +933,16 @@ callButton.setOnClickListener {
 
         AlertDialog.Builder(this)
             .setTitle("Choisir un contact")
-            .setItems(names) { _, which ->
-                val phone = contacts.getJSONObject(which).getString("phone")
-                val dial = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$phone"))
-                startActivity(dial)
-            }
+           .setItems(names) { _, which ->
+    val contact = contacts.getJSONObject(which)
+    val name = contact.getString("name")
+    val phone = contact.getString("phone")
+
+    saveCall(name, phone)
+
+    val dial = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$phone"))
+    startActivity(dial)
+           }
             .setNegativeButton("Annuler", null)
             .show()
     }
