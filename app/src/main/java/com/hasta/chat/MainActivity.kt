@@ -964,7 +964,7 @@ val callsCount = TextView(this).apply {
 
 root.addView(callsCount)
 val separator = View(this).apply {
-    setBackgroundColor(Color.LTGRAY)
+    setBackgroundColor(Color.parseColor("#DDE3EA"))
 }
 
 root.addView(
