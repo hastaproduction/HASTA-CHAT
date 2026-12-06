@@ -1046,7 +1046,26 @@ for (i in 0 until savedMessages.length()) {
         }
         override fun afterTextChanged(s: android.text.Editable?) {}
     })
-        val simulateButton = TextView(this).apply {
+
+    // Synchroniser le compteur et le bouton avec le brouillon restauré.
+    val restoredLength = input.text?.length ?: 0
+    characterCount.text = when {
+        restoredLength >= 950 -> "$restoredLength/1000 caractères · limite proche"
+        restoredLength >= 800 -> "$restoredLength/1000 caractères"
+        else -> "$restoredLength/1000 caractères"
+    }
+    characterCount.setTextColor(
+        when {
+            restoredLength >= 950 -> Color.rgb(210, 55, 55)
+            restoredLength >= 800 -> Color.rgb(220, 145, 35)
+            else -> muted
+        }
+    )
+    val hasRestoredDraft = !input.text.isNullOrBlank()
+    send.isEnabled = hasRestoredDraft
+    send.alpha = if (hasRestoredDraft) 1f else 0.5f
+
+    val simulateButton = TextView(this).apply {
         text = "SIMULER UN MESSAGE REÇU"
         textSize = 12f
         setTextColor(blue)
