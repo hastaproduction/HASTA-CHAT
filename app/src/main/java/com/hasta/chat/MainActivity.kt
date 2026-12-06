@@ -3,6 +3,7 @@ package com.hasta.chat
 
 import android.app.Activity
 import android.app.Notification
+import android.app.PendingIntent
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.Manifest
@@ -64,7 +65,19 @@ class MainActivity : Activity() {
             Notification.Builder(this)
         }
 
+        val openConversation = Intent(this, MainActivity::class.java).apply {
+            putExtra("open_chat_contact", contact)
+            addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP)
+        }
+        val pendingIntent = PendingIntent.getActivity(
+            this,
+            contact.hashCode(),
+            openConversation,
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+
         val notification = builder
+            .setContentIntent(pendingIntent)
             .setSmallIcon(android.R.drawable.ic_dialog_email)
             .setContentTitle("Nouveau message de $contact")
             .setContentText(message)
@@ -423,6 +436,12 @@ private fun formatMessageTime(timestamp: Long): String {
 
         root.addView(bottom)
         setContentView(root)
+
+        val contactToOpen = intent.getStringExtra("open_chat_contact")
+        if (!contactToOpen.isNullOrBlank()) {
+            intent.removeExtra("open_chat_contact")
+            openChat(contactToOpen)
+        }
     }
 
     private fun addChat(
