@@ -943,7 +943,7 @@ if (!savedPhoto.isNullOrEmpty()) {
     setTextColor(navy)
     gravity = Gravity.CENTER
     hint = "Ton nom"
-    singleLine = true
+    isSingleLine = true
 }
     val info = TextView(this).apply {
         text = "Bienvenue sur HASTA CHAT"
