@@ -500,7 +500,35 @@ private fun copyMessageToClipboard(message: String) {
         chatItems.add(addChat(chats, "MD", "Mamadou Diallo",
     "Le fichier est prêt.", "Dim.", 0,
     Color.rgb(255, 241, 211)))
-        
+
+        var showFavoritesOnly = false
+        fun applyChatFilters() {
+            val query = search.text.toString().trim().lowercase()
+            val favorites = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+                .getStringSet("favorite_contacts", emptySet()) ?: emptySet()
+            chatItems.forEach { item ->
+                val searchableText = (item.tag as? String).orEmpty()
+                val contactName = item.contentDescription?.toString().orEmpty()
+                val matchesSearch = searchableText.contains(query)
+                val matchesFavorite = !showFavoritesOnly || favorites.contains(contactName)
+                item.visibility = if (matchesSearch && matchesFavorite) View.VISIBLE else View.GONE
+            }
+        }
+
+        val favoritesFilter = TextView(this).apply {
+            text = "★ Afficher uniquement les favoris"
+            textSize = 12f
+            setTextColor(blue)
+            typeface = Typeface.DEFAULT_BOLD
+            setPadding(dp(20), dp(6), dp(20), dp(12))
+            setOnClickListener {
+                showFavoritesOnly = !showFavoritesOnly
+                text = if (showFavoritesOnly) "★ Afficher tous les messages" else "★ Afficher uniquement les favoris"
+                applyChatFilters()
+            }
+        }
+        root.addView(favoritesFilter)
+
         search.addTextChangedListener(object : TextWatcher {
 
     override fun beforeTextChanged(
@@ -510,15 +538,7 @@ private fun copyMessageToClipboard(message: String) {
     override fun onTextChanged(
         s: CharSequence?, start: Int, before: Int, count: Int
     ) {
-        val query = s.toString().trim().lowercase()
-
-        chatItems.forEach { item ->
-            val searchableText = (item.tag as? String).orEmpty()
-
-            item.visibility = if (
-                searchableText.contains(query)
-            ) View.VISIBLE else View.GONE
-        }
+        applyChatFilters()
     }
 
     override fun afterTextChanged(s: Editable?) {}
@@ -583,6 +603,7 @@ private fun copyMessageToClipboard(message: String) {
             background = circle(avatarColor)
         }
         item.tag = "$name $message".lowercase()
+        item.contentDescription = name
 
         item.addView(avatar, LinearLayout.LayoutParams(dp(48), dp(48)))
 
