@@ -991,7 +991,12 @@ root.addView(nameLabel)
     setTextColor(muted)
 }
 root.addView(phoneLabel)
-    root.addView(phone)
+    root.addView(phone, LinearLayout.LayoutParams(
+    LinearLayout.LayoutParams.MATCH_PARENT,
+    dp(50)
+).apply {
+    bottomMargin = dp(20)
+})
     val saveName = TextView(this).apply {
     text = "Enregistrer mes informations"
     textSize = 16f
