@@ -762,7 +762,10 @@ val item = LinearLayout(this).apply {
             try {
                 setImageURI(Uri.parse(photoUri))
             } catch (_: Exception) {
+                setImageResource(android.R.drawable.ic_menu_myplaces)
             }
+        } else {
+            setImageResource(android.R.drawable.ic_menu_myplaces)
         }
     }
 
