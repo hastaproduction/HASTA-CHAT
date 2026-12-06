@@ -987,9 +987,10 @@ if (calls.length() == 0) {
         val item = TextView(this).apply {
             text = "📞 $name\n$phone\n$date\nAppuyez pour rappeler"
             textSize = 16f
-            setTextColor(navy)
-            setPadding(dp(14), dp(14), dp(14), dp(14))
-            background = rounded(Color.WHITE, 12)
+setTextColor(navy)
+setPadding(dp(16), dp(18), dp(16), dp(18))
+background = rounded(Color.WHITE, 16)
+elevation = dp(2).toFloat()
         }
         item.setOnClickListener {
     val dial = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$phone"))
