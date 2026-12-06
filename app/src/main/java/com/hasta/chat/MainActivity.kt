@@ -913,6 +913,9 @@ val item = LinearLayout(this).apply {
                 if (name.isNotEmpty() && phone.isNotEmpty()) {
                     saveContact(name, phone)
                     refreshContacts()
+                    Toast.makeText(this, "Contact ajouté avec succès", Toast.LENGTH_SHORT).show()
+                } else {
+                    Toast.makeText(this, "Veuillez renseigner le nom et le numéro", Toast.LENGTH_SHORT).show()
                 }
             }
             .show()
