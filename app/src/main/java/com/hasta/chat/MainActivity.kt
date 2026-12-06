@@ -623,6 +623,32 @@ private fun copyMessageToClipboard(message: String) {
         }
         side.addView(timeView)
 
+        val favoritePrefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+        val favoriteContacts = favoritePrefs.getStringSet("favorite_contacts", emptySet())?.toMutableSet() ?: mutableSetOf()
+        val favoriteButton = TextView(this).apply {
+            text = if (favoriteContacts.contains(name)) "★" else "☆"
+            textSize = 20f
+            gravity = Gravity.CENTER
+            setTextColor(Color.rgb(245, 174, 45))
+            setPadding(dp(8), dp(3), dp(4), dp(3))
+            contentDescription = if (favoriteContacts.contains(name)) "Retirer des favoris" else "Ajouter aux favoris"
+            setOnClickListener {
+                val updatedFavorites = favoritePrefs.getStringSet("favorite_contacts", emptySet())?.toMutableSet() ?: mutableSetOf()
+                val isFavorite = if (updatedFavorites.contains(name)) {
+                    updatedFavorites.remove(name)
+                    false
+                } else {
+                    updatedFavorites.add(name)
+                    true
+                }
+                favoritePrefs.edit().putStringSet("favorite_contacts", updatedFavorites).apply()
+                text = if (isFavorite) "★" else "☆"
+                contentDescription = if (isFavorite) "Retirer des favoris" else "Ajouter aux favoris"
+                Toast.makeText(this@MainActivity, if (isFavorite) "Contact ajouté aux favoris" else "Contact retiré des favoris", Toast.LENGTH_SHORT).show()
+            }
+        }
+        side.addView(favoriteButton)
+
         val displayedUnread = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
             .getInt("unread_$name", unread)
 
