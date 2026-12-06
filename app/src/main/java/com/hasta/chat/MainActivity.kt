@@ -980,6 +980,27 @@ if (calls.length() == 0) {
     val dial = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$phone"))
     startActivity(dial)
         }
+        item.setOnLongClickListener {
+    AlertDialog.Builder(this)
+        .setTitle("Appel de $name")
+        .setItems(arrayOf("📞 Rappeler", "🗑️ Supprimer")) { _, choice ->
+            if (choice == 0) {
+                val dial = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$phone"))
+                startActivity(dial)
+            } else {
+                calls.remove(i)
+                getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+                    .edit()
+                    .putString("calls", calls.toString())
+                    .apply()
+
+                openCalls()
+            }
+        }
+        .setNegativeButton("Annuler", null)
+        .show()
+    true
+        }
 
         root.addView(
             item,
