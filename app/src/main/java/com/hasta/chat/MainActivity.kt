@@ -887,6 +887,8 @@ private fun copyMessageToClipboard(message: String) {
         gravity = Gravity.CENTER
         setPadding(dp(12), dp(4), dp(4), dp(4))
         contentDescription = "Effacer la conversation"
+        minWidth = dp(44)
+        minHeight = dp(44)
         setOnClickListener {
             AlertDialog.Builder(this@MainActivity)
                 .setTitle("Effacer la conversation ?")
