@@ -105,6 +105,21 @@ private val PICK_CONTACT_IMAGE = 1001
 
             openContacts()
         }
+        } else if (requestCode == 200 &&
+        resultCode == Activity.RESULT_OK
+    ) {
+        val uri = data?.data ?: return
+
+        try {
+            val flags = data.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION
+            contentResolver.takePersistableUriPermission(uri, flags)
+        } catch (_: Exception) {
+        }
+
+        val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+        prefs.edit().putString("profile_photo", uri.toString()).apply()
+
+        openProfile()
     }
     }
 private fun saveMessage(contact: String, message: String) {
