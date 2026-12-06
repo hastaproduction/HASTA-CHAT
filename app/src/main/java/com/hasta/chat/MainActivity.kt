@@ -1616,6 +1616,7 @@ val item = LinearLayout(this).apply {
 
     val title = TextView(this).apply {
         text = "Historique des appels"
+        contentDescription = "Écran Historique des appels"
         textSize = 22f
         setTextColor(navy)
         typeface = Typeface.DEFAULT_BOLD
