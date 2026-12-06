@@ -1524,6 +1524,43 @@ phone.setPadding(dp(12), 0, dp(12), 0)
 ).apply {
     bottomMargin = dp(20)
 })
+
+    val profileStatus = TextView(this).apply {
+        textSize = 13f
+        gravity = Gravity.CENTER
+        setPadding(dp(10), dp(8), dp(10), dp(8))
+    }
+    val updateProfileStatus = {
+        val hasName = name.text.toString().trim().isNotEmpty()
+        val hasPhone = phone.text.toString().trim().isNotEmpty()
+        when {
+            !hasName -> {
+                profileStatus.text = "⚠️ Ajoute ton nom pour compléter ton profil"
+                profileStatus.setTextColor(Color.rgb(190, 105, 25))
+            }
+            !hasPhone -> {
+                profileStatus.text = "ℹ️ Ajoute ton numéro pour compléter ton profil"
+                profileStatus.setTextColor(muted)
+            }
+            else -> {
+                profileStatus.text = "✓ Ton profil est complet"
+                profileStatus.setTextColor(Color.rgb(35, 150, 85))
+            }
+        }
+    }
+    val profileStatusWatcher = object : android.text.TextWatcher {
+        override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+        override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+            updateProfileStatus()
+        }
+        override fun afterTextChanged(s: android.text.Editable?) {}
+    }
+    name.addTextChangedListener(profileStatusWatcher)
+    phone.addTextChangedListener(profileStatusWatcher)
+    root.addView(profileStatus, LinearLayout.LayoutParams(-1, -2).apply {
+        bottomMargin = dp(12)
+    })
+    updateProfileStatus()
 val saveName = TextView(this).apply {
     elevation = dp(4).toFloat()
     text = "Enregistrer mes informations"
