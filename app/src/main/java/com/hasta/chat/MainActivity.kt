@@ -993,6 +993,8 @@ name.setPadding(dp(12), 0, dp(12), 0)
     setTextColor(muted)
 }
 root.addView(phoneLabel)
+phone.background = rounded(Color.WHITE, 12)
+phone.setPadding(dp(12), 0, dp(12), 0)
     root.addView(phone, LinearLayout.LayoutParams(
     LinearLayout.LayoutParams.MATCH_PARENT,
     dp(50)
