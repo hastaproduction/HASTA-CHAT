@@ -994,7 +994,7 @@ if (calls.length() == 0) {
             text = "📞 $name\n\n$phone\n$date\n\nAppuyez pour rappeler"
             textSize = 17f
 setTextColor(navy)
-setPadding(dp(16), dp(18), dp(16), dp(18))
+setPadding(dp(20), dp(22), dp(20), dp(22))
 background = rounded(Color.WHITE, 16)
 elevation = dp(2).toFloat()
         }
