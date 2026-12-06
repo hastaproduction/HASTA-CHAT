@@ -1016,7 +1016,13 @@ val saveName = TextView(this).apply {
     }
 }
 
-root.addView(saveName)
+root.addView(saveName, LinearLayout.LayoutParams(
+    LinearLayout.LayoutParams.MATCH_PARENT,
+    dp(55)
+).apply {
+    gravity = Gravity.CENTER
+    topMargin = dp(10)
+})
     val changePhoto = TextView(this).apply {
     text = "Changer ma photo"
     textSize = 15f
