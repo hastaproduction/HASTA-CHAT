@@ -1001,7 +1001,8 @@ phone.setPadding(dp(12), 0, dp(12), 0)
 ).apply {
     bottomMargin = dp(20)
 })
-    val saveName = TextView(this).apply {
+val saveName = TextView(this).apply {
+    elevation = dp(4).toFloat()
     text = "Enregistrer mes informations"
     textSize = 16f
     gravity = Gravity.CENTER
