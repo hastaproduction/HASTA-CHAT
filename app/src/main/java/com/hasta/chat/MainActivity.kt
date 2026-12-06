@@ -985,7 +985,7 @@ if (calls.length() == 0) {
         ).format(java.util.Date(call.getLong("date")))
 
         val item = TextView(this).apply {
-            text = "📞 $name\n$phone\n$date"
+            text = "📞 $name\n$phone\n$date\nAppuyez pour rappeler"
             textSize = 16f
             setTextColor(navy)
             setPadding(dp(14), dp(14), dp(14), dp(14))
