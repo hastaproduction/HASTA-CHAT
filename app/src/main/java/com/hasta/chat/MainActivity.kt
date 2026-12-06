@@ -714,6 +714,17 @@ root.addView(header)
 
     root.addView(addButton)
 
+    val searchInput = EditText(this).apply {
+        hint = "🔍 Rechercher un contact ou un numéro"
+        textSize = 15f
+        singleLine = true
+        setPadding(dp(14), dp(12), dp(14), dp(12))
+        background = rounded(Color.WHITE, 12)
+    }
+    val searchParams = LinearLayout.LayoutParams(-1, -2)
+    searchParams.setMargins(0, dp(12), 0, 0)
+    root.addView(searchInput, searchParams)
+
     val contactsCount = TextView(this).apply {
         textSize = 15f
         setTypeface(null, android.graphics.Typeface.BOLD)
@@ -754,10 +765,17 @@ root.addView(header)
             return
         }
 
+        val query = searchInput.text.toString().trim()
+        var matchingContacts = 0
+
         for (i in 0 until contacts.length()) {
             val contact = contacts.getJSONObject(i)
             val name = contact.getString("name")
             val phone = contact.getString("phone")
+            if (query.isNotEmpty() && !name.contains(query, ignoreCase = true) && !phone.contains(query, ignoreCase = true)) {
+                continue
+            }
+            matchingContacts++
             val photoUri = contact.optString("photo", "")
 
 val item = LinearLayout(this).apply {
@@ -882,7 +900,26 @@ val item = LinearLayout(this).apply {
             params.setMargins(0, dp(8), 0, dp(8))
             list.addView(item, params)
         }
+
+        if (matchingContacts == 0 && query.isNotEmpty()) {
+            val noResults = TextView(this).apply {
+                text = "🔎 Aucun contact trouvé pour « $query »"
+                textSize = 16f
+                gravity = Gravity.CENTER
+                setTextColor(muted)
+                setPadding(dp(20), dp(32), dp(20), dp(32))
+            }
+            list.addView(noResults, LinearLayout.LayoutParams(-1, -2))
+        }
     }
+
+    searchInput.addTextChangedListener(object : android.text.TextWatcher {
+        override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+        override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+            refreshContacts()
+        }
+        override fun afterTextChanged(s: android.text.Editable?) {}
+    })
 
     addButton.setOnClickListener {
         val form = LinearLayout(this).apply {
