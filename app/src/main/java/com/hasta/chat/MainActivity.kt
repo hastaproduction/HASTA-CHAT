@@ -2,6 +2,12 @@
 package com.hasta.chat
 
 import android.app.Activity
+import android.app.Notification
+import android.app.NotificationChannel
+import android.app.NotificationManager
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.Bundle
 import android.graphics.Color
 import android.graphics.Typeface
@@ -25,6 +31,51 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 class MainActivity : Activity() {
+    private val notificationChannelId = "hasta_chat_messages"
+
+    private fun setupNotifications() {
+        val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            val channel = NotificationChannel(
+                notificationChannelId,
+                "Nouveaux messages",
+                NotificationManager.IMPORTANCE_DEFAULT
+            ).apply {
+                description = "Alertes lors de la réception de messages"
+            }
+            manager.createNotificationChannel(channel)
+        }
+
+        if (Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) {
+            requestPermissions(arrayOf(Manifest.permission.POST_NOTIFICATIONS), 301)
+        }
+    }
+
+    private fun showMessageNotification(contact: String, message: String) {
+        if (Build.VERSION.SDK_INT >= 33 &&
+            checkSelfPermission(Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED
+        ) return
+
+        val builder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+            Notification.Builder(this, notificationChannelId)
+        } else {
+            Notification.Builder(this)
+        }
+
+        val notification = builder
+            .setSmallIcon(android.R.drawable.ic_dialog_email)
+            .setContentTitle("Nouveau message de $contact")
+            .setContentText(message)
+            .setStyle(Notification.BigTextStyle().bigText(message))
+            .setAutoCancel(true)
+            .setPriority(Notification.PRIORITY_DEFAULT)
+            .build()
+
+        val manager = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+        manager.notify(contact.hashCode(), notification)
+    }
     private var selectedContactPosition = -1
     private var currentScreen = "home"
 private val PICK_CONTACT_IMAGE = 1001
@@ -206,6 +257,7 @@ private fun formatMessageTime(timestamp: Long): String {
     override fun onCreate(savedInstanceState: Bundle?) {
         currentScreen = "home"
         super.onCreate(savedInstanceState)
+        setupNotifications()
 
         window.statusBarColor = navy
         window.navigationBarColor = Color.WHITE
@@ -635,6 +687,7 @@ for (i in 0 until savedMessages.length()) {
                 val receivedText = receivedInput.text.toString().trim()
                 if (receivedText.isNotEmpty()) {
                     saveReceivedMessage(name, receivedText)
+                    showMessageNotification(name, receivedText)
                     markSentMessagesAsRead(name)
                     openChat(name)
                 }
