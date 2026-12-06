@@ -1022,7 +1022,18 @@ for (i in 0 until savedMessages.length()) {
         override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
         override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
             val total = s?.length ?: 0
-            characterCount.text = "$total/1000 caractères"
+            characterCount.text = when {
+                total >= 950 -> "$total/1000 caractères · limite proche"
+                total >= 800 -> "$total/1000 caractères"
+                else -> "$total/1000 caractères"
+            }
+            characterCount.setTextColor(
+                when {
+                    total >= 950 -> Color.rgb(210, 55, 55)
+                    total >= 800 -> Color.rgb(220, 145, 35)
+                    else -> muted
+                }
+            )
             val hasText = !s.isNullOrBlank()
             send.isEnabled = hasText
             send.alpha = if (hasText) 1f else 0.5f
