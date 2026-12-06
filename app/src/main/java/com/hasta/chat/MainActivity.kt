@@ -256,6 +256,21 @@ private fun loadReceivedMessages(contact: String): JSONArray {
     return JSONArray(prefs.getString("received_$contact", "[]"))
 }
 
+private fun incrementUnreadMessages(contact: String) {
+    val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+    val key = "unread_$contact"
+    val unread = prefs.getInt(key, 0)
+    prefs.edit().putInt(key, unread + 1).apply()
+}
+
+private fun getTotalUnreadMessages(): Int {
+    val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+    return prefs.all
+        .filterKeys { it.startsWith("unread_") }
+        .values
+        .sumOf { (it as? Int) ?: 0 }
+}
+
 private fun markSentMessagesAsRead(contact: String) {
     val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
     val messages = JSONArray(prefs.getString("messages_$contact", "[]"))
@@ -437,7 +452,7 @@ private fun formatMessageTime(timestamp: Long): String {
             elevation = dp(8).toFloat()
         }
 
-        addNav(bottom, "Messages", true, 3)
+        addNav(bottom, "Messages", true, getTotalUnreadMessages())
         addNav(bottom, "Contacts", false)
         addNav(bottom, "Appels", false)
         addNav(bottom, "Profil", false)
@@ -547,6 +562,8 @@ private fun formatMessageTime(timestamp: Long): String {
         return item
     }
       private fun openChat(name: String) {
+          getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+              .edit().putInt("unread_$name", 0).apply()
           currentScreen = "chat"
     val root = LinearLayout(this).apply {
         orientation = LinearLayout.VERTICAL
@@ -714,9 +731,10 @@ for (i in 0 until savedMessages.length()) {
                 val receivedText = receivedInput.text.toString().trim()
                 if (receivedText.isNotEmpty()) {
                     saveReceivedMessage(name, receivedText)
+                    incrementUnreadMessages(name)
                     showMessageNotification(name, receivedText)
                     markSentMessagesAsRead(name)
-                    openChat(name)
+                    onCreate(Bundle())
                 }
             }
             .setNegativeButton("Annuler", null)
