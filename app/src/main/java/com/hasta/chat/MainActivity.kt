@@ -957,6 +957,7 @@ val callsCount = TextView(this).apply {
     }
     textSize = 15f
     setTextColor(muted)
+    gravity = Gravity.CENTER
     setPadding(0, dp(12), 0, dp(12))
 }
 
