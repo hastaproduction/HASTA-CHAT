@@ -928,6 +928,12 @@ val profilePhoto = ImageView(this).apply {
     background = circle(blue)
     setPadding(dp(20), dp(20), dp(20), dp(20))
 }
+val savedPhoto = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
+    .getString("profile_photo", null)
+
+if (!savedPhoto.isNullOrEmpty()) {
+    profilePhoto.setImageURI(Uri.parse(savedPhoto))
+}
     val name = TextView(this).apply {
         text = "Utilisateur HASTA"
         textSize = 22f
