@@ -741,6 +741,19 @@ root.addView(header)
             "👥 ${contacts.length()} contacts enregistrés"
         }
 
+        if (contacts.length() == 0) {
+            val empty = TextView(this).apply {
+                text = "👥 Aucun contact pour le moment\\n\\nAppuyez sur « + Ajouter un contact » pour commencer."
+                textSize = 16f
+                gravity = Gravity.CENTER
+                setTextColor(muted)
+                setLineSpacing(dp(6).toFloat(), 1f)
+                setPadding(dp(24), dp(40), dp(24), dp(40))
+            }
+            list.addView(empty, LinearLayout.LayoutParams(-1, -2))
+            return
+        }
+
         for (i in 0 until contacts.length()) {
             val contact = contacts.getJSONObject(i)
             val name = contact.getString("name")
