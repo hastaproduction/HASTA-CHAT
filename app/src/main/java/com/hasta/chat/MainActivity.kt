@@ -991,6 +991,7 @@ for (i in 0 until savedMessages.length()) {
     val input = EditText(this).apply {
         hint = "Écrire un message..."
         setSingleLine(true)
+        filters = arrayOf(android.text.InputFilter.LengthFilter(1000))
         imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_SEND
         textSize = 15f
     }
@@ -1010,7 +1011,7 @@ for (i in 0 until savedMessages.length()) {
     root.addView(inputBar)
 
     val characterCount = TextView(this).apply {
-        text = "0 caractère"
+        text = "0/1000 caractères"
         textSize = 11f
         setTextColor(muted)
         gravity = Gravity.END
@@ -1021,7 +1022,7 @@ for (i in 0 until savedMessages.length()) {
         override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
         override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
             val total = s?.length ?: 0
-            characterCount.text = if (total == 1) "1 caractère" else "$total caractères"
+            characterCount.text = "$total/1000 caractères"
             val hasText = !s.isNullOrBlank()
             send.isEnabled = hasText
             send.alpha = if (hasText) 1f else 0.5f
