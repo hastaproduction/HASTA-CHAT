@@ -969,7 +969,7 @@ val separator = View(this).apply {
 
 root.addView(
     separator,
-    LinearLayout.LayoutParams(-1, dp(1))
+    LinearLayout.LayoutParams(-1, dp(2))
 )
 val callsScroll = ScrollView(this)
 val callsContainer = LinearLayout(this).apply {
