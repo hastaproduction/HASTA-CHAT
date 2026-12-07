@@ -1309,9 +1309,13 @@ val header = LinearLayout(this).apply {
 
 val back = TextView(this).apply {
     text = "‹"
+    contentDescription = "Revenir à l'écran précédent"
     textSize = 36f
     setTextColor(navy)
     setPadding(0, 0, dp(20), 0)
+    minWidth = dp(44)
+    minHeight = dp(44)
+    gravity = Gravity.CENTER
     setOnClickListener {
         onCreate(Bundle())
     }
