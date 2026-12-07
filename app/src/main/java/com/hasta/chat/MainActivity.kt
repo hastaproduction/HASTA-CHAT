@@ -2237,6 +2237,9 @@ root.addView(changePhoto)
         val item = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
+            minimumHeight = dp(48)
+            contentDescription = "Ouvrir l’onglet $label"
+            isFocusable = true
             setPadding(dp(4), dp(2), dp(4), dp(2))
         }
 
