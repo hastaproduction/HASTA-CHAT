@@ -2485,6 +2485,7 @@ root.addView(changePhoto)
                 setTypeface(null, Typeface.BOLD)
                 setPadding(dp(5), dp(2), dp(5), dp(2))
                 background = rounded(Color.rgb(230, 55, 75), 20)
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
             }
             val badgeParams = LinearLayout.LayoutParams(-2, -2).apply {
                 leftMargin = dp(3)
