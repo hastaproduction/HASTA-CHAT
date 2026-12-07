@@ -2256,6 +2256,17 @@ root.addView(changePhoto)
             }
             startActivity(Intent.createChooser(shareIntent, "Partager mon profil"))
         }
+        setOnKeyListener { _, keyCode, event ->
+            val activationKey = keyCode == android.view.KeyEvent.KEYCODE_ENTER ||
+                keyCode == android.view.KeyEvent.KEYCODE_DPAD_CENTER ||
+                keyCode == android.view.KeyEvent.KEYCODE_SPACE
+            if (activationKey && event.action == android.view.KeyEvent.ACTION_UP) {
+                performClick()
+                true
+            } else {
+                false
+            }
+        }
     }
     root.addView(shareProfile, LinearLayout.LayoutParams(
         LinearLayout.LayoutParams.MATCH_PARENT,
