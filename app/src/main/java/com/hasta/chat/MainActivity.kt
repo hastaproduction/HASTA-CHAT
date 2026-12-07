@@ -1390,6 +1390,8 @@ root.addView(header)
         if (contacts.length() == 0) {
             val empty = TextView(this).apply {
                 text = "👥 Aucun contact pour le moment\n\nAppuyez sur « + Ajouter un contact » pour commencer."
+                contentDescription = "Aucun contact enregistré. Utilisez le bouton Ajouter un contact pour commencer."
+                accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
                 textSize = 16f
                 gravity = Gravity.CENTER
                 setTextColor(muted)
@@ -1417,6 +1419,7 @@ val item = LinearLayout(this).apply {
     orientation = LinearLayout.HORIZONTAL
     gravity = Gravity.CENTER_VERTICAL
     setPadding(dp(16), dp(16), dp(16), dp(16))
+    contentDescription = "Contact : $name, numéro $phone. Appuyer pour ouvrir la conversation, maintenir pour modifier les options."
     background = rounded(Color.WHITE, 16)
     elevation = dp(3).toFloat()
 
