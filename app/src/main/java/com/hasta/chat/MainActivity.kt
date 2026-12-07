@@ -1315,6 +1315,9 @@ val back = TextView(this).apply {
     setPadding(0, 0, dp(20), 0)
     minWidth = dp(44)
     minHeight = dp(44)
+    isFocusable = true
+    isClickable = true
+    importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
     gravity = Gravity.CENTER
     setOnClickListener {
         onCreate(Bundle())
@@ -1706,6 +1709,17 @@ callButton.setOnClickListener {
            }
             .setNegativeButton("Annuler", null)
             .show()
+    }
+}
+callButton.setOnKeyListener { _, keyCode, event ->
+    val activationKey = keyCode == android.view.KeyEvent.KEYCODE_ENTER ||
+        keyCode == android.view.KeyEvent.KEYCODE_DPAD_CENTER ||
+        keyCode == android.view.KeyEvent.KEYCODE_SPACE
+    if (activationKey && event.action == android.view.KeyEvent.ACTION_UP) {
+        callButton.performClick()
+        true
+    } else {
+        false
     }
 }
 
