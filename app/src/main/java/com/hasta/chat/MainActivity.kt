@@ -1747,6 +1747,9 @@ if (calls.length() == 0) {
             text = "📞 $name\n\n$phone\n\n🕒 $date\n\n👆 Touchez pour rappeler"
             contentDescription = "Appel de $name, numéro $phone, $date. Toucher pour rappeler ou maintenir appuyé pour afficher les options"
             minHeight = dp(72)
+            isFocusable = true
+            isClickable = true
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
             textSize = 17f
             setLineSpacing(dp(3).toFloat(), 1f)
 setTextColor(navy)
