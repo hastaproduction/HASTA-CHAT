@@ -2521,11 +2521,17 @@ root.addView(changePhoto)
                 val currentIndex = parent.indexOfChild(item)
                 val direction = if (keyCode == android.view.KeyEvent.KEYCODE_DPAD_RIGHT) 1 else -1
                 val nextIndex = (currentIndex + direction + parent.childCount) % parent.childCount
-                if (nextIndex != currentIndex) parent.getChildAt(nextIndex).requestFocus()
+                if (nextIndex != currentIndex) {
+                    item.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK)
+                    parent.getChildAt(nextIndex).requestFocus()
+                }
                 true
             } else if (jumpKey && event.action == android.view.KeyEvent.ACTION_DOWN) {
                 val targetIndex = if (keyCode == android.view.KeyEvent.KEYCODE_MOVE_HOME) 0 else parent.childCount - 1
-                parent.getChildAt(targetIndex).requestFocus()
+                if (targetIndex != parent.indexOfChild(item)) {
+                    item.performHapticFeedback(android.view.HapticFeedbackConstants.CLOCK_TICK)
+                    parent.getChildAt(targetIndex).requestFocus()
+                }
                 true
             } else if (activationKey && event.action == android.view.KeyEvent.ACTION_UP) {
                 item.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY)
