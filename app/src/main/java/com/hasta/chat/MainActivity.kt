@@ -2510,10 +2510,15 @@ root.addView(changePhoto)
                 alpha = 0.9f
                 importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
             }
+            selectedIndicator.alpha = 0f
             item.addView(selectedIndicator, LinearLayout.LayoutParams(dp(22), dp(4)).apply {
                 topMargin = dp(4)
                 gravity = Gravity.CENTER_HORIZONTAL
             })
+            selectedIndicator.animate()
+                .alpha(1f)
+                .setDuration(180)
+                .start()
         }
         item.setOnClickListener {
             if (selected) {
