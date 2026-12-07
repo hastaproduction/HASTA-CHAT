@@ -2536,6 +2536,7 @@ when (label) {
         item.setOnTouchListener { view, event ->
             when (event.action) {
                 android.view.MotionEvent.ACTION_DOWN -> {
+                    view.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY)
                     view.background = rounded(Color.rgb(210, 230, 255), 12)
                     view.scaleX = 0.96f
                     view.scaleY = 0.96f
