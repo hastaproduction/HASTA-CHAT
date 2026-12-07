@@ -2516,7 +2516,7 @@ root.addView(changePhoto)
                 gravity = Gravity.CENTER_HORIZONTAL
             })
             selectedIndicator.animate()
-                .alpha(1f)
+                .alpha(0.9f)
                 .setDuration(180)
                 .setInterpolator(android.view.animation.AccelerateDecelerateInterpolator())
                 .start()
