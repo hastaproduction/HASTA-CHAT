@@ -1480,7 +1480,7 @@ val item = LinearLayout(this).apply {
                         keyCode == android.view.KeyEvent.KEYCODE_DPAD_CENTER ||
                         keyCode == android.view.KeyEvent.KEYCODE_SPACE
                     if (activationKey && event.action == android.view.KeyEvent.ACTION_UP) {
-                        item.performClick()
+                        performClick()
                         true
                     } else {
                         activationKey
