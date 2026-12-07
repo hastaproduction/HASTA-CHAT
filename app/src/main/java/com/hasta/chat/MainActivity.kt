@@ -2424,6 +2424,8 @@ root.addView(changePhoto)
             }
             isSelected = selected
             isFocusable = true
+            isClickable = true
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
             setPadding(dp(4), dp(2), dp(4), dp(2))
         }
 
@@ -2482,6 +2484,17 @@ when (label) {
     "Appels" -> openCalls()
     "Profil" -> openProfile()
 }
+        }
+        item.setOnKeyListener { _, keyCode, event ->
+            val activationKey = keyCode == android.view.KeyEvent.KEYCODE_ENTER ||
+                keyCode == android.view.KeyEvent.KEYCODE_DPAD_CENTER ||
+                keyCode == android.view.KeyEvent.KEYCODE_SPACE
+            if (activationKey && event.action == android.view.KeyEvent.ACTION_UP) {
+                item.performClick()
+                true
+            } else {
+                false
+            }
         }
         parent.addView(item, LinearLayout.LayoutParams(0, -2, 1f))
     }
