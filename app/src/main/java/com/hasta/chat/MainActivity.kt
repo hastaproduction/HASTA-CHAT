@@ -2512,6 +2512,7 @@ root.addView(changePhoto)
             }
             selectedIndicator.alpha = 0f
             selectedIndicator.scaleX = 0.75f
+            selectedIndicator.scaleY = 0.7f
             item.addView(selectedIndicator, LinearLayout.LayoutParams(dp(22), dp(4)).apply {
                 topMargin = dp(4)
                 gravity = Gravity.CENTER_HORIZONTAL
@@ -2519,6 +2520,7 @@ root.addView(changePhoto)
             selectedIndicator.animate()
                 .alpha(0.9f)
                 .scaleX(1f)
+                .scaleY(1f)
                 .setDuration(180)
                 .setInterpolator(android.view.animation.AccelerateDecelerateInterpolator())
                 .start()
