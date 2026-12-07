@@ -2440,7 +2440,7 @@ root.addView(changePhoto)
                     val unreadLabel = if (unreadCount == 1) "message non lu" else "messages non lus"
                     append(", $unreadCount $unreadLabel")
                 }
-                append(". Appuyez deux fois pour ouvrir.")
+                append(if (selected) ". Déjà affiché." else ". Appuyez deux fois pour ouvrir.")
             }
             isSelected = selected
             stateDescription = if (selected) "Onglet actuellement affiché" else "Onglet non sélectionné"
