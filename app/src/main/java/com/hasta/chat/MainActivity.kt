@@ -1787,11 +1787,17 @@ elevation = dp(4).toFloat()
             val activationKey = keyCode == android.view.KeyEvent.KEYCODE_ENTER ||
                 keyCode == android.view.KeyEvent.KEYCODE_DPAD_CENTER ||
                 keyCode == android.view.KeyEvent.KEYCODE_SPACE
-            if (activationKey && event.action == android.view.KeyEvent.ACTION_UP) {
+            val contextMenuKey = keyCode == android.view.KeyEvent.KEYCODE_MENU ||
+                (keyCode == android.view.KeyEvent.KEYCODE_F10 && event.isShiftPressed)
+
+            if (event.action == android.view.KeyEvent.ACTION_UP && activationKey) {
                 item.performClick()
                 true
+            } else if (event.action == android.view.KeyEvent.ACTION_UP && contextMenuKey) {
+                item.performLongClick()
+                true
             } else {
-                activationKey
+                activationKey || contextMenuKey
             }
         }
         item.setOnLongClickListener {
