@@ -2518,6 +2518,7 @@ root.addView(changePhoto)
             selectedIndicator.animate()
                 .alpha(1f)
                 .setDuration(180)
+                .setInterpolator(android.view.animation.AccelerateDecelerateInterpolator())
                 .start()
         }
         item.setOnClickListener {
