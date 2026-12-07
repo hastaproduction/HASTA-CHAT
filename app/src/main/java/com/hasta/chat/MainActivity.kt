@@ -1761,6 +1761,17 @@ elevation = dp(4).toFloat()
     val dial = Intent(Intent.ACTION_DIAL, Uri.parse("tel:$phone"))
     startActivity(dial)
         }
+        item.setOnKeyListener { _, keyCode, event ->
+            val activationKey = keyCode == android.view.KeyEvent.KEYCODE_ENTER ||
+                keyCode == android.view.KeyEvent.KEYCODE_DPAD_CENTER ||
+                keyCode == android.view.KeyEvent.KEYCODE_SPACE
+            if (activationKey && event.action == android.view.KeyEvent.ACTION_UP) {
+                item.performClick()
+                true
+            } else {
+                activationKey
+            }
+        }
         item.setOnLongClickListener {
     AlertDialog.Builder(this)
         .setTitle("Appel de $name")
