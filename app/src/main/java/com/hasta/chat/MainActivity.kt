@@ -2436,6 +2436,7 @@ root.addView(changePhoto)
             contentDescription = buildString {
                 append(if (selected) "Onglet $label, sélectionné" else "Ouvrir l’onglet $label")
                 if (label == "Messages" && unreadCount > 0) append(", $unreadCount messages non lus")
+                append(". Appuyez deux fois pour ouvrir.")
             }
             isSelected = selected
             stateDescription = if (selected) "Onglet actuellement affiché" else "Onglet non sélectionné"
