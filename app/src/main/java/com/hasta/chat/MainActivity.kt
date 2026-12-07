@@ -2512,6 +2512,8 @@ when (label) {
         }
         item.setOnFocusChangeListener { view, hasFocus ->
             view.background = if (hasFocus) rounded(Color.rgb(225, 239, 255), 12) else null
+            symbol.setTextColor(if (hasFocus || selected) blue else muted)
+            title.setTextColor(if (hasFocus || selected) blue else muted)
         }
         parent.addView(item, LinearLayout.LayoutParams(0, -2, 1f))
     }
