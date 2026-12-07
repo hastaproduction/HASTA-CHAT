@@ -2507,11 +2507,19 @@ when (label) {
             val activationKey = keyCode == android.view.KeyEvent.KEYCODE_ENTER ||
                 keyCode == android.view.KeyEvent.KEYCODE_DPAD_CENTER ||
                 keyCode == android.view.KeyEvent.KEYCODE_SPACE
-            if (activationKey && event.action == android.view.KeyEvent.ACTION_UP) {
+            val directionKey = keyCode == android.view.KeyEvent.KEYCODE_DPAD_LEFT ||
+                keyCode == android.view.KeyEvent.KEYCODE_DPAD_RIGHT
+            if (directionKey && event.action == android.view.KeyEvent.ACTION_DOWN) {
+                val currentIndex = parent.indexOfChild(item)
+                val direction = if (keyCode == android.view.KeyEvent.KEYCODE_DPAD_RIGHT) 1 else -1
+                val nextIndex = (currentIndex + direction).coerceIn(0, parent.childCount - 1)
+                if (nextIndex != currentIndex) parent.getChildAt(nextIndex).requestFocus()
+                true
+            } else if (activationKey && event.action == android.view.KeyEvent.ACTION_UP) {
                 item.performClick()
                 true
             } else {
-                false
+                activationKey || directionKey
             }
         }
         item.setOnFocusChangeListener { view, hasFocus ->
