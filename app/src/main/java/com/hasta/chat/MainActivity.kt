@@ -2507,6 +2507,7 @@ root.addView(changePhoto)
         if (selected) {
             val selectedIndicator = View(this).apply {
                 background = rounded(blue, 20)
+                contentDescription = "Indicateur de l’onglet actif"
             }
             item.addView(selectedIndicator, LinearLayout.LayoutParams(dp(18), dp(3)).apply {
                 topMargin = dp(3)
