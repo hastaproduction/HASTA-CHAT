@@ -2238,7 +2238,8 @@ root.addView(changePhoto)
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
             minimumHeight = dp(48)
-            contentDescription = "Ouvrir l’onglet $label"
+            contentDescription = if (selected) "Onglet $label, sélectionné" else "Ouvrir l’onglet $label"
+            isSelected = selected
             isFocusable = true
             setPadding(dp(4), dp(2), dp(4), dp(2))
         }
