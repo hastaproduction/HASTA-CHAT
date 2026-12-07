@@ -2507,6 +2507,7 @@ root.addView(changePhoto)
         if (selected) {
             val selectedIndicator = View(this).apply {
                 background = rounded(blue, 20)
+                alpha = 0.9f
                 importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
             }
             item.addView(selectedIndicator, LinearLayout.LayoutParams(dp(22), dp(3)).apply {
