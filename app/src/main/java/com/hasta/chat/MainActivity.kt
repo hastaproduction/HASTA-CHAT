@@ -1373,7 +1373,10 @@ root.addView(header)
         orientation = LinearLayout.VERTICAL
     }
 
-    val scroll = ScrollView(this)
+    val scroll = ScrollView(this).apply {
+        contentDescription = "Liste des contacts. Faites défiler pour parcourir les contacts"
+        isFocusable = true
+    }
     scroll.addView(list)
     root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
 
@@ -1708,7 +1711,10 @@ root.addView(
     separator,
     LinearLayout.LayoutParams(-1, dp(2))
 )
-val callsScroll = ScrollView(this)
+val callsScroll = ScrollView(this).apply {
+    contentDescription = "Historique des appels. Faites défiler pour parcourir les appels enregistrés"
+    isFocusable = true
+}
 val callsContainer = LinearLayout(this).apply {
     orientation = LinearLayout.VERTICAL
 }
