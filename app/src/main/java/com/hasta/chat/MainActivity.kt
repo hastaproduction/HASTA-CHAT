@@ -2437,6 +2437,7 @@ root.addView(changePhoto)
                 if (label == "Messages" && unreadCount > 0) append(", $unreadCount messages non lus")
             }
             isSelected = selected
+            stateDescription = if (selected) "Onglet actuellement affiché" else "Onglet non sélectionné"
             isFocusable = true
             isClickable = true
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
