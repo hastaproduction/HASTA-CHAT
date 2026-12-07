@@ -1386,6 +1386,7 @@ root.addView(header)
         } else {
             "👥 ${contacts.length()} contacts enregistrés"
         }
+        contactsCount.contentDescription = contactsCount.text
 
         if (contacts.length() == 0) {
             val empty = TextView(this).apply {
