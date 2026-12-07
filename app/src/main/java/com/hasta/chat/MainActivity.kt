@@ -2208,6 +2208,17 @@ root.addView(changePhoto)
                 }
                 .show()
         }
+        setOnKeyListener { _, keyCode, event ->
+            val activationKey = keyCode == android.view.KeyEvent.KEYCODE_ENTER ||
+                keyCode == android.view.KeyEvent.KEYCODE_DPAD_CENTER ||
+                keyCode == android.view.KeyEvent.KEYCODE_SPACE
+            if (activationKey && event.action == android.view.KeyEvent.ACTION_UP) {
+                performClick()
+                true
+            } else {
+                false
+            }
+        }
     }
     root.addView(removePhoto)
 
