@@ -2537,9 +2537,13 @@ when (label) {
             when (event.action) {
                 android.view.MotionEvent.ACTION_DOWN -> {
                     view.background = rounded(Color.rgb(210, 230, 255), 12)
+                    view.scaleX = 0.96f
+                    view.scaleY = 0.96f
                 }
                 android.view.MotionEvent.ACTION_UP,
                 android.view.MotionEvent.ACTION_CANCEL -> {
+                    view.scaleX = 1f
+                    view.scaleY = 1f
                     view.background = when {
                         view.hasFocus() -> rounded(Color.rgb(225, 239, 255), 12)
                         selected -> rounded(Color.rgb(235, 243, 255), 12)
