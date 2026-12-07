@@ -2511,7 +2511,7 @@ root.addView(changePhoto)
                 importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
             }
             item.addView(selectedIndicator, LinearLayout.LayoutParams(dp(22), dp(4)).apply {
-                topMargin = dp(3)
+                topMargin = dp(4)
                 gravity = Gravity.CENTER_HORIZONTAL
             })
         }
