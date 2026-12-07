@@ -2099,6 +2099,9 @@ root.addView(saveName, LinearLayout.LayoutParams(
     val resetProfileChanges = TextView(this).apply {
         text = "Annuler les modifications"
         contentDescription = "Annuler les modifications du profil et restaurer les informations enregistrées"
+        isFocusable = true
+        isClickable = true
+        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
         textSize = 14f
         gravity = Gravity.CENTER
         minHeight = dp(44)
@@ -2123,6 +2126,9 @@ root.addView(saveName, LinearLayout.LayoutParams(
     val changePhoto = TextView(this).apply {
     text = "Changer ma photo"
     contentDescription = "Changer la photo de profil"
+        isFocusable = true
+        isClickable = true
+        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
     textSize = 15f
     gravity = Gravity.CENTER
     minHeight = dp(44)
@@ -2143,6 +2149,9 @@ root.addView(changePhoto)
     val removePhoto = TextView(this).apply {
         text = "Supprimer ma photo"
         contentDescription = "Supprimer la photo de profil"
+        isFocusable = true
+        isClickable = true
+        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
         textSize = 14f
         gravity = Gravity.CENTER
         minHeight = dp(44)
@@ -2169,6 +2178,9 @@ root.addView(changePhoto)
     val shareProfile = TextView(this).apply {
         text = "Partager mon profil"
         contentDescription = "Partager mon nom et mon numéro de téléphone"
+        isFocusable = true
+        isClickable = true
+        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
         textSize = 15f
         gravity = Gravity.CENTER
         minHeight = dp(44)
@@ -2209,6 +2221,9 @@ root.addView(changePhoto)
     val copyPhone = TextView(this).apply {
         text = "Copier mon numéro"
         contentDescription = "Copier le numéro de téléphone du profil"
+        isFocusable = true
+        isClickable = true
+        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
         textSize = 15f
         gravity = Gravity.CENTER
         minHeight = dp(44)
@@ -2236,6 +2251,9 @@ root.addView(changePhoto)
     val copyProfileName = TextView(this).apply {
         text = "Copier mon nom"
         contentDescription = "Copier le nom du profil"
+        isFocusable = true
+        isClickable = true
+        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
         textSize = 15f
         gravity = Gravity.CENTER
         minHeight = dp(44)
@@ -2263,6 +2281,9 @@ root.addView(changePhoto)
     val copyProfileDetails = TextView(this).apply {
         text = "Copier mes coordonnées"
         contentDescription = "Copier le nom et le numéro de téléphone du profil"
+        isFocusable = true
+        isClickable = true
+        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
         textSize = 15f
         gravity = Gravity.CENTER
         minHeight = dp(44)
