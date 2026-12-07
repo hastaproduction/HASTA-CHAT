@@ -2162,12 +2162,23 @@ root.addView(saveName, LinearLayout.LayoutParams(
 
     setOnClickListener {
         val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
-    addCategory(Intent.CATEGORY_OPENABLE)
-    type = "image/*"
+            addCategory(Intent.CATEGORY_OPENABLE)
+            type = "image/*"
         }
         startActivityForResult(intent, 200)
     }
+    setOnKeyListener { _, keyCode, event ->
+        val activationKey = keyCode == android.view.KeyEvent.KEYCODE_ENTER ||
+            keyCode == android.view.KeyEvent.KEYCODE_DPAD_CENTER ||
+            keyCode == android.view.KeyEvent.KEYCODE_SPACE
+        if (activationKey && event.action == android.view.KeyEvent.ACTION_UP) {
+            performClick()
+            true
+        } else {
+            false
+        }
     }
+}
 
 root.addView(changePhoto)
 
