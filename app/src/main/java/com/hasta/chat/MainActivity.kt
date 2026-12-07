@@ -1432,6 +1432,7 @@ val item = LinearLayout(this).apply {
     elevation = dp(3).toFloat()
 
     val avatar = ImageView(this@MainActivity).apply {
+        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         scaleType = ImageView.ScaleType.CENTER_CROP
         background = circle(Color.LTGRAY)
 
@@ -1450,6 +1451,7 @@ val item = LinearLayout(this).apply {
 
     val details = LinearLayout(this@MainActivity).apply {
         orientation = LinearLayout.VERTICAL
+        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         setPadding(dp(14), 0, 0, 0)
 
         val contactName = TextView(this@MainActivity).apply {
