@@ -2431,6 +2431,7 @@ root.addView(changePhoto)
         val item = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
+            minimumWidth = dp(48)
             minimumHeight = dp(48)
             contentDescription = buildString {
                 append(if (selected) "Onglet $label, sélectionné" else "Ouvrir l’onglet $label")
