@@ -2500,12 +2500,14 @@ root.addView(changePhoto)
         item.addView(symbolRow)
         item.addView(title)
         item.setOnClickListener {
-when (label) {
-    "Messages" -> onCreate(Bundle())
-    "Contacts" -> openContacts()
-    "Appels" -> openCalls()
-    "Profil" -> openProfile()
-}
+            if (!selected) {
+                when (label) {
+                    "Messages" -> onCreate(Bundle())
+                    "Contacts" -> openContacts()
+                    "Appels" -> openCalls()
+                    "Profil" -> openProfile()
+                }
+            }
         }
         item.setOnKeyListener { _, keyCode, event ->
             val activationKey = keyCode == android.view.KeyEvent.KEYCODE_ENTER ||
