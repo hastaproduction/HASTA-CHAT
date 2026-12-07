@@ -1892,6 +1892,8 @@ val profilePhoto = ImageView(this).apply {
     setImageResource(android.R.drawable.ic_menu_camera)
     contentDescription = "Photo de profil. Appuyer pour choisir une nouvelle photo"
     isFocusable = true
+    isClickable = true
+    importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
     scaleType = ImageView.ScaleType.CENTER_CROP
     background = circle(blue)
     setPadding(dp(20), dp(20), dp(20), dp(20))
@@ -1908,6 +1910,17 @@ profilePhoto.setOnClickListener {
         type = "image/*"
     }
     startActivityForResult(intent, 200)
+}
+profilePhoto.setOnKeyListener { _, keyCode, event ->
+    val activationKey = keyCode == android.view.KeyEvent.KEYCODE_ENTER ||
+        keyCode == android.view.KeyEvent.KEYCODE_DPAD_CENTER ||
+        keyCode == android.view.KeyEvent.KEYCODE_SPACE
+    if (activationKey && event.action == android.view.KeyEvent.ACTION_UP) {
+        profilePhoto.performClick()
+        true
+    } else {
+        activationKey
+    }
 }
           val name = EditText(this).apply {
     id = View.generateViewId()
