@@ -2543,13 +2543,19 @@ root.addView(changePhoto)
                 android.view.MotionEvent.ACTION_DOWN -> {
                     view.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY)
                     view.background = rounded(Color.rgb(210, 230, 255), 12)
-                    view.scaleX = 0.96f
-                    view.scaleY = 0.96f
+                    view.animate()
+                        .scaleX(0.96f)
+                        .scaleY(0.96f)
+                        .setDuration(80)
+                        .start()
                 }
                 android.view.MotionEvent.ACTION_UP,
                 android.view.MotionEvent.ACTION_CANCEL -> {
-                    view.scaleX = 1f
-                    view.scaleY = 1f
+                    view.animate()
+                        .scaleX(1f)
+                        .scaleY(1f)
+                        .setDuration(100)
+                        .start()
                     view.background = when {
                         view.hasFocus() -> rounded(Color.rgb(225, 239, 255), 12)
                         selected -> rounded(Color.rgb(235, 243, 255), 12)
