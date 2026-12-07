@@ -2511,12 +2511,14 @@ root.addView(changePhoto)
                 importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
             }
             selectedIndicator.alpha = 0f
+            selectedIndicator.scaleX = 0.75f
             item.addView(selectedIndicator, LinearLayout.LayoutParams(dp(22), dp(4)).apply {
                 topMargin = dp(4)
                 gravity = Gravity.CENTER_HORIZONTAL
             })
             selectedIndicator.animate()
                 .alpha(0.9f)
+                .scaleX(1f)
                 .setDuration(180)
                 .setInterpolator(android.view.animation.AccelerateDecelerateInterpolator())
                 .start()
