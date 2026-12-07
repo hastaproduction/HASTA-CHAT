@@ -1427,6 +1427,7 @@ val item = LinearLayout(this).apply {
     minimumHeight = dp(80)
     isFocusable = true
     isClickable = true
+    isLongClickable = true
     importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
     background = rounded(Color.WHITE, 16)
     elevation = dp(3).toFloat()
