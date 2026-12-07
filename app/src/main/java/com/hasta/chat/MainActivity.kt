@@ -1335,9 +1335,11 @@ root.addView(header)
 
     val addButton = TextView(this).apply {
         text = "+ Ajouter un contact"
+        contentDescription = "Ajouter un nouveau contact"
         textSize = 16f
         setTextColor(Color.WHITE)
         gravity = Gravity.CENTER
+        minHeight = dp(48)
         setPadding(dp(12), dp(14), dp(12), dp(14))
         background = rounded(blue, 12)
     }
@@ -1346,6 +1348,7 @@ root.addView(header)
 
     val searchInput = EditText(this).apply {
         hint = "🔍 Rechercher un contact ou un numéro"
+        contentDescription = "Rechercher un contact par son nom ou son numéro"
         textSize = 15f
         isSingleLine = true
         setPadding(dp(14), dp(12), dp(14), dp(12))
