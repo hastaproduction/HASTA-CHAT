@@ -2432,6 +2432,7 @@ root.addView(changePhoto)
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
             background = if (selected) rounded(Color.rgb(235, 243, 255), 12) else null
+            elevation = if (selected) dp(2).toFloat() else 0f
             minimumWidth = dp(48)
             minimumHeight = dp(48)
             contentDescription = buildString {
