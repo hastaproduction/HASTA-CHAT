@@ -1842,6 +1842,7 @@ profilePhoto.setOnClickListener {
     startActivityForResult(intent, 200)
 }
           val name = EditText(this).apply {
+    id = View.generateViewId()
     contentDescription = "Champ de saisie du nom complet"
     setText(
         getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
@@ -1854,6 +1855,7 @@ profilePhoto.setOnClickListener {
     isSingleLine = true
 }
           val phone = EditText(this).apply {
+    id = View.generateViewId()
     contentDescription = "Champ de saisie du numéro de téléphone facultatif"
     setText(
         getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
@@ -1893,6 +1895,7 @@ root.addView(photoCaption, LinearLayout.LayoutParams(-1, -2).apply {
 })
     val nameLabel = TextView(this).apply {
     text = "Nom complet"
+    labelFor = name.id
     textSize = 14f
     setTextColor(muted)
 }
@@ -1907,6 +1910,7 @@ name.setPadding(dp(12), 0, dp(12), 0)
 })
     val phoneLabel = TextView(this).apply {
     text = "Numéro de téléphone (facultatif)"
+    labelFor = phone.id
     textSize = 14f
     setTextColor(muted)
 }
