@@ -2502,6 +2502,7 @@ root.addView(changePhoto)
         item.setOnClickListener {
             if (selected) {
                 item.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY)
+                item.announceForAccessibility("Vous êtes déjà dans l’onglet $label")
             } else {
                 when (label) {
                     "Messages" -> onCreate(Bundle())
