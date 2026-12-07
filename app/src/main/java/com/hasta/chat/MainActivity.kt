@@ -2500,7 +2500,9 @@ root.addView(changePhoto)
         item.addView(symbolRow)
         item.addView(title)
         item.setOnClickListener {
-            if (!selected) {
+            if (selected) {
+                item.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY)
+            } else {
                 when (label) {
                     "Messages" -> onCreate(Bundle())
                     "Contacts" -> openContacts()
