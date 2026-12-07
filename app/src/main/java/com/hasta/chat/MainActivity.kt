@@ -1822,6 +1822,8 @@ clearButton.setOnClickListener {
     }
 val profilePhoto = ImageView(this).apply {
     setImageResource(android.R.drawable.ic_menu_camera)
+    contentDescription = "Photo de profil. Appuyer pour choisir une nouvelle photo"
+    isFocusable = true
     scaleType = ImageView.ScaleType.CENTER_CROP
     background = circle(blue)
     setPadding(dp(20), dp(20), dp(20), dp(20))
@@ -1840,6 +1842,7 @@ profilePhoto.setOnClickListener {
     startActivityForResult(intent, 200)
 }
           val name = EditText(this).apply {
+    contentDescription = "Champ de saisie du nom complet"
     setText(
         getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
             .getString("profile_name", "Utilisateur HASTA")
@@ -1851,6 +1854,7 @@ profilePhoto.setOnClickListener {
     isSingleLine = true
 }
           val phone = EditText(this).apply {
+    contentDescription = "Champ de saisie du numéro de téléphone facultatif"
     setText(
         getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
             .getString("profile_phone", "")
