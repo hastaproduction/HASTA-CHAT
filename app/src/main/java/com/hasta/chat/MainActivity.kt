@@ -2496,6 +2496,9 @@ when (label) {
                 false
             }
         }
+        item.setOnFocusChangeListener { view, hasFocus ->
+            view.background = if (hasFocus) rounded(Color.rgb(225, 239, 255), 12) else null
+        }
         parent.addView(item, LinearLayout.LayoutParams(0, -2, 1f))
     }
     @Deprecated("Deprecated in Java")
