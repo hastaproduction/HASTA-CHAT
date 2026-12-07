@@ -1816,6 +1816,8 @@ clearButton.setOnClickListener {
 
     val title = TextView(this).apply {
         text = "Mon profil"
+        contentDescription = "Titre de la page : Mon profil"
+        accessibilityHeading = true
         textSize = 26f
         setTextColor(navy)
         typeface = Typeface.DEFAULT_BOLD
