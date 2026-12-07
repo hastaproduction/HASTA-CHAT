@@ -1421,6 +1421,7 @@ val item = LinearLayout(this).apply {
     gravity = Gravity.CENTER_VERTICAL
     setPadding(dp(16), dp(16), dp(16), dp(16))
     contentDescription = "Contact : $name, numéro $phone. Appuyer pour ouvrir la conversation, maintenir pour modifier les options."
+    minHeight = dp(80)
     background = rounded(Color.WHITE, 16)
     elevation = dp(3).toFloat()
 
