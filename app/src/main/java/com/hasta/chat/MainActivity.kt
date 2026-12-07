@@ -1319,6 +1319,7 @@ val back = TextView(this).apply {
 
 val title = TextView(this).apply {
     text = "Mes contacts"
+    contentDescription = "Titre de la page : Mes contacts"
     textSize = 24f
     setTextColor(navy)
     typeface = Typeface.DEFAULT_BOLD
