@@ -2439,6 +2439,7 @@ root.addView(changePhoto)
             isSelected = selected
             stateDescription = if (selected) "Onglet actuellement affiché" else "Onglet non sélectionné"
             isFocusable = true
+            isFocusableInTouchMode = true
             isClickable = true
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
             setPadding(dp(4), dp(2), dp(4), dp(2))
