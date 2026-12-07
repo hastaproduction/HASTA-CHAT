@@ -2533,6 +2533,22 @@ when (label) {
             title.setTextColor(if (hasFocus || selected) blue else muted)
             title.setTypeface(null, if (hasFocus || selected) Typeface.BOLD else Typeface.NORMAL)
         }
+        item.setOnTouchListener { view, event ->
+            when (event.action) {
+                android.view.MotionEvent.ACTION_DOWN -> {
+                    view.background = rounded(Color.rgb(210, 230, 255), 12)
+                }
+                android.view.MotionEvent.ACTION_UP,
+                android.view.MotionEvent.ACTION_CANCEL -> {
+                    view.background = when {
+                        view.hasFocus() -> rounded(Color.rgb(225, 239, 255), 12)
+                        selected -> rounded(Color.rgb(235, 243, 255), 12)
+                        else -> null
+                    }
+                }
+            }
+            false
+        }
         parent.addView(item, LinearLayout.LayoutParams(0, -2, 1f))
     }
     @Deprecated("Deprecated in Java")
