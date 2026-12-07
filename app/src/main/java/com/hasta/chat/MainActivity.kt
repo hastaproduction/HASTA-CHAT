@@ -1425,6 +1425,9 @@ val item = LinearLayout(this).apply {
     setPadding(dp(16), dp(16), dp(16), dp(16))
     contentDescription = "Contact : $name, numéro $phone. Appuyer pour ouvrir la conversation, maintenir pour modifier les options."
     minimumHeight = dp(80)
+    isFocusable = true
+    isClickable = true
+    importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
     background = rounded(Color.WHITE, 16)
     elevation = dp(3).toFloat()
 
@@ -1471,6 +1474,17 @@ val item = LinearLayout(this).apply {
 
                 setOnClickListener {
                     openChat(name)
+                }
+                setOnKeyListener { _, keyCode, event ->
+                    val activationKey = keyCode == android.view.KeyEvent.KEYCODE_ENTER ||
+                        keyCode == android.view.KeyEvent.KEYCODE_DPAD_CENTER ||
+                        keyCode == android.view.KeyEvent.KEYCODE_SPACE
+                    if (activationKey && event.action == android.view.KeyEvent.ACTION_UP) {
+                        item.performClick()
+                        true
+                    } else {
+                        activationKey
+                    }
                 }
 
                                 setOnLongClickListener {
