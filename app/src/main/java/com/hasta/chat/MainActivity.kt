@@ -2444,6 +2444,7 @@ root.addView(changePhoto)
             }
             isSelected = selected
             stateDescription = if (selected) "Onglet actuellement affiché" else "Onglet non sélectionné"
+            tooltipText = if (selected) "$label (déjà ouvert)" else "Afficher $label"
             isFocusable = true
             isFocusableInTouchMode = true
             isClickable = true
