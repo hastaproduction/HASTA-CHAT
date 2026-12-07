@@ -2528,6 +2528,7 @@ root.addView(changePhoto)
                 parent.getChildAt(targetIndex).requestFocus()
                 true
             } else if (activationKey && event.action == android.view.KeyEvent.ACTION_UP) {
+                item.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY)
                 item.performClick()
                 true
             } else {
