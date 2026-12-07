@@ -2513,7 +2513,7 @@ when (label) {
             if (directionKey && event.action == android.view.KeyEvent.ACTION_DOWN) {
                 val currentIndex = parent.indexOfChild(item)
                 val direction = if (keyCode == android.view.KeyEvent.KEYCODE_DPAD_RIGHT) 1 else -1
-                val nextIndex = (currentIndex + direction).coerceIn(0, parent.childCount - 1)
+                val nextIndex = (currentIndex + direction + parent.childCount) % parent.childCount
                 if (nextIndex != currentIndex) parent.getChildAt(nextIndex).requestFocus()
                 true
             } else if (activationKey && event.action == android.view.KeyEvent.ACTION_UP) {
