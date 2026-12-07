@@ -2431,6 +2431,7 @@ root.addView(changePhoto)
         val item = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
+            background = if (selected) rounded(Color.rgb(235, 243, 255), 12) else null
             minimumWidth = dp(48)
             minimumHeight = dp(48)
             contentDescription = buildString {
@@ -2523,7 +2524,11 @@ when (label) {
             }
         }
         item.setOnFocusChangeListener { view, hasFocus ->
-            view.background = if (hasFocus) rounded(Color.rgb(225, 239, 255), 12) else null
+            view.background = when {
+                hasFocus -> rounded(Color.rgb(225, 239, 255), 12)
+                selected -> rounded(Color.rgb(235, 243, 255), 12)
+                else -> null
+            }
             symbol.setTextColor(if (hasFocus || selected) blue else muted)
             title.setTextColor(if (hasFocus || selected) blue else muted)
             title.setTypeface(null, if (hasFocus || selected) Typeface.BOLD else Typeface.NORMAL)
