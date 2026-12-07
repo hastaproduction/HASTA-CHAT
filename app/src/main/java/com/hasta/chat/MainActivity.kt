@@ -2504,6 +2504,14 @@ root.addView(changePhoto)
 
         item.addView(symbolRow)
         item.addView(title)
+        if (selected) {
+            val selectedIndicator = View(this).apply {
+                background = rounded(blue, 20)
+            }
+            item.addView(selectedIndicator, LinearLayout.LayoutParams(dp(18), dp(3)).apply {
+                topMargin = dp(3)
+            })
+        }
         item.setOnClickListener {
             if (selected) {
                 item.performHapticFeedback(android.view.HapticFeedbackConstants.VIRTUAL_KEY)
