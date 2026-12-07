@@ -2554,6 +2554,7 @@ root.addView(changePhoto)
             symbol.setTextColor(if (hasFocus || selected) blue else muted)
             title.setTextColor(if (hasFocus || selected) blue else muted)
             title.setTypeface(null, if (hasFocus || selected) Typeface.BOLD else Typeface.NORMAL)
+            view.alpha = if (hasFocus) 1f else if (selected) 1f else 0.82f
         }
         item.setOnTouchListener { view, event ->
             when (event.action) {
