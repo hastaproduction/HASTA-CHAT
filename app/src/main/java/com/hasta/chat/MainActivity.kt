@@ -2436,7 +2436,10 @@ root.addView(changePhoto)
             minimumHeight = dp(48)
             contentDescription = buildString {
                 append(if (selected) "Onglet $label, sélectionné" else "Ouvrir l’onglet $label")
-                if (label == "Messages" && unreadCount > 0) append(", $unreadCount messages non lus")
+                if (label == "Messages" && unreadCount > 0) {
+                    val unreadLabel = if (unreadCount == 1) "message non lu" else "messages non lus"
+                    append(", $unreadCount $unreadLabel")
+                }
                 append(". Appuyez deux fois pour ouvrir.")
             }
             isSelected = selected
