@@ -2101,6 +2101,7 @@ root.addView(saveName, LinearLayout.LayoutParams(
         contentDescription = "Annuler les modifications du profil et restaurer les informations enregistrées"
         textSize = 14f
         gravity = Gravity.CENTER
+        minHeight = dp(44)
         setTextColor(muted)
         setPadding(dp(12), dp(10), dp(12), dp(10))
         setOnClickListener {
@@ -2170,6 +2171,7 @@ root.addView(changePhoto)
         contentDescription = "Partager mon nom et mon numéro de téléphone"
         textSize = 15f
         gravity = Gravity.CENTER
+        minHeight = dp(44)
         setTextColor(Color.WHITE)
         setPadding(dp(14), dp(12), dp(14), dp(12))
         background = rounded(navy, 16)
@@ -2209,6 +2211,7 @@ root.addView(changePhoto)
         contentDescription = "Copier le numéro de téléphone du profil"
         textSize = 15f
         gravity = Gravity.CENTER
+        minHeight = dp(44)
         setTextColor(blue)
         setPadding(dp(12), dp(12), dp(12), dp(12))
         background = rounded(Color.WHITE, 14)
@@ -2235,6 +2238,7 @@ root.addView(changePhoto)
         contentDescription = "Copier le nom du profil"
         textSize = 15f
         gravity = Gravity.CENTER
+        minHeight = dp(44)
         setTextColor(blue)
         setPadding(dp(12), dp(12), dp(12), dp(12))
         background = rounded(Color.WHITE, 14)
@@ -2261,6 +2265,7 @@ root.addView(changePhoto)
         contentDescription = "Copier le nom et le numéro de téléphone du profil"
         textSize = 15f
         gravity = Gravity.CENTER
+        minHeight = dp(44)
         setTextColor(blue)
         setPadding(dp(12), dp(12), dp(12), dp(12))
         background = rounded(Color.WHITE, 14)
