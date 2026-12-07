@@ -2428,6 +2428,9 @@ root.addView(changePhoto)
         selected: Boolean,
         unreadCount: Int = 0
     ) {
+        parent.clipChildren = false
+        parent.clipToPadding = false
+
         val item = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             gravity = Gravity.CENTER
