@@ -1359,6 +1359,8 @@ root.addView(header)
     root.addView(searchInput, searchParams)
 
     val contactsCount = TextView(this).apply {
+        contentDescription = "Nombre de contacts enregistrés"
+        accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
         textSize = 15f
         setTypeface(null, android.graphics.Typeface.BOLD)
         setTextColor(muted)
@@ -1537,6 +1539,8 @@ val item = LinearLayout(this).apply {
         if (matchingContacts == 0 && query.isNotEmpty()) {
             val noResults = TextView(this).apply {
                 text = "🔎 Aucun contact trouvé pour « $query »"
+                contentDescription = "Aucun contact trouvé pour la recherche : $query"
+                accessibilityLiveRegion = View.ACCESSIBILITY_LIVE_REGION_POLITE
                 textSize = 16f
                 gravity = Gravity.CENTER
                 setTextColor(muted)
