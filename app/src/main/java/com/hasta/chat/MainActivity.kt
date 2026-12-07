@@ -2250,6 +2250,7 @@ root.addView(changePhoto)
         val symbolRow = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         }
 
         val symbol = TextView(this).apply {
@@ -2262,6 +2263,7 @@ root.addView(changePhoto)
             textSize = 19f
             gravity = Gravity.CENTER
             setTextColor(if (selected) blue else muted)
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         }
         symbolRow.addView(symbol)
 
@@ -2288,6 +2290,7 @@ root.addView(changePhoto)
             setTextColor(if (selected) blue else muted)
             if (selected) setTypeface(null, Typeface.BOLD)
             setPadding(0, dp(3), 0, 0)
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         }
 
         item.addView(symbolRow)
