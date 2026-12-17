@@ -11,6 +11,10 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.graphics.Color
+import android.graphics.Bitmap
+import android.graphics.BitmapFactory
+import android.util.Base64
+import java.io.ByteArrayOutputStream
 import android.graphics.Typeface
 import android.graphics.drawable.GradientDrawable
 import android.view.Gravity
@@ -28,6 +32,10 @@ import android.app.AlertDialog
 import android.content.Intent
 import android.net.Uri
 import android.widget.ImageView
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FieldValue
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.SetOptions
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -219,10 +227,78 @@ private fun loadCalls(): JSONArray {
 
         val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
         prefs.edit().putString("profile_photo", uri.toString()).apply()
+        publishProfilePhoto(uri)
 
         openProfile()
     }
     }
+
+private fun encodeProfilePhoto(uri: Uri): String? {
+    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+    contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, bounds) } ?: return null
+    if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
+
+    var sample = 1
+    while (bounds.outWidth / sample > 512 || bounds.outHeight / sample > 512) sample *= 2
+    val options = BitmapFactory.Options().apply { inSampleSize = sample }
+    val bitmap = contentResolver.openInputStream(uri)?.use {
+        BitmapFactory.decodeStream(it, null, options)
+    } ?: return null
+
+    val scaled = if (bitmap.width > 256 || bitmap.height > 256) {
+        val ratio = minOf(256f / bitmap.width, 256f / bitmap.height)
+        Bitmap.createScaledBitmap(
+            bitmap,
+            (bitmap.width * ratio).toInt().coerceAtLeast(1),
+            (bitmap.height * ratio).toInt().coerceAtLeast(1),
+            true
+        ).also { if (it !== bitmap) bitmap.recycle() }
+    } else bitmap
+
+    val output = ByteArrayOutputStream()
+    scaled.compress(Bitmap.CompressFormat.JPEG, 65, output)
+    if (!scaled.isRecycled) scaled.recycle()
+    val bytes = output.toByteArray()
+    if (bytes.size > 500_000) return null
+    return Base64.encodeToString(bytes, Base64.NO_WRAP)
+}
+
+private fun publishProfilePhoto(uri: Uri) {
+    val uid = FirebaseAuth.getInstance().currentUser?.uid ?: return
+    val encoded = try { encodeProfilePhoto(uri) } catch (_: Exception) { null }
+    if (encoded.isNullOrBlank()) {
+        Toast.makeText(this, "Photo trop volumineuse ou illisible. Essaie une autre image.", Toast.LENGTH_LONG).show()
+        return
+    }
+    FirebaseFirestore.getInstance().collection("publicProfiles").document(uid)
+        .set(
+            mapOf(
+                "photoBase64" to encoded,
+                "photoMimeType" to "image/jpeg",
+                "updatedAt" to FieldValue.serverTimestamp()
+            ),
+            SetOptions.merge()
+        )
+        .addOnSuccessListener {
+            Toast.makeText(this, "Photo publiée dans ton profil HASTA CHAT.", Toast.LENGTH_SHORT).show()
+        }
+        .addOnFailureListener { error ->
+            Toast.makeText(this, "Photo conservée sur ce téléphone, mais partage impossible : ${error.localizedMessage}", Toast.LENGTH_LONG).show()
+        }
+}
+
+private fun removePublishedProfilePhoto() {
+    val uid = FirebaseAuth.getInstance().currentUser?.uid ?: return
+    FirebaseFirestore.getInstance().collection("publicProfiles").document(uid)
+        .update(
+            mapOf(
+                "photoBase64" to FieldValue.delete(),
+                "photoMimeType" to FieldValue.delete(),
+                "updatedAt" to FieldValue.serverTimestamp()
+            )
+        )
+}
+
 private fun saveMessage(contact: String, message: String): Long {
     val prefs = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
     val messages = JSONArray(prefs.getString("messages_$contact", "[]"))
@@ -1917,7 +1993,21 @@ val savedPhoto = getSharedPreferences("hasta_chat", Context.MODE_PRIVATE)
     .getString("profile_photo", null)
 
 if (!savedPhoto.isNullOrEmpty()) {
-    profilePhoto.setImageURI(Uri.parse(savedPhoto))
+    try { profilePhoto.setImageURI(Uri.parse(savedPhoto)) } catch (_: Exception) { }
+}
+val signedInUid = FirebaseAuth.getInstance().currentUser?.uid
+if (signedInUid != null) {
+    FirebaseFirestore.getInstance().collection("publicProfiles").document(signedInUid).get()
+        .addOnSuccessListener { document ->
+            val encoded = document.getString("photoBase64")
+            if (!encoded.isNullOrBlank()) {
+                try {
+                    val bytes = Base64.decode(encoded, Base64.DEFAULT)
+                    val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+                    if (bitmap != null) profilePhoto.setImageBitmap(bitmap)
+                } catch (_: Exception) { }
+            }
+        }
 }
 profilePhoto.setOnClickListener {
     val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
@@ -2218,6 +2308,7 @@ root.addView(changePhoto)
                         .edit()
                         .remove("profile_photo")
                         .apply()
+                    removePublishedProfilePhoto()
                     Toast.makeText(this@MainActivity, "Photo de profil supprimée", Toast.LENGTH_SHORT).show()
                     openProfile()
                 }
