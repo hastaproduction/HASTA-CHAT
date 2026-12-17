@@ -41,6 +41,8 @@ class ChatActivity : Activity() {
     private lateinit var sendButton: TextView
     private lateinit var scroll: ScrollView
     private var messageListener: ListenerRegistration? = null
+    private var receiptListener: ListenerRegistration? = null
+    private val messageStatusViews = mutableMapOf<String, TextView>()
     private var ready = false
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -153,6 +155,7 @@ class ChatActivity : Activity() {
                 ready = true
                 updateReadMarker()
                 listenForMessages()
+                listenForReceipts()
             }
             .addOnFailureListener { error ->
                 Toast.makeText(this, "Impossible d'ouvrir la conversation : ${error.localizedMessage}", Toast.LENGTH_LONG).show()
@@ -169,6 +172,7 @@ class ChatActivity : Activity() {
                     return@addSnapshotListener
                 }
                 messagesContainer.removeAllViews()
+                messageStatusViews.clear()
                 val docs = snapshot?.documents.orEmpty()
                 if (docs.any { it.getString("senderId") != auth.currentUser?.uid }) {
                     updateReadMarker()
@@ -187,13 +191,15 @@ class ChatActivity : Activity() {
                     val text = doc.getString("text").orEmpty()
                     val sender = doc.getString("senderId").orEmpty()
                     val timestamp = doc.getTimestamp("createdAt")
-                    addMessageBubble(text, sender == auth.currentUser?.uid, timestamp)
+                    val mine = sender == auth.currentUser?.uid
+                    addMessageBubble(doc.id, text, mine, timestamp)
+                    if (!mine) markMessageRead(doc.id)
                 }
                 scroll.post { scroll.fullScroll(View.FOCUS_DOWN) }
             }
     }
 
-    private fun addMessageBubble(text: String, mine: Boolean, timestamp: Timestamp?) {
+    private fun addMessageBubble(messageId: String, text: String, mine: Boolean, timestamp: Timestamp?) {
         val line = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = if (mine) Gravity.END else Gravity.START
@@ -221,9 +227,48 @@ class ChatActivity : Activity() {
             setPadding(0, dp(4), 0, 0)
         }
         bubble.addView(time)
+        if (mine) {
+            val status = TextView(this).apply {
+                text = "✓ Envoyé"
+                textSize = 10f
+                setTextColor(muted)
+                gravity = Gravity.END
+            }
+            bubble.addView(status)
+            messageStatusViews[messageId] = status
+        }
         body.maxWidth = resources.displayMetrics.widthPixels * 3 / 4
         line.addView(bubble, LinearLayout.LayoutParams(-2, -2))
         messagesContainer.addView(line, LinearLayout.LayoutParams(-1, -2))
+    }
+
+    private fun listenForReceipts() {
+        receiptListener = db.collection("conversations").document(conversationId)
+            .collection("messageReceipts")
+            .whereEqualTo("recipientId", peerUid)
+            .addSnapshotListener { snapshot, error ->
+                if (error != null) return@addSnapshotListener
+                snapshot?.documents.orEmpty().forEach { receipt ->
+                    val statusView = messageStatusViews[receipt.id] ?: return@forEach
+                    val isRead = receipt.getTimestamp("readAt") != null
+                    statusView.text = if (isRead) "✓✓ Lu" else "✓✓ Distribué"
+                    statusView.setTextColor(if (isRead) blue else muted)
+                }
+            }
+    }
+
+    private fun markMessageRead(messageId: String) {
+        val uid = auth.currentUser?.uid ?: return
+        db.collection("conversations").document(conversationId)
+            .collection("messageReceipts").document(messageId)
+            .set(
+                mapOf(
+                    "recipientId" to uid,
+                    "deliveredAt" to FieldValue.serverTimestamp(),
+                    "readAt" to FieldValue.serverTimestamp()
+                ),
+                SetOptions.merge()
+            )
     }
 
     private fun updateReadMarker() {
@@ -290,6 +335,7 @@ class ChatActivity : Activity() {
 
     override fun onDestroy() {
         messageListener?.remove()
+        receiptListener?.remove()
         super.onDestroy()
     }
 }
