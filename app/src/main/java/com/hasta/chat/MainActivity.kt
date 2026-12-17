@@ -575,6 +575,7 @@ private fun copyMessageToClipboard(message: String) {
         }
 
         addNav(bottom, "Messages", true, getTotalUnreadMessages())
+        addNav(bottom, "Discussions", false)
         addNav(bottom, "Contacts", false)
         addNav(bottom, "Appels", false)
         addNav(bottom, "Profil", false)
@@ -2465,6 +2466,7 @@ root.addView(changePhoto)
         val symbol = TextView(this).apply {
             text = when (label) {
                 "Messages" -> "●"
+                "Discussions" -> "▤"
                 "Contacts" -> "◉"
                 "Appels" -> "☎"
                 else -> "○"
@@ -2537,6 +2539,7 @@ root.addView(changePhoto)
             } else {
                 when (label) {
                     "Messages" -> onCreate(Bundle())
+                    "Discussions" -> startActivity(Intent(this@MainActivity, DiscussionsActivity::class.java))
                     "Contacts" -> startActivity(Intent(this@MainActivity, DirectoryActivity::class.java))
                     "Appels" -> openCalls()
                     "Profil" -> openProfile()
