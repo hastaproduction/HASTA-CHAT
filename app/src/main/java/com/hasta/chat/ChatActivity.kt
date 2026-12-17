@@ -14,6 +14,10 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
+import android.text.Editable
+import android.text.TextWatcher
+import android.os.Handler
+import android.os.Looper
 import com.google.firebase.Timestamp
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FieldValue
@@ -43,6 +47,11 @@ class ChatActivity : Activity() {
     private lateinit var scroll: ScrollView
     private var messageListener: ListenerRegistration? = null
     private var receiptListener: ListenerRegistration? = null
+    private var typingListener: ListenerRegistration? = null
+    private lateinit var subtitleView: TextView
+    private val typingHandler = Handler(Looper.getMainLooper())
+    private var typingOnRunnable: Runnable? = null
+    private var typingOffRunnable: Runnable? = null
     private val messageStatusViews = mutableMapOf<String, TextView>()
     private var ready = false
 
@@ -89,13 +98,13 @@ class ChatActivity : Activity() {
             typeface = Typeface.DEFAULT_BOLD
             setTextColor(Color.WHITE)
         }
-        val subtitle = TextView(this).apply {
+        subtitleView = TextView(this).apply {
             text = "Conversation privée"
             textSize = 12f
             setTextColor(Color.LTGRAY)
         }
         titleBlock.addView(title)
-        titleBlock.addView(subtitle)
+        titleBlock.addView(subtitleView)
         header.addView(back)
         header.addView(titleBlock, LinearLayout.LayoutParams(0, -2, 1f))
         root.addView(header)
@@ -126,6 +135,13 @@ class ChatActivity : Activity() {
             setPadding(dp(14), dp(10), dp(14), dp(10))
             background = rounded(page, 22)
         }
+        messageInput.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                scheduleTypingUpdate(!s.isNullOrBlank())
+            }
+            override fun afterTextChanged(s: Editable?) {}
+        })
         composer.addView(messageInput, LinearLayout.LayoutParams(0, -2, 1f))
         sendButton = TextView(this).apply {
             text = "➤"
@@ -157,6 +173,7 @@ class ChatActivity : Activity() {
                 updateReadMarker()
                 listenForMessages()
                 listenForReceipts()
+                listenForTyping()
             }
             .addOnFailureListener { error ->
                 Toast.makeText(this, "Impossible d'ouvrir la conversation : ${error.localizedMessage}", Toast.LENGTH_LONG).show()
@@ -341,6 +358,39 @@ class ChatActivity : Activity() {
             .show()
     }
 
+    private fun scheduleTypingUpdate(isTyping: Boolean) {
+        val uid = auth.currentUser?.uid ?: return
+        typingOnRunnable?.let { typingHandler.removeCallbacks(it) }
+        typingOffRunnable?.let { typingHandler.removeCallbacks(it) }
+        if (isTyping) {
+            val on = Runnable { updateTypingState(uid, true) }
+            typingOnRunnable = on
+            typingHandler.postDelayed(on, 350)
+            val off = Runnable { updateTypingState(uid, false) }
+            typingOffRunnable = off
+            typingHandler.postDelayed(off, 1800)
+        } else {
+            updateTypingState(uid, false)
+        }
+    }
+
+    private fun updateTypingState(uid: String, isTyping: Boolean) {
+        db.collection("conversations").document(conversationId)
+            .collection("typing").document(uid)
+            .set(mapOf("isTyping" to isTyping, "updatedAt" to FieldValue.serverTimestamp()))
+    }
+
+    private fun listenForTyping() {
+        typingListener = db.collection("conversations").document(conversationId)
+            .collection("typing").document(peerUid)
+            .addSnapshotListener { snapshot, error ->
+                if (error != null) return@addSnapshotListener
+                val active = snapshot?.getBoolean("isTyping") == true
+                subtitleView.text = if (active) "écrit…" else "Conversation privée"
+                subtitleView.setTextColor(if (active) Color.rgb(120, 220, 170) else Color.LTGRAY)
+            }
+    }
+
     private fun listenForReceipts() {
         receiptListener = db.collection("conversations").document(conversationId)
             .collection("messageReceipts")
@@ -406,6 +456,7 @@ class ChatActivity : Activity() {
                     )
                 )
                 messageInput.text.clear()
+                scheduleTypingUpdate(false)
                 sendButton.isEnabled = true
                 (getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager)
                     .hideSoftInputFromWindow(messageInput.windowToken, 0)
@@ -432,9 +483,19 @@ class ChatActivity : Activity() {
     private fun dp(value: Int): Int =
         (value * resources.displayMetrics.density).toInt()
 
+    override fun onPause() {
+        if (::conversationId.isInitialized) {
+            auth.currentUser?.uid?.let { updateTypingState(it, false) }
+        }
+        super.onPause()
+    }
+
     override fun onDestroy() {
+        typingOnRunnable?.let { typingHandler.removeCallbacks(it) }
+        typingOffRunnable?.let { typingHandler.removeCallbacks(it) }
         messageListener?.remove()
         receiptListener?.remove()
+        typingListener?.remove()
         super.onDestroy()
     }
 }
