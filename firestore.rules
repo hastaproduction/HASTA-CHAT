@@ -104,7 +104,20 @@ service cloud.firestore {
           && request.resource.data.text.size() <= 4000
           && request.resource.data.keys().hasOnly(['senderId', 'text', 'createdAt']);
 
-        allow update, delete: if false;
+        allow update: if parentConversationAllowsAccess()
+          && resource.data.senderId == request.auth.uid
+          && request.resource.data.senderId == resource.data.senderId
+          && request.resource.data.createdAt == resource.data.createdAt
+          && request.resource.data.text is string
+          && request.resource.data.text.size() > 0
+          && request.resource.data.text.size() <= 4000
+          && request.resource.data.editedAt is timestamp
+          && request.resource.data.keys().hasOnly(['senderId', 'text', 'createdAt', 'editedAt'])
+          && request.resource.data.diff(resource.data).affectedKeys()
+            .hasOnly(['text', 'editedAt']);
+
+        allow delete: if parentConversationAllowsAccess()
+          && resource.data.senderId == request.auth.uid;
       }
     }
   }
