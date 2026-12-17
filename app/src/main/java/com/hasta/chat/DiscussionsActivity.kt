@@ -3,11 +3,14 @@ package com.hasta.chat
 import android.app.Activity
 import android.content.Intent
 import android.graphics.Color
+import android.graphics.BitmapFactory
+import android.util.Base64
 import android.graphics.Typeface
 import android.os.Bundle
 import android.view.Gravity
 import android.view.View
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -40,7 +43,8 @@ class DiscussionsActivity : Activity() {
         val lastMessage: String,
         val updatedAt: Timestamp?,
         val lastSenderId: String,
-        val unreadCount: Int
+        val unreadCount: Int,
+        val photoBase64: String?
     )
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -139,6 +143,7 @@ class DiscussionsActivity : Activity() {
                     db.collection("publicProfiles").document(peerUid).get()
                         .addOnSuccessListener { profile ->
                             val name = profile.getString("name")?.takeIf { it.isNotBlank() } ?: "Utilisateur HASTA CHAT"
+                            val photoBase64 = profile.getString("photoBase64")
                             loadUnreadCount(doc.id, peerUid) { unread ->
                                 loaded.add(
                                     Row(
@@ -146,7 +151,8 @@ class DiscussionsActivity : Activity() {
                                         doc.getString("lastMessage").orEmpty(),
                                         doc.getTimestamp("updatedAt"),
                                         doc.getString("lastSenderId").orEmpty(),
-                                        unread
+                                        unread,
+                                        photoBase64
                                     )
                                 )
                                 if (pending.decrementAndGet() == 0) finishLoading(loaded)
@@ -227,13 +233,24 @@ class DiscussionsActivity : Activity() {
                 background = rounded(Color.WHITE, 15)
                 elevation = dp(1).toFloat()
             }
-            val avatar = TextView(this).apply {
-                text = row.peerName.trim().split(Regex("\\s+")).take(2).mapNotNull { it.firstOrNull()?.uppercase() }.joinToString("")
-                textSize = 16f
-                typeface = Typeface.DEFAULT_BOLD
-                gravity = Gravity.CENTER
-                setTextColor(Color.WHITE)
+            val avatar = ImageView(this).apply {
+                contentDescription = "Photo de profil de ${row.peerName}"
+                scaleType = ImageView.ScaleType.CENTER_CROP
                 background = circle(blue)
+                clipToOutline = true
+                val encoded = row.photoBase64
+                if (!encoded.isNullOrBlank()) {
+                    try {
+                        val bytes = Base64.decode(encoded, Base64.DEFAULT)
+                        val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+                        if (bitmap != null) setImageBitmap(bitmap)
+                        else setImageResource(android.R.drawable.ic_menu_myplaces)
+                    } catch (_: Exception) {
+                        setImageResource(android.R.drawable.ic_menu_myplaces)
+                    }
+                } else {
+                    setImageResource(android.R.drawable.ic_menu_myplaces)
+                }
             }
             item.addView(avatar, LinearLayout.LayoutParams(dp(48), dp(48)))
             val details = LinearLayout(this).apply {
