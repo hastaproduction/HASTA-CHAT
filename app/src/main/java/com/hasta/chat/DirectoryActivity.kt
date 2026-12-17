@@ -1,6 +1,7 @@
 package com.hasta.chat
 
 import android.app.Activity
+import android.content.Intent
 import android.graphics.Color
 import android.graphics.Typeface
 import android.os.Bundle
@@ -187,7 +188,10 @@ class DirectoryActivity : Activity() {
             detail.addView(status)
             item.addView(detail, LinearLayout.LayoutParams(0, -2, 1f))
             item.setOnClickListener {
-                Toast.makeText(this, "Utilisateur trouvé : $name. La messagerie privée arrive à l'étape suivante.", Toast.LENGTH_SHORT).show()
+                startActivity(Intent(this, ChatActivity::class.java).apply {
+                    putExtra("peer_uid", uid)
+                    putExtra("peer_name", name)
+                })
             }
             list.addView(item, LinearLayout.LayoutParams(-1, -2).apply {
                 bottomMargin = dp(9)
