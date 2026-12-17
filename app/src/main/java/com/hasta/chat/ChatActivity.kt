@@ -3,6 +3,8 @@ package com.hasta.chat
 import android.app.Activity
 import android.app.AlertDialog
 import android.graphics.Color
+import android.graphics.BitmapFactory
+import android.util.Base64
 import android.graphics.Typeface
 import android.os.Bundle
 import android.view.Gravity
@@ -10,6 +12,7 @@ import android.view.View
 import android.view.inputmethod.InputMethodManager
 import android.content.Context
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -49,6 +52,7 @@ class ChatActivity : Activity() {
     private var receiptListener: ListenerRegistration? = null
     private var typingListener: ListenerRegistration? = null
     private lateinit var subtitleView: TextView
+    private lateinit var peerAvatarView: ImageView
     private val typingHandler = Handler(Looper.getMainLooper())
     private var typingOnRunnable: Runnable? = null
     private var typingOffRunnable: Runnable? = null
@@ -91,6 +95,14 @@ class ChatActivity : Activity() {
             setPadding(0, 0, dp(18), 0)
             setOnClickListener { finish() }
         }
+        peerAvatarView = ImageView(this).apply {
+            contentDescription = "Photo de profil de $peerName"
+            scaleType = ImageView.ScaleType.CENTER_CROP
+            background = circle(blue)
+            clipToOutline = true
+            setImageResource(android.R.drawable.ic_menu_myplaces)
+        }
+        header.addView(peerAvatarView, LinearLayout.LayoutParams(dp(42), dp(42)).apply { rightMargin = dp(12) })
         val titleBlock = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
         val title = TextView(this).apply {
             text = peerName
@@ -174,9 +186,26 @@ class ChatActivity : Activity() {
                 listenForMessages()
                 listenForReceipts()
                 listenForTyping()
+                loadPeerProfilePhoto()
             }
             .addOnFailureListener { error ->
                 Toast.makeText(this, "Impossible d'ouvrir la conversation : ${error.localizedMessage}", Toast.LENGTH_LONG).show()
+            }
+    }
+
+    private fun loadPeerProfilePhoto() {
+        db.collection("publicProfiles").document(peerUid).get()
+            .addOnSuccessListener { profile ->
+                val encoded = profile.getString("photoBase64")
+                if (!encoded.isNullOrBlank()) {
+                    try {
+                        val bytes = Base64.decode(encoded, Base64.DEFAULT)
+                        val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+                        if (bitmap != null) peerAvatarView.setImageBitmap(bitmap)
+                    } catch (_: Exception) {
+                        peerAvatarView.setImageResource(android.R.drawable.ic_menu_myplaces)
+                    }
+                }
             }
     }
 
@@ -473,6 +502,12 @@ class ChatActivity : Activity() {
             .digest(source.toByteArray(Charsets.UTF_8))
             .joinToString("") { "%02x".format(it) }
     }
+
+    private fun circle(color: Int) =
+        android.graphics.drawable.GradientDrawable().apply {
+            shape = android.graphics.drawable.GradientDrawable.OVAL
+            setColor(color)
+        }
 
     private fun rounded(color: Int, radius: Int) =
         android.graphics.drawable.GradientDrawable().apply {
