@@ -1997,7 +1997,7 @@ if (!savedPhoto.isNullOrEmpty()) {
     try { profilePhoto.setImageURI(Uri.parse(savedPhoto)) } catch (_: Exception) { }
 }
 val signedInUid = FirebaseAuth.getInstance().currentUser?.uid
-if (signedInUid != null) {
+if (savedPhoto.isNullOrEmpty() && signedInUid != null) {
     FirebaseFirestore.getInstance().collection("publicProfiles").document(signedInUid).get()
         .addOnSuccessListener { document ->
             val encoded = document.getString("photoBase64")
