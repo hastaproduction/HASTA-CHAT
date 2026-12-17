@@ -151,6 +151,7 @@ class ChatActivity : Activity() {
             .set(data, SetOptions.merge())
             .addOnSuccessListener {
                 ready = true
+                updateReadMarker()
                 listenForMessages()
             }
             .addOnFailureListener { error ->
@@ -169,6 +170,9 @@ class ChatActivity : Activity() {
                 }
                 messagesContainer.removeAllViews()
                 val docs = snapshot?.documents.orEmpty()
+                if (docs.any { it.getString("senderId") != auth.currentUser?.uid }) {
+                    updateReadMarker()
+                }
                 if (docs.isEmpty()) {
                     val empty = TextView(this).apply {
                         text = "Aucun message. Envoie le premier !"
@@ -220,6 +224,13 @@ class ChatActivity : Activity() {
         body.maxWidth = resources.displayMetrics.widthPixels * 3 / 4
         line.addView(bubble, LinearLayout.LayoutParams(-2, -2))
         messagesContainer.addView(line, LinearLayout.LayoutParams(-1, -2))
+    }
+
+    private fun updateReadMarker() {
+        val uid = auth.currentUser?.uid ?: return
+        db.collection("conversations").document(conversationId)
+            .collection("reads").document(uid)
+            .set(mapOf("lastReadAt" to FieldValue.serverTimestamp()), SetOptions.merge())
     }
 
     private fun sendMessage() {
