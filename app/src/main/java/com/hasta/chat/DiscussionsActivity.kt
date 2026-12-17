@@ -39,7 +39,8 @@ class DiscussionsActivity : Activity() {
         val peerName: String,
         val lastMessage: String,
         val updatedAt: Timestamp?,
-        val lastSenderId: String
+        val lastSenderId: String,
+        val unreadCount: Int
     )
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -138,21 +139,47 @@ class DiscussionsActivity : Activity() {
                     db.collection("publicProfiles").document(peerUid).get()
                         .addOnSuccessListener { profile ->
                             val name = profile.getString("name")?.takeIf { it.isNotBlank() } ?: "Utilisateur HASTA CHAT"
-                            loaded.add(
-                                Row(
-                                    doc.id, peerUid, name,
-                                    doc.getString("lastMessage").orEmpty(),
-                                    doc.getTimestamp("updatedAt"),
-                                    doc.getString("lastSenderId").orEmpty()
+                            loadUnreadCount(doc.id, peerUid) { unread ->
+                                loaded.add(
+                                    Row(
+                                        doc.id, peerUid, name,
+                                        doc.getString("lastMessage").orEmpty(),
+                                        doc.getTimestamp("updatedAt"),
+                                        doc.getString("lastSenderId").orEmpty(),
+                                        unread
+                                    )
                                 )
-                            )
+                                if (pending.decrementAndGet() == 0) finishLoading(loaded)
+                            }
                         }
-                        .addOnCompleteListener {
+                        .addOnFailureListener {
                             if (pending.decrementAndGet() == 0) finishLoading(loaded)
                         }
                 }
                 if (documents.isEmpty()) finishLoading(loaded)
             }
+    }
+
+    private fun loadUnreadCount(conversationId: String, peerUid: String, done: (Int) -> Unit) {
+        val uid = auth.currentUser?.uid ?: run { done(0); return }
+        db.collection("conversations").document(conversationId)
+            .collection("reads").document(uid).get()
+            .addOnSuccessListener { readDoc ->
+                val lastReadAt = readDoc.getTimestamp("lastReadAt")
+                db.collection("conversations").document(conversationId)
+                    .collection("messages")
+                    .whereEqualTo("senderId", peerUid)
+                    .get()
+                    .addOnSuccessListener { messages ->
+                        val unread = messages.documents.count { message ->
+                            val sentAt = message.getTimestamp("createdAt")
+                            lastReadAt == null || (sentAt != null && sentAt > lastReadAt)
+                        }
+                        done(unread)
+                    }
+                    .addOnFailureListener { done(0) }
+            }
+            .addOnFailureListener { done(0) }
     }
 
     private fun finishLoading(loaded: List<Row>) {
@@ -220,13 +247,35 @@ class DiscussionsActivity : Activity() {
             details.addView(name)
             details.addView(preview)
             item.addView(details, LinearLayout.LayoutParams(0, -2, 1f))
+            val right = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                gravity = Gravity.CENTER
+            }
             val time = TextView(this).apply {
                 text = row.updatedAt?.toDate()?.let { formatTime(it) }.orEmpty()
                 textSize = 11f
                 setTextColor(muted)
                 gravity = Gravity.END
             }
-            item.addView(time)
+            right.addView(time)
+            if (row.unreadCount > 0) {
+                val unread = TextView(this).apply {
+                    text = if (row.unreadCount > 99) "99+" else row.unreadCount.toString()
+                    textSize = 11f
+                    typeface = Typeface.DEFAULT_BOLD
+                    gravity = Gravity.CENTER
+                    setTextColor(Color.WHITE)
+                    background = circle(blue)
+                    minWidth = dp(22)
+                    minHeight = dp(22)
+                    setPadding(dp(5), dp(2), dp(5), dp(2))
+                    setPadding(dp(5), dp(2), dp(5), dp(2))
+                }
+                right.addView(unread, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(6) })
+                preview.typeface = Typeface.DEFAULT_BOLD
+                preview.setTextColor(navy)
+            }
+            item.addView(right)
             item.setOnClickListener {
                 startActivity(Intent(this, ChatActivity::class.java).apply {
                     putExtra("peer_uid", row.peerUid)
