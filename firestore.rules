@@ -54,6 +54,26 @@ service cloud.firestore {
         allow delete: if false;
       }
 
+      match /typing/{userId} {
+        function parentConversationAllowsTypingAccess() {
+          return request.auth != null
+            && request.auth.uid in get(
+              /databases/$(database)/documents/conversations/$(conversationId)
+            ).data.participants;
+        }
+
+        allow read: if parentConversationAllowsTypingAccess();
+
+        allow create, update: if parentConversationAllowsTypingAccess()
+          && request.auth.uid == userId
+          && request.resource.data.keys().hasOnly(['isTyping', 'updatedAt'])
+          && request.resource.data.isTyping is bool
+          && request.resource.data.updatedAt is timestamp;
+
+        allow delete: if parentConversationAllowsTypingAccess()
+          && request.auth.uid == userId;
+      }
+
       match /messageReceipts/{messageId} {
         function parentConversationAllowsReceiptAccess() {
           return request.auth != null
