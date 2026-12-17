@@ -2537,7 +2537,7 @@ root.addView(changePhoto)
             } else {
                 when (label) {
                     "Messages" -> onCreate(Bundle())
-                    "Contacts" -> openContacts()
+                    "Contacts" -> startActivity(Intent(this@MainActivity, DirectoryActivity::class.java))
                     "Appels" -> openCalls()
                     "Profil" -> openProfile()
                 }
