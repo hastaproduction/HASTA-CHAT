@@ -217,9 +217,8 @@ class ChatActivity : Activity() {
             setPadding(0, dp(4), 0, 0)
         }
         bubble.addView(time)
-        line.addView(bubble, LinearLayout.LayoutParams(-2, -2).apply {
-            maxWidth = resources.displayMetrics.widthPixels * 3 / 4
-        })
+        body.maxWidth = resources.displayMetrics.widthPixels * 3 / 4
+        line.addView(bubble, LinearLayout.LayoutParams(-2, -2))
         messagesContainer.addView(line, LinearLayout.LayoutParams(-1, -2))
     }
 
