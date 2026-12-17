@@ -224,7 +224,24 @@ class AuthActivity : Activity() {
 
             db.collection("users").document(user.uid)
                 .set(profile, com.google.firebase.firestore.SetOptions.merge())
-                .addOnSuccessListener { openChat() }
+                .addOnSuccessListener {
+                    val publicProfile = hashMapOf<String, Any>(
+                        "uid" to user.uid,
+                        "name" to profileName,
+                        "updatedAt" to FieldValue.serverTimestamp()
+                    )
+                    db.collection("publicProfiles").document(user.uid)
+                        .set(publicProfile, com.google.firebase.firestore.SetOptions.merge())
+                        .addOnSuccessListener { openChat() }
+                        .addOnFailureListener { error ->
+                            submitButton.isEnabled = true
+                            Toast.makeText(
+                                this,
+                                "Profil privé enregistré, mais annuaire indisponible : ${error.localizedMessage}",
+                                Toast.LENGTH_LONG
+                            ).show()
+                        }
+                }
                 .addOnFailureListener { error ->
                     submitButton.isEnabled = true
                     Toast.makeText(
