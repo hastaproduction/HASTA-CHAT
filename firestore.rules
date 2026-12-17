@@ -54,6 +54,39 @@ service cloud.firestore {
         allow delete: if false;
       }
 
+      match /messageReceipts/{messageId} {
+        function parentConversationAllowsReceiptAccess() {
+          return request.auth != null
+            && request.auth.uid in get(
+              /databases/$(database)/documents/conversations/$(conversationId)
+            ).data.participants;
+        }
+
+        function originalMessageSenderId() {
+          return get(
+            /databases/$(database)/documents/conversations/$(conversationId)/messages/$(messageId)
+          ).data.senderId;
+        }
+
+        allow read: if parentConversationAllowsReceiptAccess();
+
+        allow create: if parentConversationAllowsReceiptAccess()
+          && request.resource.data.keys().hasOnly(['recipientId', 'deliveredAt', 'readAt'])
+          && request.resource.data.recipientId == request.auth.uid
+          && request.auth.uid != originalMessageSenderId()
+          && request.resource.data.deliveredAt is timestamp
+          && (!('readAt' in request.resource.data) || request.resource.data.readAt is timestamp);
+
+        allow update: if parentConversationAllowsReceiptAccess()
+          && resource.data.recipientId == request.auth.uid
+          && request.resource.data.recipientId == resource.data.recipientId
+          && request.resource.data.keys().hasOnly(['recipientId', 'deliveredAt', 'readAt'])
+          && request.resource.data.deliveredAt is timestamp
+          && (!('readAt' in request.resource.data) || request.resource.data.readAt is timestamp);
+
+        allow delete: if false;
+      }
+
       match /messages/{messageId} {
         function parentConversationAllowsAccess() {
           return request.auth != null
