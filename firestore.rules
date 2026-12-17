@@ -36,6 +36,22 @@ service cloud.firestore {
 
       allow delete: if false;
 
+      match /reads/{userId} {
+        function parentConversationAllowsReadStateAccess() {
+          return request.auth != null
+            && request.auth.uid == userId
+            && request.auth.uid in get(
+              /databases/$(database)/documents/conversations/$(conversationId)
+            ).data.participants;
+        }
+
+        allow read, create, update: if parentConversationAllowsReadStateAccess()
+          && request.resource.data.keys().hasOnly(['lastReadAt'])
+          && request.resource.data.lastReadAt is timestamp;
+
+        allow delete: if false;
+      }
+
       match /messages/{messageId} {
         function parentConversationAllowsAccess() {
           return request.auth != null
