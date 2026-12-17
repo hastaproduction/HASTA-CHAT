@@ -11,6 +11,8 @@ import android.view.Gravity
 import android.view.View
 import android.view.inputmethod.InputMethodManager
 import android.content.Context
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.widget.EditText
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -264,11 +266,10 @@ class ChatActivity : Activity() {
             setTextColor(navy)
         }
         bubble.addView(body)
-        if (mine) {
-            bubble.setOnLongClickListener {
-                showOwnMessageOptions(messageId, text)
-                true
-            }
+        bubble.setOnLongClickListener {
+            if (mine) showOwnMessageOptions(messageId, text)
+            else copyMessageToClipboard(text)
+            true
         }
         val time = TextView(this).apply {
             this.text = timestamp?.toDate()?.let {
@@ -298,13 +299,20 @@ class ChatActivity : Activity() {
     private fun showOwnMessageOptions(messageId: String, currentText: String) {
         AlertDialog.Builder(this)
             .setTitle("Options du message")
-            .setItems(arrayOf("Modifier", "Supprimer")) { _, which ->
+            .setItems(arrayOf("Copier", "Modifier", "Supprimer")) { _, which ->
                 when (which) {
-                    0 -> showEditMessageDialog(messageId, currentText)
-                    1 -> confirmDeleteMessage(messageId)
+                    0 -> copyMessageToClipboard(currentText)
+                    1 -> showEditMessageDialog(messageId, currentText)
+                    2 -> confirmDeleteMessage(messageId)
                 }
             }
             .show()
+    }
+
+    private fun copyMessageToClipboard(text: String) {
+        val clipboard = getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager
+        clipboard.setPrimaryClip(ClipData.newPlainText("Message HASTA CHAT", text))
+        Toast.makeText(this, "Message copié.", Toast.LENGTH_SHORT).show()
     }
 
     private fun showEditMessageDialog(messageId: String, currentText: String) {
