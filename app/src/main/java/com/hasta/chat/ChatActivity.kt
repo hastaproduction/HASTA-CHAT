@@ -1,6 +1,7 @@
 package com.hasta.chat
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.graphics.Color
 import android.graphics.Typeface
 import android.os.Bundle
@@ -217,6 +218,12 @@ class ChatActivity : Activity() {
             setTextColor(navy)
         }
         bubble.addView(body)
+        if (mine) {
+            bubble.setOnLongClickListener {
+                showOwnMessageOptions(messageId, text)
+                true
+            }
+        }
         val time = TextView(this).apply {
             this.text = timestamp?.toDate()?.let {
                 SimpleDateFormat("HH:mm", Locale.getDefault()).format(it)
@@ -240,6 +247,98 @@ class ChatActivity : Activity() {
         body.maxWidth = resources.displayMetrics.widthPixels * 3 / 4
         line.addView(bubble, LinearLayout.LayoutParams(-2, -2))
         messagesContainer.addView(line, LinearLayout.LayoutParams(-1, -2))
+    }
+
+    private fun showOwnMessageOptions(messageId: String, currentText: String) {
+        AlertDialog.Builder(this)
+            .setTitle("Options du message")
+            .setItems(arrayOf("Modifier", "Supprimer")) { _, which ->
+                when (which) {
+                    0 -> showEditMessageDialog(messageId, currentText)
+                    1 -> confirmDeleteMessage(messageId)
+                }
+            }
+            .show()
+    }
+
+    private fun showEditMessageDialog(messageId: String, currentText: String) {
+        val input = EditText(this).apply {
+            setText(currentText)
+            setSelection(text.length)
+            setPadding(dp(18), dp(12), dp(18), dp(12))
+            minLines = 1
+            maxLines = 5
+        }
+        val dialog = AlertDialog.Builder(this)
+            .setTitle("Modifier le message")
+            .setView(input)
+            .setNegativeButton("Annuler", null)
+            .setPositiveButton("Enregistrer", null)
+            .create()
+
+        dialog.setOnShowListener {
+            dialog.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener {
+                val updatedText = input.text.toString().trim()
+                if (updatedText.isBlank()) {
+                    input.error = "Le message ne peut pas être vide"
+                    return@setOnClickListener
+                }
+                if (updatedText.length > 4000) {
+                    input.error = "Maximum 4 000 caractères"
+                    return@setOnClickListener
+                }
+                val uid = auth.currentUser?.uid ?: return@setOnClickListener
+                db.collection("conversations").document(conversationId)
+                    .collection("messages").document(messageId)
+                    .update(
+                        mapOf(
+                            "text" to updatedText,
+                            "editedAt" to FieldValue.serverTimestamp()
+                        )
+                    )
+                    .addOnSuccessListener {
+                        dialog.dismiss()
+                        Toast.makeText(this, "Message modifié.", Toast.LENGTH_SHORT).show()
+                        db.collection("conversations").document(conversationId)
+                            .get()
+                            .addOnSuccessListener { conversation ->
+                                if (conversation.getString("lastMessage") == currentText &&
+                                    conversation.getString("lastSenderId") == uid
+                                ) {
+                                    conversation.reference.update(
+                                        mapOf(
+                                            "lastMessage" to updatedText,
+                                            "updatedAt" to FieldValue.serverTimestamp()
+                                        )
+                                    )
+                                }
+                            }
+                    }
+                    .addOnFailureListener { error ->
+                        Toast.makeText(this, "Modification impossible : ${error.localizedMessage}", Toast.LENGTH_LONG).show()
+                    }
+            }
+        }
+        dialog.show()
+    }
+
+    private fun confirmDeleteMessage(messageId: String) {
+        AlertDialog.Builder(this)
+            .setTitle("Supprimer le message ?")
+            .setMessage("Ce message sera retiré définitivement de cette conversation.")
+            .setNegativeButton("Annuler", null)
+            .setPositiveButton("Supprimer") { _, _ ->
+                db.collection("conversations").document(conversationId)
+                    .collection("messages").document(messageId)
+                    .delete()
+                    .addOnSuccessListener {
+                        Toast.makeText(this, "Message supprimé.", Toast.LENGTH_SHORT).show()
+                    }
+                    .addOnFailureListener { error ->
+                        Toast.makeText(this, "Suppression impossible : ${error.localizedMessage}", Toast.LENGTH_LONG).show()
+                    }
+            }
+            .show()
     }
 
     private fun listenForReceipts() {
