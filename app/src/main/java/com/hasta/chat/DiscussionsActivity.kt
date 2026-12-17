@@ -16,7 +16,7 @@ import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
 import com.google.firebase.firestore.Query
-import com.google.firebase.firestore.Timestamp
+import com.google.firebase.Timestamp
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -129,8 +129,8 @@ class DiscussionsActivity : Activity() {
                 val pending = java.util.concurrent.atomic.AtomicInteger(documents.size)
                 val loaded = java.util.Collections.synchronizedList(mutableListOf<Row>())
                 documents.forEach { doc ->
-                    val peerUid = doc.get("participants") as? List<*>
-                        ?.filterIsInstance<String>()?.firstOrNull { it != uid }
+                    val participantIds = (doc.get("participants") as? List<*>)?.filterIsInstance<String>().orEmpty()
+                    val peerUid = participantIds.firstOrNull { it != uid }
                     if (peerUid.isNullOrBlank()) {
                         if (pending.decrementAndGet() == 0) finishLoading(loaded)
                         return@forEach
