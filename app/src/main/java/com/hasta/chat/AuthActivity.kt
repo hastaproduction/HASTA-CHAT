@@ -33,7 +33,7 @@ class AuthActivity : Activity() {
         super.onCreate(savedInstanceState)
 
         if (auth.currentUser != null) {
-            openChat()
+            syncExistingAccount()
             return
         }
 
@@ -211,46 +211,89 @@ class AuthActivity : Activity() {
                 return@addOnCompleteListener
             }
 
-            val profileName = if (isRegisterMode) name else
-                (user.displayName ?: user.email?.substringBefore("@") ?: "Utilisateur")
-
-            val profile = hashMapOf<String, Any>(
-                "uid" to user.uid,
-                "name" to profileName,
-                "email" to (user.email ?: email),
-                "updatedAt" to FieldValue.serverTimestamp()
-            )
-            if (isRegisterMode) profile["createdAt"] = FieldValue.serverTimestamp()
-
-            db.collection("users").document(user.uid)
-                .set(profile, com.google.firebase.firestore.SetOptions.merge())
-                .addOnSuccessListener {
-                    val publicProfile = hashMapOf<String, Any>(
-                        "uid" to user.uid,
-                        "name" to profileName,
-                        "updatedAt" to FieldValue.serverTimestamp()
-                    )
-                    db.collection("publicProfiles").document(user.uid)
-                        .set(publicProfile, com.google.firebase.firestore.SetOptions.merge())
-                        .addOnSuccessListener { openChat() }
-                        .addOnFailureListener { error ->
-                            submitButton.isEnabled = true
-                            Toast.makeText(
-                                this,
-                                "Profil privé enregistré, mais annuaire indisponible : ${error.localizedMessage}",
-                                Toast.LENGTH_LONG
-                            ).show()
-                        }
-                }
-                .addOnFailureListener { error ->
-                    submitButton.isEnabled = true
-                    Toast.makeText(
-                        this,
-                        "Connexion réussie, mais le profil n'a pas pu être enregistré : ${error.localizedMessage}",
-                        Toast.LENGTH_LONG
-                    ).show()
-                }
+            if (isRegisterMode) {
+                saveUserProfile(user, name, email, true)
+            } else {
+                db.collection("users").document(user.uid).get()
+                    .addOnSuccessListener { document ->
+                        val savedName = document.getString("name")
+                            ?: user.displayName
+                            ?: user.email?.substringBefore("@")
+                            ?: "Utilisateur"
+                        saveUserProfile(user, savedName, email, false)
+                    }
+                    .addOnFailureListener {
+                        val fallbackName = user.displayName
+                            ?: user.email?.substringBefore("@")
+                            ?: "Utilisateur"
+                        saveUserProfile(user, fallbackName, email, false)
+                    }
+            }
         }
+    }
+
+    private fun syncExistingAccount() {
+        val user = auth.currentUser ?: return
+        db.collection("users").document(user.uid).get()
+            .addOnSuccessListener { document ->
+                val name = document.getString("name")
+                    ?: user.displayName
+                    ?: user.email?.substringBefore("@")
+                    ?: "Utilisateur"
+                val publicProfile = hashMapOf<String, Any>(
+                    "uid" to user.uid,
+                    "name" to name,
+                    "updatedAt" to FieldValue.serverTimestamp()
+                )
+                db.collection("publicProfiles").document(user.uid)
+                    .set(publicProfile, com.google.firebase.firestore.SetOptions.merge())
+                    .addOnCompleteListener { openChat() }
+            }
+            .addOnFailureListener { openChat() }
+    }
+
+    private fun saveUserProfile(
+        user: com.google.firebase.auth.FirebaseUser,
+        profileName: String,
+        email: String,
+        isNew: Boolean
+    ) {
+        val profile = hashMapOf<String, Any>(
+            "uid" to user.uid,
+            "name" to profileName,
+            "email" to (user.email ?: email),
+            "updatedAt" to FieldValue.serverTimestamp()
+        )
+        if (isNew) profile["createdAt"] = FieldValue.serverTimestamp()
+
+        db.collection("users").document(user.uid)
+            .set(profile, com.google.firebase.firestore.SetOptions.merge())
+            .addOnSuccessListener {
+                val publicProfile = hashMapOf<String, Any>(
+                    "uid" to user.uid,
+                    "name" to profileName,
+                    "updatedAt" to FieldValue.serverTimestamp()
+                )
+                db.collection("publicProfiles").document(user.uid)
+                    .set(publicProfile, com.google.firebase.firestore.SetOptions.merge())
+                    .addOnSuccessListener { openChat() }
+                    .addOnFailureListener { error ->
+                        submitButton.isEnabled = true
+                        Toast.makeText(
+                            this,
+                            "Profil privé enregistré, mais annuaire indisponible : ${error.localizedMessage}",
+                            Toast.LENGTH_LONG
+                        ).show()
+                    }
+            }
+            .addOnFailureListener { error ->
+                submitButton.isEnabled = true
+                Toast.makeText(
+                    this,
+                    "Connexion réussie, mais le profil n'a pas pu être enregistré : ${error.localizedMessage}",
+                    Toast.LENGTH_LONG
+                ).show()
+            }
     }
 
     private fun resetPassword() {
