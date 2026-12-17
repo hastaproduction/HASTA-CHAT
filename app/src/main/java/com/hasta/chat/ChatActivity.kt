@@ -229,7 +229,7 @@ class ChatActivity : Activity() {
         bubble.addView(time)
         if (mine) {
             val status = TextView(this).apply {
-                text = "✓ Envoyé"
+                this.text = "✓ Envoyé"
                 textSize = 10f
                 setTextColor(muted)
                 gravity = Gravity.END
