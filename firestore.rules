@@ -45,7 +45,9 @@ service cloud.firestore {
             ).data.participants;
         }
 
-        allow read, create, update: if parentConversationAllowsReadStateAccess()
+        allow read: if parentConversationAllowsReadStateAccess();
+
+        allow create, update: if parentConversationAllowsReadStateAccess()
           && request.resource.data.keys().hasOnly(['lastReadAt'])
           && request.resource.data.lastReadAt is timestamp;
 
