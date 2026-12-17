@@ -1,0 +1,285 @@
+package com.hasta.chat
+
+import android.app.Activity
+import android.graphics.Color
+import android.graphics.Typeface
+import android.os.Bundle
+import android.view.Gravity
+import android.view.View
+import android.view.inputmethod.InputMethodManager
+import android.content.Context
+import android.widget.EditText
+import android.widget.LinearLayout
+import android.widget.ScrollView
+import android.widget.TextView
+import android.widget.Toast
+import com.google.firebase.Timestamp
+import com.google.firebase.auth.FirebaseAuth
+import com.google.firebase.firestore.FieldValue
+import com.google.firebase.firestore.FirebaseFirestore
+import com.google.firebase.firestore.ListenerRegistration
+import com.google.firebase.firestore.Query
+import com.google.firebase.firestore.SetOptions
+import java.security.MessageDigest
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+class ChatActivity : Activity() {
+    private val db by lazy { FirebaseFirestore.getInstance() }
+    private val auth by lazy { FirebaseAuth.getInstance() }
+    private val navy = Color.rgb(20, 35, 65)
+    private val blue = Color.rgb(35, 105, 220)
+    private val page = Color.rgb(246, 248, 252)
+    private val muted = Color.rgb(125, 137, 155)
+
+    private lateinit var peerUid: String
+    private lateinit var peerName: String
+    private lateinit var conversationId: String
+    private lateinit var messagesContainer: LinearLayout
+    private lateinit var messageInput: EditText
+    private lateinit var sendButton: TextView
+    private lateinit var scroll: ScrollView
+    private var messageListener: ListenerRegistration? = null
+    private var ready = false
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        val me = auth.currentUser
+        peerUid = intent.getStringExtra("peer_uid").orEmpty()
+        peerName = intent.getStringExtra("peer_name").orEmpty()
+        if (me == null || peerUid.isBlank() || peerName.isBlank() || me.uid == peerUid) {
+            finish()
+            return
+        }
+        conversationId = makeConversationId(me.uid, peerUid)
+        buildScreen()
+        prepareConversation()
+    }
+
+    private fun buildScreen() {
+        window.statusBarColor = navy
+        window.navigationBarColor = Color.WHITE
+        window.decorView.systemUiVisibility = View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR
+
+        val root = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setBackgroundColor(page)
+        }
+        val header = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(16), dp(12), dp(16), dp(12))
+            setBackgroundColor(navy)
+        }
+        val back = TextView(this).apply {
+            text = "‹"
+            textSize = 34f
+            setTextColor(Color.WHITE)
+            setPadding(0, 0, dp(18), 0)
+            setOnClickListener { finish() }
+        }
+        val titleBlock = LinearLayout(this).apply { orientation = LinearLayout.VERTICAL }
+        val title = TextView(this).apply {
+            text = peerName
+            textSize = 18f
+            typeface = Typeface.DEFAULT_BOLD
+            setTextColor(Color.WHITE)
+        }
+        val subtitle = TextView(this).apply {
+            text = "Conversation privée"
+            textSize = 12f
+            setTextColor(Color.LTGRAY)
+        }
+        titleBlock.addView(title)
+        titleBlock.addView(subtitle)
+        header.addView(back)
+        header.addView(titleBlock, LinearLayout.LayoutParams(0, -2, 1f))
+        root.addView(header)
+
+        scroll = ScrollView(this).apply {
+            isFillViewport = true
+            setPadding(dp(12), dp(12), dp(12), dp(12))
+        }
+        messagesContainer = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+        }
+        scroll.addView(messagesContainer)
+        root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
+
+        val composer = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(dp(10), dp(8), dp(10), dp(8))
+            setBackgroundColor(Color.WHITE)
+        }
+        messageInput = EditText(this).apply {
+            hint = "Écrire un message…"
+            textSize = 15f
+            minLines = 1
+            maxLines = 4
+            setTextColor(navy)
+            setHintTextColor(muted)
+            setPadding(dp(14), dp(10), dp(14), dp(10))
+            background = rounded(page, 22)
+        }
+        composer.addView(messageInput, LinearLayout.LayoutParams(0, -2, 1f))
+        sendButton = TextView(this).apply {
+            text = "➤"
+            textSize = 22f
+            gravity = Gravity.CENTER
+            setTextColor(Color.WHITE)
+            background = rounded(blue, 24)
+            setPadding(dp(15), dp(10), dp(15), dp(10))
+            setOnClickListener { sendMessage() }
+        }
+        composer.addView(sendButton, LinearLayout.LayoutParams(-2, -2).apply {
+            leftMargin = dp(8)
+        })
+        root.addView(composer)
+        setContentView(root)
+    }
+
+    private fun prepareConversation() {
+        val myUid = auth.currentUser?.uid ?: return
+        val participants = listOf(myUid, peerUid).sorted()
+        val data = hashMapOf<String, Any>(
+            "participants" to participants,
+            "updatedAt" to FieldValue.serverTimestamp()
+        )
+        db.collection("conversations").document(conversationId)
+            .set(data, SetOptions.merge())
+            .addOnSuccessListener {
+                ready = true
+                listenForMessages()
+            }
+            .addOnFailureListener { error ->
+                Toast.makeText(this, "Impossible d'ouvrir la conversation : ${error.localizedMessage}", Toast.LENGTH_LONG).show()
+            }
+    }
+
+    private fun listenForMessages() {
+        messageListener = db.collection("conversations").document(conversationId)
+            .collection("messages")
+            .orderBy("createdAt", Query.Direction.ASCENDING)
+            .addSnapshotListener { snapshot, error ->
+                if (error != null) {
+                    Toast.makeText(this, "Erreur de chargement : ${error.localizedMessage}", Toast.LENGTH_LONG).show()
+                    return@addSnapshotListener
+                }
+                messagesContainer.removeAllViews()
+                val docs = snapshot?.documents.orEmpty()
+                if (docs.isEmpty()) {
+                    val empty = TextView(this).apply {
+                        text = "Aucun message. Envoie le premier !"
+                        textSize = 14f
+                        setTextColor(muted)
+                        gravity = Gravity.CENTER
+                        setPadding(dp(16), dp(28), dp(16), dp(28))
+                    }
+                    messagesContainer.addView(empty)
+                }
+                docs.forEach { doc ->
+                    val text = doc.getString("text").orEmpty()
+                    val sender = doc.getString("senderId").orEmpty()
+                    val timestamp = doc.getTimestamp("createdAt")
+                    addMessageBubble(text, sender == auth.currentUser?.uid, timestamp)
+                }
+                scroll.post { scroll.fullScroll(View.FOCUS_DOWN) }
+            }
+    }
+
+    private fun addMessageBubble(text: String, mine: Boolean, timestamp: Timestamp?) {
+        val line = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = if (mine) Gravity.END else Gravity.START
+            setPadding(0, dp(3), 0, dp(3))
+        }
+        val bubble = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            setPadding(dp(12), dp(9), dp(12), dp(7))
+            background = rounded(if (mine) Color.rgb(220, 235, 255) else Color.WHITE, 14)
+            elevation = dp(1).toFloat()
+        }
+        val body = TextView(this).apply {
+            this.text = text
+            textSize = 15f
+            setTextColor(navy)
+        }
+        bubble.addView(body)
+        val time = TextView(this).apply {
+            this.text = timestamp?.toDate()?.let {
+                SimpleDateFormat("HH:mm", Locale.getDefault()).format(it)
+            } ?: "Envoi…"
+            textSize = 10f
+            setTextColor(muted)
+            gravity = Gravity.END
+            setPadding(0, dp(4), 0, 0)
+        }
+        bubble.addView(time)
+        line.addView(bubble, LinearLayout.LayoutParams(-2, -2).apply {
+            maxWidth = resources.displayMetrics.widthPixels * 3 / 4
+        })
+        messagesContainer.addView(line, LinearLayout.LayoutParams(-1, -2))
+    }
+
+    private fun sendMessage() {
+        if (!ready) {
+            Toast.makeText(this, "La conversation est en cours de préparation.", Toast.LENGTH_SHORT).show()
+            return
+        }
+        val text = messageInput.text.toString().trim()
+        if (text.isBlank()) return
+        if (text.length > 4000) {
+            messageInput.error = "Maximum 4 000 caractères"
+            return
+        }
+        val myUid = auth.currentUser?.uid ?: return
+        sendButton.isEnabled = false
+        val message = hashMapOf<String, Any>(
+            "senderId" to myUid,
+            "text" to text,
+            "createdAt" to FieldValue.serverTimestamp()
+        )
+        val conversation = db.collection("conversations").document(conversationId)
+        conversation.collection("messages").add(message)
+            .addOnSuccessListener {
+                conversation.update(
+                    mapOf(
+                        "lastMessage" to text,
+                        "lastSenderId" to myUid,
+                        "updatedAt" to FieldValue.serverTimestamp()
+                    )
+                )
+                messageInput.text.clear()
+                sendButton.isEnabled = true
+                (getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager)
+                    .hideSoftInputFromWindow(messageInput.windowToken, 0)
+            }
+            .addOnFailureListener { error ->
+                sendButton.isEnabled = true
+                Toast.makeText(this, "Message non envoyé : ${error.localizedMessage}", Toast.LENGTH_LONG).show()
+            }
+    }
+
+    private fun makeConversationId(first: String, second: String): String {
+        val source = listOf(first, second).sorted().joinToString("_")
+        return MessageDigest.getInstance("SHA-256")
+            .digest(source.toByteArray(Charsets.UTF_8))
+            .joinToString("") { "%02x".format(it) }
+    }
+
+    private fun rounded(color: Int, radius: Int) =
+        android.graphics.drawable.GradientDrawable().apply {
+            setColor(color)
+            cornerRadius = dp(radius).toFloat()
+        }
+
+    private fun dp(value: Int): Int =
+        (value * resources.displayMetrics.density).toInt()
+
+    override fun onDestroy() {
+        messageListener?.remove()
+        super.onDestroy()
+    }
+}
