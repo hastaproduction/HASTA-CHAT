@@ -171,11 +171,25 @@ class DiscussionsActivity : Activity() {
                     .whereEqualTo("senderId", peerUid)
                     .get()
                     .addOnSuccessListener { messages ->
-                        val unread = messages.documents.count { message ->
+                        val unreadMessages = messages.documents.filter { message ->
                             val sentAt = message.getTimestamp("createdAt")
                             lastReadAt == null || (sentAt != null && sentAt > lastReadAt)
                         }
-                        done(unread)
+                        unreadMessages.forEach { message ->
+                            val receipt = db.collection("conversations").document(conversationId)
+                                .collection("messageReceipts").document(message.id)
+                            receipt.get().addOnSuccessListener { existing ->
+                                if (!existing.exists()) {
+                                    receipt.set(
+                                        mapOf(
+                                            "recipientId" to uid,
+                                            "deliveredAt" to com.google.firebase.firestore.FieldValue.serverTimestamp()
+                                        )
+                                    )
+                                }
+                            }
+                        }
+                        done(unreadMessages.size)
                     }
                     .addOnFailureListener { done(0) }
             }
