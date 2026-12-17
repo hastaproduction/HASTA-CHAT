@@ -269,7 +269,6 @@ class DiscussionsActivity : Activity() {
                     minWidth = dp(22)
                     minHeight = dp(22)
                     setPadding(dp(5), dp(2), dp(5), dp(2))
-                    setPadding(dp(5), dp(2), dp(5), dp(2))
                 }
                 right.addView(unread, LinearLayout.LayoutParams(-2, -2).apply { topMargin = dp(6) })
                 preview.typeface = Typeface.DEFAULT_BOLD
