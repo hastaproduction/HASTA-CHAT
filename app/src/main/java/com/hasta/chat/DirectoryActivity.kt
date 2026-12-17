@@ -3,6 +3,8 @@ package com.hasta.chat
 import android.app.Activity
 import android.content.Intent
 import android.graphics.Color
+import android.graphics.BitmapFactory
+import android.util.Base64
 import android.graphics.Typeface
 import android.os.Bundle
 import android.text.Editable
@@ -10,6 +12,7 @@ import android.text.TextWatcher
 import android.view.Gravity
 import android.view.View
 import android.widget.EditText
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
@@ -29,7 +32,8 @@ class DirectoryActivity : Activity() {
     private lateinit var count: TextView
     private lateinit var search: EditText
     private var listener: ListenerRegistration? = null
-    private var profiles = listOf<Pair<String, String>>()
+    private data class PublicProfile(val uid: String, val name: String, val photoBase64: String?)
+    private var profiles = listOf<PublicProfile>()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -120,9 +124,10 @@ class DirectoryActivity : Activity() {
                     ?.mapNotNull { doc ->
                         val uid = doc.getString("uid") ?: doc.id
                         val name = doc.getString("name")?.trim().orEmpty()
-                        if (uid == myUid || name.isBlank()) null else uid to name
+                        if (uid == myUid || name.isBlank()) null
+                        else PublicProfile(uid, name, doc.getString("photoBase64"))
                     }
-                    ?.sortedBy { it.second.lowercase() }
+                    ?.sortedBy { it.name.lowercase() }
                     ?: emptyList()
                 renderProfiles()
             }
@@ -132,7 +137,7 @@ class DirectoryActivity : Activity() {
         if (!::list.isInitialized) return
         list.removeAllViews()
         val query = search.text.toString().trim()
-        val filtered = profiles.filter { it.second.contains(query, ignoreCase = true) }
+        val filtered = profiles.filter { it.name.contains(query, ignoreCase = true) }
         count.text = if (filtered.size == 1) "1 utilisateur trouvé" else "${filtered.size} utilisateurs trouvés"
 
         if (filtered.isEmpty()) {
@@ -151,7 +156,9 @@ class DirectoryActivity : Activity() {
             return
         }
 
-        filtered.forEach { (uid, name) ->
+        filtered.forEach { profile ->
+            val uid = profile.uid
+            val name = profile.name
             val item = LinearLayout(this).apply {
                 orientation = LinearLayout.HORIZONTAL
                 gravity = Gravity.CENTER_VERTICAL
@@ -159,13 +166,29 @@ class DirectoryActivity : Activity() {
                 background = rounded(Color.WHITE, 14)
                 elevation = dp(2).toFloat()
             }
-            val avatar = TextView(this).apply {
-                text = name.trim().split(Regex("\\s+")).take(2).mapNotNull { it.firstOrNull()?.uppercase() }.joinToString("")
-                textSize = 17f
-                typeface = Typeface.DEFAULT_BOLD
-                gravity = Gravity.CENTER
-                setTextColor(Color.WHITE)
+            val avatar = ImageView(this).apply {
+                contentDescription = "Photo de profil de $name"
+                scaleType = ImageView.ScaleType.CENTER_CROP
                 background = circle(blue)
+                clipToOutline = true
+                setPadding(dp(8), dp(8), dp(8), dp(8))
+                val encoded = profile.photoBase64
+                if (!encoded.isNullOrBlank()) {
+                    try {
+                        val bytes = Base64.decode(encoded, Base64.DEFAULT)
+                        val bitmap = BitmapFactory.decodeByteArray(bytes, 0, bytes.size)
+                        if (bitmap != null) {
+                            setImageBitmap(bitmap)
+                            setPadding(0, 0, 0, 0)
+                        } else {
+                            setImageResource(android.R.drawable.ic_menu_myplaces)
+                        }
+                    } catch (_: Exception) {
+                        setImageResource(android.R.drawable.ic_menu_myplaces)
+                    }
+                } else {
+                    setImageResource(android.R.drawable.ic_menu_myplaces)
+                }
             }
             item.addView(avatar, LinearLayout.LayoutParams(dp(48), dp(48)))
             val detail = LinearLayout(this).apply {
