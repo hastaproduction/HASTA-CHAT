@@ -28,10 +28,10 @@ import java.text.Normalizer
 class DiscussionsActivity : Activity() {
     private val auth by lazy { FirebaseAuth.getInstance() }
     private val db by lazy { FirebaseFirestore.getInstance() }
-    private val navy = Color.rgb(20, 35, 65)
-    private val blue = Color.rgb(35, 105, 220)
-    private val muted = Color.rgb(125, 137, 155)
-    private val page = Color.rgb(246, 248, 252)
+    private val navy = Color.rgb(17, 27, 33)
+    private val blue = Color.rgb(0, 168, 132)
+    private val muted = Color.rgb(102, 119, 129)
+    private val page = Color.rgb(255, 255, 255)
     private lateinit var list: LinearLayout
     private lateinit var search: EditText
     private var listener: ListenerRegistration? = null
@@ -72,7 +72,7 @@ class DiscussionsActivity : Activity() {
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(dp(18), dp(14), dp(18), dp(10))
+            setPadding(0, 0, 0, 0)
             setBackgroundColor(page)
         }
         val header = LinearLayout(this).apply {
@@ -87,8 +87,8 @@ class DiscussionsActivity : Activity() {
             setOnClickListener { finish() }
         }
         val title = TextView(this).apply {
-            text = "Discussions récentes"
-            textSize = 22f
+            text = "HASTA CHAT"
+            textSize = 21f
             typeface = Typeface.DEFAULT_BOLD
             setTextColor(navy)
         }
@@ -97,10 +97,10 @@ class DiscussionsActivity : Activity() {
         root.addView(header)
 
         val subtitle = TextView(this).apply {
-            text = "Retrouve ici tes conversations privées."
+            text = "Reste connecté avec tes proches"
             textSize = 14f
             setTextColor(muted)
-            setPadding(0, dp(5), 0, dp(14))
+            setPadding(dp(18), dp(3), dp(18), dp(12))
         }
         root.addView(subtitle)
 
@@ -118,7 +118,7 @@ class DiscussionsActivity : Activity() {
         val scroll = ScrollView(this)
         list = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            setPadding(0, dp(14), 0, dp(12))
+            setPadding(0, dp(4), 0, dp(12))
         }
         scroll.addView(list)
         root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
@@ -254,7 +254,7 @@ class DiscussionsActivity : Activity() {
             val avatar = ImageView(this).apply {
                 contentDescription = "Photo de profil de ${row.peerName}"
                 scaleType = ImageView.ScaleType.CENTER_CROP
-                background = circle(blue)
+                background = circle(Color.rgb(223, 240, 235))
                 clipToOutline = true
                 val encoded = row.photoBase64
                 if (!encoded.isNullOrBlank()) {
@@ -330,7 +330,7 @@ class DiscussionsActivity : Activity() {
                     putExtra("peer_name", row.peerName)
                 })
             }
-            list.addView(item, LinearLayout.LayoutParams(-1, -2).apply { bottomMargin = dp(9) })
+            list.addView(item, LinearLayout.LayoutParams(-1, -2))\n            val separator = View(this).apply { setBackgroundColor(Color.rgb(238, 242, 244)) }\n            list.addView(separator, LinearLayout.LayoutParams(-1, dp(1)).apply { leftMargin = dp(76) })
         }
     }
 
