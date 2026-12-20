@@ -356,7 +356,8 @@ class DiscussionsActivity : Activity() {
                 })
             }
             list.addView(item, LinearLayout.LayoutParams(-1, -2))
-            val separator = View(this).apply { setBackgroundColor(Color.rgb(238, 242, 244)) }\n            list.addView(separator, LinearLayout.LayoutParams(-1, dp(1)).apply { leftMargin = dp(76) })
+            val separator = View(this).apply { setBackgroundColor(Color.rgb(238, 242, 244)) }
+            list.addView(separator, LinearLayout.LayoutParams(-1, dp(1)).apply { leftMargin = dp(76) })
         }
     }
 
