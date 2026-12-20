@@ -38,10 +38,10 @@ import java.util.Locale
 class ChatActivity : Activity() {
     private val db by lazy { FirebaseFirestore.getInstance() }
     private val auth by lazy { FirebaseAuth.getInstance() }
-    private val navy = Color.rgb(20, 35, 65)
-    private val blue = Color.rgb(35, 105, 220)
-    private val page = Color.rgb(246, 248, 252)
-    private val muted = Color.rgb(125, 137, 155)
+    private val navy = Color.rgb(17, 27, 33)
+    private val blue = Color.rgb(0, 168, 132)
+    private val page = Color.rgb(239, 234, 226)
+    private val muted = Color.rgb(102, 119, 129)
 
     private lateinit var peerUid: String
     private lateinit var peerName: String
@@ -125,7 +125,7 @@ class ChatActivity : Activity() {
 
         scroll = ScrollView(this).apply {
             isFillViewport = true
-            setPadding(dp(12), dp(12), dp(12), dp(12))
+            setPadding(dp(10), dp(12), dp(10), dp(12))
         }
         messagesContainer = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
@@ -148,7 +148,7 @@ class ChatActivity : Activity() {
             setTextColor(navy)
             setHintTextColor(muted)
             setPadding(dp(14), dp(10), dp(14), dp(10))
-            background = rounded(page, 22)
+            background = rounded(Color.WHITE, 24)
         }
         messageInput.addTextChangedListener(object : TextWatcher {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
@@ -163,7 +163,7 @@ class ChatActivity : Activity() {
             textSize = 22f
             gravity = Gravity.CENTER
             setTextColor(Color.WHITE)
-            background = rounded(blue, 24)
+            background = rounded(Color.rgb(0, 168, 132), 24)
             setPadding(dp(15), dp(10), dp(15), dp(10))
             setOnClickListener { sendMessage() }
         }
@@ -258,7 +258,7 @@ class ChatActivity : Activity() {
         val bubble = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(dp(12), dp(9), dp(12), dp(7))
-            background = rounded(if (mine) Color.rgb(220, 235, 255) else Color.WHITE, 14)
+            background = rounded(if (mine) Color.rgb(217, 253, 211) else Color.WHITE, 10)
             elevation = dp(1).toFloat()
         }
         val body = TextView(this).apply {
@@ -284,7 +284,7 @@ class ChatActivity : Activity() {
         bubble.addView(time)
         if (mine) {
             val status = TextView(this).apply {
-                this.text = "✓ Envoyé"
+                this.text = "✓✓"
                 textSize = 10f
                 setTextColor(muted)
                 gravity = Gravity.END
@@ -438,8 +438,8 @@ class ChatActivity : Activity() {
                 snapshot?.documents.orEmpty().forEach { receipt ->
                     val statusView = messageStatusViews[receipt.id] ?: return@forEach
                     val isRead = receipt.getTimestamp("readAt") != null
-                    statusView.text = if (isRead) "✓✓ Lu" else "✓✓ Distribué"
-                    statusView.setTextColor(if (isRead) blue else muted)
+                    statusView.text = "✓✓"
+                    statusView.setTextColor(if (isRead) Color.rgb(52, 183, 241) else Color.rgb(102, 119, 129))
                 }
             }
     }
