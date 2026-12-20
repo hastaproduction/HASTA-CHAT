@@ -40,7 +40,10 @@ class DirectoryActivity : Activity() {
         "aminata maiga",
         "saffo",
         "hasta production",
-        "pablo"
+        "pablo",
+        "ibrahim kone",
+        "mamadou diallo",
+        "parabatais"
     )
 
     private fun normalizeProfileName(value: String): String =
