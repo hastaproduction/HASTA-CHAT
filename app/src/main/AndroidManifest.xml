@@ -21,6 +21,10 @@
             android:name=".DiscussionsActivity"
             android:exported="false" />
 
+        <activity android:name=".StatusActivity" android:exported="false" />
+
+        <activity android:name=".CallsActivity" android:exported="false" />
+
         <activity
             android:name=".DirectoryActivity"
             android:exported="false" />
