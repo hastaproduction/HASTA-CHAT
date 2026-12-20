@@ -651,7 +651,6 @@ private fun copyMessageToClipboard(message: String) {
             elevation = dp(8).toFloat()
         }
 
-        addNav(bottom, "Messages", true, getTotalUnreadMessages())
         addNav(bottom, "Discussions", false)
         addNav(bottom, "Contacts", false)
         addNav(bottom, "Appels", false)
