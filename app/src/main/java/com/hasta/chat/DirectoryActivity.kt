@@ -17,6 +17,7 @@ import android.widget.LinearLayout
 import android.widget.ScrollView
 import android.widget.TextView
 import android.widget.Toast
+import java.text.Normalizer
 import com.google.firebase.auth.FirebaseAuth
 import com.google.firebase.firestore.FirebaseFirestore
 import com.google.firebase.firestore.ListenerRegistration
@@ -34,6 +35,18 @@ class DirectoryActivity : Activity() {
     private var listener: ListenerRegistration? = null
     private data class PublicProfile(val uid: String, val name: String, val photoBase64: String?)
     private var profiles = listOf<PublicProfile>()
+    // Profils de démonstration masqués de l'annuaire (les comptes Firebase restent intacts).
+    private val hiddenDefaultProfiles = setOf(
+        "aminata maiga",
+        "saffo",
+        "hasta production",
+        "pablo"
+    )
+
+    private fun normalizeProfileName(value: String): String =
+        Normalizer.normalize(value.trim(), Normalizer.Form.NFD)
+            .replace("\\p{Mn}+".toRegex(), "")
+            .lowercase()
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -137,7 +150,10 @@ class DirectoryActivity : Activity() {
         if (!::list.isInitialized) return
         list.removeAllViews()
         val query = search.text.toString().trim()
-        val filtered = profiles.filter { it.name.contains(query, ignoreCase = true) }
+        val filtered = profiles.filter { profile ->
+            normalizeProfileName(profile.name) !in hiddenDefaultProfiles &&
+                profile.name.contains(query, ignoreCase = true)
+        }
         count.text = if (filtered.size == 1) "1 utilisateur trouvé" else "${filtered.size} utilisateurs trouvés"
 
         if (filtered.isEmpty()) {
