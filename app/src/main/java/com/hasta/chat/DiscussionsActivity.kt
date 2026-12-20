@@ -220,7 +220,9 @@ class DiscussionsActivity : Activity() {
 
     private fun finishLoading(loaded: List<Row>) {
         runOnUiThread {
-            rows = loaded\n                .filterNot { normalizeProfileName(it.peerName) in hiddenDefaultProfiles }\n                .sortedByDescending { it.updatedAt?.toDate()?.time ?: 0L }
+            rows = loaded
+                .filterNot { normalizeProfileName(it.peerName) in hiddenDefaultProfiles }
+                .sortedByDescending { it.updatedAt?.toDate()?.time ?: 0L }
             render()
         }
     }
