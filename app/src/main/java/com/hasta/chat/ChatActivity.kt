@@ -136,7 +136,8 @@ class ChatActivity : Activity() {
         val composer = LinearLayout(this).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
-            setPadding(dp(10), dp(8), dp(10), dp(8))
+            // Espace supplémentaire en bas pour éloigner la saisie des boutons système.
+            setPadding(dp(10), dp(8), dp(10), dp(24))
             setBackgroundColor(Color.WHITE)
         }
         messageInput = EditText(this).apply {
