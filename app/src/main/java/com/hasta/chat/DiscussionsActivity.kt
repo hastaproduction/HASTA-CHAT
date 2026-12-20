@@ -122,6 +122,31 @@ class DiscussionsActivity : Activity() {
         }
         scroll.addView(list)
         root.addView(scroll, LinearLayout.LayoutParams(-1, 0, 1f))
+
+        val bottom = LinearLayout(this).apply {
+            orientation = LinearLayout.HORIZONTAL
+            gravity = Gravity.CENTER
+            setBackgroundColor(Color.WHITE)
+            elevation = dp(8).toFloat()
+            setPadding(dp(4), dp(8), dp(4), dp(8))
+        }
+        fun tab(label: String, selected: Boolean, action: () -> Unit) {
+            val item = TextView(this).apply {
+                text = label
+                textSize = 12f
+                gravity = Gravity.CENTER
+                typeface = if (selected) Typeface.DEFAULT_BOLD else Typeface.DEFAULT
+                setTextColor(if (selected) blue else muted)
+                setPadding(dp(4), dp(8), dp(4), dp(8))
+                setOnClickListener { action() }
+            }
+            bottom.addView(item, LinearLayout.LayoutParams(0, -2, 1f))
+        }
+        tab("Discussions", true) { }
+        tab("Statuts", false) { startActivity(Intent(this, StatusActivity::class.java)) }
+        tab("Appels", false) { startActivity(Intent(this, CallsActivity::class.java)) }
+        tab("Contacts", false) { startActivity(Intent(this, DirectoryActivity::class.java)) }
+        root.addView(bottom)
         setContentView(root)
 
         search.addTextChangedListener(object : android.text.TextWatcher {
@@ -330,7 +355,8 @@ class DiscussionsActivity : Activity() {
                     putExtra("peer_name", row.peerName)
                 })
             }
-            list.addView(item, LinearLayout.LayoutParams(-1, -2))\n            val separator = View(this).apply { setBackgroundColor(Color.rgb(238, 242, 244)) }\n            list.addView(separator, LinearLayout.LayoutParams(-1, dp(1)).apply { leftMargin = dp(76) })
+            list.addView(item, LinearLayout.LayoutParams(-1, -2))
+            val separator = View(this).apply { setBackgroundColor(Color.rgb(238, 242, 244)) }\n            list.addView(separator, LinearLayout.LayoutParams(-1, dp(1)).apply { leftMargin = dp(76) })
         }
     }
 
