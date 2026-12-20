@@ -146,13 +146,23 @@ service cloud.firestore {
       allow create: if request.auth != null
         && request.resource.data.ownerId == request.auth.uid
         && request.resource.data.keys().hasOnly([
-          'ownerId', 'ownerName', 'text', 'createdAt', 'expiresAt'
+          'ownerId', 'ownerName', 'text', 'type', 'mediaUrl', 'mediaType', 'createdAt', 'expiresAt'
         ])
         && request.resource.data.ownerName is string
         && request.resource.data.ownerName.size() > 0
         && request.resource.data.text is string
         && request.resource.data.text.size() > 0
         && request.resource.data.text.size() <= 700
+        && request.resource.data.type in ['text', 'image', 'video']
+        && (
+          (request.resource.data.type == 'text' && request.resource.data.text.size() > 0)
+          ||
+          (request.resource.data.type in ['image', 'video']
+            && request.resource.data.mediaUrl is string
+            && request.resource.data.mediaUrl.size() > 0
+            && request.resource.data.mediaType is string
+            && request.resource.data.mediaType.size() > 0)
+        )
         && request.resource.data.createdAt is timestamp
         && request.resource.data.expiresAt is timestamp
         && request.resource.data.expiresAt > request.time;
