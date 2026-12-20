@@ -313,7 +313,7 @@ class AuthActivity : Activity() {
     }
 
     private fun openChat() {
-        startActivity(Intent(this, MainActivity::class.java))
+        startActivity(Intent(this, DiscussionsActivity::class.java))
         finish()
     }
 
