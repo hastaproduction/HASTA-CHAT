@@ -23,6 +23,7 @@ import com.google.firebase.Timestamp
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import java.text.Normalizer
 
 class DiscussionsActivity : Activity() {
     private val auth by lazy { FirebaseAuth.getInstance() }
@@ -35,6 +36,21 @@ class DiscussionsActivity : Activity() {
     private lateinit var search: EditText
     private var listener: ListenerRegistration? = null
     private var rows = listOf<Row>()
+    // Les profils de démonstration sont masqués ; les discussions des autres comptes restent affichées.
+    private val hiddenDefaultProfiles = setOf(
+        "aminata maiga",
+        "saffo",
+        "hasta production",
+        "pablo",
+        "ibrahim kone",
+        "mamadou diallo",
+        "parabatais"
+    )
+
+    private fun normalizeProfileName(value: String): String =
+        Normalizer.normalize(value.trim(), Normalizer.Form.NFD)
+            .replace("\\p{Mn}+".toRegex(), "")
+            .lowercase()
 
     private data class Row(
         val id: String,
@@ -204,7 +220,7 @@ class DiscussionsActivity : Activity() {
 
     private fun finishLoading(loaded: List<Row>) {
         runOnUiThread {
-            rows = loaded.sortedByDescending { it.updatedAt?.toDate()?.time ?: 0L }
+            rows = loaded\n                .filterNot { normalizeProfileName(it.peerName) in hiddenDefaultProfiles }\n                .sortedByDescending { it.updatedAt?.toDate()?.time ?: 0L }
             render()
         }
     }
